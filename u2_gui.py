@@ -314,14 +314,24 @@ class Ultimate2Bridge(QObject):
         return backup_dir()
 
     # ---------------------------------------------------------------- writes
-    def _change(self, edit, ok_msg, check=None):
+    @staticmethod
+    def _relight(u):
+        """The pad shows new colours only when a theme is applied: apply the
+        current one again (checked on a real pad: the wheel took its new
+        colours right away)."""
+        u.set_theme(u.get_theme())
+
+    def _change(self, edit, ok_msg, check=None, relight=None):
         """Read the record, apply edit(Record), write the difference, then
-        check(Record read back) -> mismatch text or ''."""
+        check(Record read back) -> mismatch text or ''. relight(Record read
+        back) -> True re-applies the light theme, so new colours show."""
         def job(u):
             old = u.read_record()
             rec = c.Record(old)
             edit(rec)
             got = u.write_record(bytes(rec), old)
+            if relight and relight(c.Record(got)):
+                self._relight(u)
             r = {'record': got}
             bad = check(c.Record(got)) if check else ''
             if bad:
@@ -359,7 +369,8 @@ class Ultimate2Bridge(QObject):
         def edit(rec):
             rec.cur_slot = n
         self._change(edit, 'Profile activated',
-                     lambda rec: '' if rec.cur_slot == n else tr('The controller kept another active profile'))
+                     lambda rec: '' if rec.cur_slot == n else tr('The controller kept another active profile'),
+                     relight=lambda rec: True)
 
     @Slot(int, str)
     def renameProfile(self, n, name):
@@ -380,7 +391,8 @@ class Ultimate2Bridge(QObject):
             return
         self._change(lambda rec: rec.set_slot(n, want), 'Profile saved',
                      lambda rec: '' if slot_matches(want, rec.slot(n))
-                     else tr('The controller kept different settings'))
+                     else tr('The controller kept different settings'),
+                     relight=lambda rec: 'lights' in want and rec.cur_slot == n)
 
     @Slot(int)
     def setTheme(self, theme):
@@ -422,6 +434,7 @@ class Ultimate2Bridge(QObject):
 
         def job(u):
             got = u.write_record(want, u.read_record())
+            self._relight(u)
             r = {'record': got}
             if got != want:
                 r['mismatch'] = tr('The controller kept different settings')

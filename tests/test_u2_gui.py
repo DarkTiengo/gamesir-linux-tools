@@ -49,6 +49,7 @@ class FakeUltimate2:
         return self.theme
 
     def set_theme(self, t):
+        self.themes_sent = getattr(self, 'themes_sent', 0) + 1
         if self.keep:
             self.theme = t
 
@@ -109,6 +110,19 @@ class BridgeTests(BridgeTestCase):
         self.nodes = [('/dev/hidraw4', 1)]
         self.poll()
         self.assertIsNone(self.bridge._chosen)
+
+    def test_new_colours_of_the_active_profile_are_shown_at_once(self):
+        self.poll()
+        self.poll(lambda: self.bridge.createProfile(0, 'Lights'))
+        self.poll(lambda: self.bridge.activateProfile(0))
+        sent = self.pad.themes_sent
+        self.poll(lambda: self.bridge.saveSlot({'sticks': self.bridge.slotData['sticks']}))
+        self.assertEqual(self.pad.themes_sent, sent)              # no lights: theme left alone
+        lights = self.bridge.slotData['lights']
+        lights['hotwheel']['color'] = '#777d27'
+        self.poll(lambda: self.bridge.saveSlot({'lights': lights}))
+        self.assertEqual(self.pad.themes_sent, sent + 1)          # re-applied, same theme
+        self.assertEqual(self.pad.theme, 2)
 
     def test_the_pad_appears_with_a_first_backup(self):
         self.poll()
