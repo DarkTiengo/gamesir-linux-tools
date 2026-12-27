@@ -40,7 +40,7 @@ Window {
     property bool settingsOpen: false
     // Which device the app drives: the controller shell or the G502 X mouse. The
     // device picker flips this, which swaps the nav tabs + content below.
-    property string activeDevice: "controller"       // "controller" | "mouse" | "t3pro"
+    property string activeDevice: "controller"       // "controller" | "mouse" | "t3pro" | "u2"
     // Name of the mouse profile currently being edited — used by the reset
     // button's label, confirm prompt and tooltip so they always agree.
     readonly property string selectedProfileLabel: {
@@ -69,9 +69,12 @@ Window {
           .concat(bridge.hasMacros ? ["Macros"] : [])
     readonly property var mouseTabs: ["Buttons", "DPI", "Macros"]
     readonly property var t3Tabs: ["Lights", "Rebinds", "Macros", "Motion", "Vibration", "Device"]
+    readonly property var u2Tabs: ["Profiles", "Rebinds", "Sticks", "Motion", "Vibration", "Lights", "Device"]
     readonly property var tabs: activeDevice === "mouse" ? mouseTabs
-                              : activeDevice === "t3pro" ? t3Tabs : controllerTabs
+                              : activeDevice === "t3pro" ? t3Tabs
+                              : activeDevice === "u2" ? u2Tabs : controllerTabs
     readonly property var tabLabels: ({
+        "Profiles": qsTranslate("UI", "Profiles"),
         "Rebinds": qsTranslate("UI", "Rebinds"),
         "Sticks": qsTranslate("UI", "Sticks"),
         "Triggers": qsTranslate("UI", "Triggers"),
@@ -152,6 +155,19 @@ Window {
             else if (t3.present && bridge.controllers.every(function (c) { return c.name === "Super Nova" })
                      && win.activeDevice === "controller") {
                 win.activeDevice = "t3pro"; win.currentTab = 0
+            }
+        }
+        function onMessage(text, isError) { t3Toast.show(text, isError) }
+    }
+    // 8BitDo Ultimate 2: the same, on its receiver.
+    Connections {
+        target: u2
+        function onPresenceChanged() {
+            if (!u2.present && win.activeDevice === "u2")
+                win.activeDevice = "controller"
+            else if (u2.present && bridge.controllers.length === 0 && !t3.present && !mouse.present
+                     && win.activeDevice === "controller") {
+                win.activeDevice = "u2"; win.currentTab = 0
             }
         }
         function onMessage(text, isError) { t3Toast.show(text, isError) }
@@ -437,11 +453,14 @@ Window {
                     mouseActive: win.activeDevice === "mouse"
                     t3Present: t3.present
                     t3Active: win.activeDevice === "t3pro"
+                    u2Present: u2.present
+                    u2Active: win.activeDevice === "u2"
                     onPickController: function (id) {
                         bridge.selectController(id); win.activeDevice = "controller"
                     }
                     onPickMouse: win.activeDevice = "mouse"
                     onPickT3: { win.activeDevice = "t3pro"; win.currentTab = 0 }
+                    onPickU2: { win.activeDevice = "u2"; win.currentTab = 0 }
                 }
 
                 // Expand only once the full-width bar actually fits. MEASURED: expanded
@@ -645,6 +664,39 @@ Window {
                         anchors.verticalCenter: parent.verticalCenter
                         visible: t3.present && t3.firmware.length > 0
                         text: "fw " + t3.firmware
+                        color: Theme.textDim
+                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS
+                    }
+                }
+                // 8BitDo Ultimate 2 status: battery + firmware, read over its receiver.
+                Row {
+                    visible: win.activeDevice === "u2"
+                    Layout.alignment: Qt.AlignVCenter
+                    spacing: 8
+                    Rectangle {
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 8; height: 8; radius: 4
+                        color: u2.present ? Theme.ok : Theme.warn
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: u2.present ? (u2.busy ? qsTranslate("UI", "Saving…") : qsTranslate("UI", "Connected"))
+                                         : qsTranslate("UI", "Not connected")
+                        color: Theme.textDim
+                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: u2.present && u2.battery >= 0
+                        text: u2.battery + "%"
+                        color: u2.battery >= 0 && u2.battery <= 15 ? Theme.warn : Theme.accent
+                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS
+                        font.weight: Font.DemiBold
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        visible: u2.present && u2.firmware.length > 0
+                        text: "fw " + u2.firmware
                         color: Theme.textDim
                         font.family: Theme.fontFamily; font.pixelSize: Theme.fontS
                     }
@@ -1028,6 +1080,18 @@ Window {
               T3MotionPage { anchors.fill: parent; visible: win.currentTab === 3 }
               T3VibrationPage { anchors.fill: parent; visible: win.currentTab === 4 }
               T3DevicePage { anchors.fill: parent; visible: win.currentTab === 5 }
+          }
+
+          Item {                                    // ---- 8BitDo Ultimate 2 content ----
+              anchors.fill: parent
+              visible: win.activeDevice === "u2"
+              U2ProfilesPage { anchors.fill: parent; visible: win.currentTab === 0 }
+              U2RemapPage { anchors.fill: parent; visible: win.currentTab === 1 }
+              U2SticksPage { anchors.fill: parent; visible: win.currentTab === 2 }
+              U2MotionPage { anchors.fill: parent; visible: win.currentTab === 3 }
+              U2VibrationPage { anchors.fill: parent; visible: win.currentTab === 4 }
+              U2LightsPage { anchors.fill: parent; visible: win.currentTab === 5 }
+              U2DevicePage { anchors.fill: parent; visible: win.currentTab === 6 }
           }
 
           Item {                                    // ---- mouse content ----

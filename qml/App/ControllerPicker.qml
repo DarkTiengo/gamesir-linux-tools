@@ -25,13 +25,18 @@ Item {
     property bool t3Present: false
     property bool t3Active: false
     property string t3Name: "Tarantula Pro"
+    // 8BitDo Ultimate 2 (driven by Ultimate2Bridge via Main).
+    property bool u2Present: false
+    property bool u2Active: false
+    property string u2Name: "Ultimate 2"
 
     signal pickController(string id)
     signal pickMouse()
     signal pickT3()
+    signal pickU2()
 
     readonly property bool multi: list.length > 1
-    readonly property bool canPick: multi || mousePresent || t3Present   // dropdown worth opening?
+    readonly property bool canPick: multi || mousePresent || t3Present || u2Present   // dropdown worth opening?
 
     // A user name wins over the model label. Names are keyed by USB PORT (identical
     // units are indistinguishable over USB — see Main's ctrlNames note).
@@ -41,7 +46,7 @@ Item {
         return (n && n.length) ? n : e.label
     }
 
-    visible: list.length > 0 || mousePresent || t3Present
+    visible: list.length > 0 || mousePresent || t3Present || u2Present
     implicitWidth: btn.width
     implicitHeight: btn.height
     onCanPickChanged: if (!canPick) menu.close()
@@ -75,12 +80,12 @@ Item {
                 text: "🖱"; font.pixelSize: 14; color: Theme.accent
             }
             ConnIcon {
-                visible: root.t3Active
+                visible: root.t3Active || root.u2Active
                 anchors.verticalCenter: parent.verticalCenter
                 wired: false; live: true; tint: Theme.accent
             }
             ConnIcon {
-                visible: !root.mouseActive && !root.t3Active
+                visible: !root.mouseActive && !root.t3Active && !root.u2Active
                 anchors.verticalCenter: parent.verticalCenter
                 property var cur: root.entryFor(root.current)
                 wired: cur ? cur.wired : null
@@ -91,7 +96,8 @@ Item {
                 id: txt
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.mouseActive ? root.mouseName
-                    : root.t3Active ? root.t3Name : root.labelFor(root.current)
+                    : root.t3Active ? root.t3Name
+                    : root.u2Active ? root.u2Name : root.labelFor(root.current)
                 color: Theme.text
                 width: Math.min(implicitWidth, btn.width - btn.pad)
                 elide: Text.ElideRight
@@ -127,7 +133,7 @@ Item {
                     required property var modelData
                     width: menu.availableWidth
                     height: 32; radius: 6
-                    property bool sel: !root.mouseActive && !root.t3Active && modelData.id === root.current
+                    property bool sel: !root.mouseActive && !root.t3Active && !root.u2Active && modelData.id === root.current
                     color: sel ? Theme.accent
                                 : (ihov.hovered ? Theme.cardHover : "transparent")
                     Row {
@@ -215,6 +221,32 @@ Item {
                 }
                 HoverHandler { id: thov }
                 TapHandler { onTapped: { root.pickT3(); menu.close() } }
+            }
+            // 8BitDo Ultimate 2 row -- only while its receiver has the pad.
+            Rectangle {
+                visible: root.u2Present
+                width: menu.availableWidth
+                height: 32; radius: 6
+                property bool sel: root.u2Active
+                color: sel ? Theme.accent : (u2hov.hovered ? Theme.cardHover : "transparent")
+                Row {
+                    anchors.verticalCenter: parent.verticalCenter
+                    anchors.left: parent.left; anchors.leftMargin: 10
+                    spacing: 8
+                    ConnIcon {
+                        anchors.verticalCenter: parent.verticalCenter
+                        wired: false; live: true
+                        tint: parent.parent.sel ? Theme.textOnAccent : Theme.accent
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: root.u2Name
+                        color: parent.parent.sel ? Theme.textOnAccent : Theme.text
+                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontM
+                    }
+                }
+                HoverHandler { id: u2hov }
+                TapHandler { onTapped: { root.pickU2(); menu.close() } }
             }
         }
     }
