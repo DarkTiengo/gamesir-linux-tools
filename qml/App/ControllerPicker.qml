@@ -25,18 +25,26 @@ Item {
     property bool t3Present: false
     property bool t3Active: false
     property string t3Name: "Tarantula Pro"
+    property int t3Count: 0              // dongles plugged in (one row each when there are several)
+    property int t3Index: -1             // the one shown
     // 8BitDo Ultimate 2 (driven by Ultimate2Bridge via Main).
     property bool u2Present: false
     property bool u2Active: false
     property string u2Name: "Ultimate 2"
+    property int u2Count: 0
+    property int u2Index: -1
 
     signal pickController(string id)
     signal pickMouse()
-    signal pickT3()
-    signal pickU2()
+    signal pickT3(int index)
+    signal pickU2(int index)
+    // "Tarantula Pro" alone, "Tarantula Pro #2" when there are several
+    function padLabel(name, count, index) { return count > 1 && index >= 0 ? name + " #" + (index + 1) : name }
+    readonly property int t3Rows: t3Count > 1 ? t3Count : (t3Present ? 1 : 0)
+    readonly property int u2Rows: u2Count > 1 ? u2Count : (u2Present ? 1 : 0)
 
     readonly property bool multi: list.length > 1
-    readonly property bool canPick: multi || mousePresent || t3Present || u2Present   // dropdown worth opening?
+    readonly property bool canPick: multi || mousePresent || t3Rows > 0 || u2Rows > 0   // dropdown worth opening?
 
     // A user name wins over the model label. Names are keyed by USB PORT (identical
     // units are indistinguishable over USB — see Main's ctrlNames note).
@@ -46,7 +54,7 @@ Item {
         return (n && n.length) ? n : e.label
     }
 
-    visible: list.length > 0 || mousePresent || t3Present || u2Present
+    visible: list.length > 0 || mousePresent || t3Rows > 0 || u2Rows > 0
     implicitWidth: btn.width
     implicitHeight: btn.height
     onCanPickChanged: if (!canPick) menu.close()
@@ -96,8 +104,8 @@ Item {
                 id: txt
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.mouseActive ? root.mouseName
-                    : root.t3Active ? root.t3Name
-                    : root.u2Active ? root.u2Name : root.labelFor(root.current)
+                    : root.t3Active ? root.padLabel(root.t3Name, root.t3Count, root.t3Index)
+                    : root.u2Active ? root.padLabel(root.u2Name, root.u2Count, root.u2Index) : root.labelFor(root.current)
                 color: Theme.text
                 width: Math.min(implicitWidth, btn.width - btn.pad)
                 elide: Text.ElideRight
@@ -196,57 +204,63 @@ Item {
                 HoverHandler { id: mhov }
                 TapHandler { onTapped: { root.pickMouse(); menu.close() } }
             }
-            // Tarantula Pro row -- only while its dongle is present.
-            Rectangle {
-                visible: root.t3Present
-                width: menu.availableWidth
-                height: 32; radius: 6
-                property bool sel: root.t3Active
-                color: sel ? Theme.accent : (thov.hovered ? Theme.cardHover : "transparent")
-                Row {
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: parent.left; anchors.leftMargin: 10
-                    spacing: 8
-                    ConnIcon {
+            // Tarantula Pro rows -- one per dongle when there are several, else only while its pad answers.
+            Repeater {
+                model: root.t3Rows
+                delegate: Rectangle {
+                    required property int index
+                    width: menu.availableWidth
+                    height: 32; radius: 6
+                    property bool sel: root.t3Active && (root.t3Count <= 1 || root.t3Index === index)
+                    color: sel ? Theme.accent : (hov.hovered ? Theme.cardHover : "transparent")
+                    Row {
                         anchors.verticalCenter: parent.verticalCenter
-                        wired: false; live: true
-                        tint: parent.parent.sel ? Theme.textOnAccent : Theme.accent
+                        anchors.left: parent.left; anchors.leftMargin: 10
+                        spacing: 8
+                        ConnIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            wired: false; live: true
+                            tint: parent.parent.sel ? Theme.textOnAccent : Theme.accent
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.padLabel(root.t3Name, root.t3Count, index)
+                            color: parent.parent.sel ? Theme.textOnAccent : Theme.text
+                            font.family: Theme.fontFamily; font.pixelSize: Theme.fontM
+                        }
                     }
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.t3Name
-                        color: parent.parent.sel ? Theme.textOnAccent : Theme.text
-                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontM
-                    }
+                    HoverHandler { id: hov }
+                    TapHandler { onTapped: { root.pickT3(index); menu.close() } }
                 }
-                HoverHandler { id: thov }
-                TapHandler { onTapped: { root.pickT3(); menu.close() } }
             }
-            // 8BitDo Ultimate 2 row -- only while its receiver has the pad.
-            Rectangle {
-                visible: root.u2Present
-                width: menu.availableWidth
-                height: 32; radius: 6
-                property bool sel: root.u2Active
-                color: sel ? Theme.accent : (u2hov.hovered ? Theme.cardHover : "transparent")
-                Row {
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.left: parent.left; anchors.leftMargin: 10
-                    spacing: 8
-                    ConnIcon {
+            // 8BitDo Ultimate 2 rows -- one per receiver when there are several.
+            Repeater {
+                model: root.u2Rows
+                delegate: Rectangle {
+                    required property int index
+                    width: menu.availableWidth
+                    height: 32; radius: 6
+                    property bool sel: root.u2Active && (root.u2Count <= 1 || root.u2Index === index)
+                    color: sel ? Theme.accent : (hov.hovered ? Theme.cardHover : "transparent")
+                    Row {
                         anchors.verticalCenter: parent.verticalCenter
-                        wired: false; live: true
-                        tint: parent.parent.sel ? Theme.textOnAccent : Theme.accent
+                        anchors.left: parent.left; anchors.leftMargin: 10
+                        spacing: 8
+                        ConnIcon {
+                            anchors.verticalCenter: parent.verticalCenter
+                            wired: false; live: true
+                            tint: parent.parent.sel ? Theme.textOnAccent : Theme.accent
+                        }
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: root.padLabel(root.u2Name, root.u2Count, index)
+                            color: parent.parent.sel ? Theme.textOnAccent : Theme.text
+                            font.family: Theme.fontFamily; font.pixelSize: Theme.fontM
+                        }
                     }
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: root.u2Name
-                        color: parent.parent.sel ? Theme.textOnAccent : Theme.text
-                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontM
-                    }
+                    HoverHandler { id: hov }
+                    TapHandler { onTapped: { root.pickU2(index); menu.close() } }
                 }
-                HoverHandler { id: u2hov }
-                TapHandler { onTapped: { root.pickU2(); menu.close() } }
             }
         }
     }

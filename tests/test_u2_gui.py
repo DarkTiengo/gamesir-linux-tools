@@ -28,6 +28,7 @@ class FakeUltimate2:
         self.record, self.keep, self.theme = record or erased_record(), keep, 2
         self.info = {'firmware': '1.02', 'receiver_firmware': '1.01', 'battery': 80, 'device': p.DEVICE_RECEIVER}
         self.writes = 0
+        self.path = '/dev/hidraw4'
 
     def __enter__(self):
         return self
@@ -61,7 +62,8 @@ class BridgeTestCase(unittest.TestCase):
         self.pad = FakeUltimate2()
         self.nodes = [('/dev/hidraw4', 1)]
         tmp = tempfile.mkdtemp()
-        for target, new in {'vendors.eightbitdo.ultimate2.protocol.open_pad': lambda **kw: self.pad,
+        self.asked_for = 'unset'
+        for target, new in {'vendors.eightbitdo.ultimate2.protocol.open_pad': self.open_pad,
                             'u2_gui.Ultimate2Bridge._current_nodes': lambda *a: tuple(self.nodes),
                             'u2_gui.backup_dir': lambda: tmp}.items():
             pt = mock.patch(target, new)
@@ -71,6 +73,12 @@ class BridgeTestCase(unittest.TestCase):
         self.bridge._timer.stop()
         self.messages = []
         self.bridge.message.connect(lambda t, e: self.messages.append((t, e)))
+
+    def open_pad(self, only=None, **kw):
+        self.asked_for = only
+        if only is not None:
+            self.pad.path = only
+        return self.pad
 
     def poll(self, call=None):
         (call or self.bridge._poll)()
@@ -84,6 +92,24 @@ class BridgeTestCase(unittest.TestCase):
 
 
 class BridgeTests(BridgeTestCase):
+    def test_two_receivers_are_listed_and_either_can_be_shown(self):
+        self.nodes = [('/dev/hidraw4', 1), ('/dev/hidraw8', 1)]
+        self.poll()
+        self.assertTrue(self.bridge.present)
+        self.assertEqual((self.bridge.deviceCount, self.bridge.deviceIndex), (2, 0))
+        self.bridge.selectDevice(0)                        # the one shown: no reset
+        self.assertTrue(self.bridge.present)
+        self.assertIsNone(self.asked_for)
+        self.bridge.selectDevice(1)
+        end = time.time() + 3
+        while (self.bridge.busy or not self.bridge.present) and time.time() < end:
+            self.app.processEvents()
+        self.assertEqual(self.asked_for, '/dev/hidraw8')
+        self.assertEqual(self.bridge.deviceIndex, 1)
+        self.nodes = [('/dev/hidraw4', 1)]
+        self.poll()
+        self.assertIsNone(self.bridge._chosen)
+
     def test_the_pad_appears_with_a_first_backup(self):
         self.poll()
         self.assertTrue(self.bridge.present)

@@ -150,7 +150,8 @@ Window {
     Connections {
         target: t3
         function onPresenceChanged() {
-            if (!t3.present && win.activeDevice === "t3pro")
+            // with several dongles the tab stays: the page says that one is not answering
+            if (!t3.present && t3.deviceCount <= 1 && win.activeDevice === "t3pro")
                 win.activeDevice = "controller"
             else if (t3.present && bridge.controllers.every(function (c) { return c.name === "Super Nova" })
                      && win.activeDevice === "controller") {
@@ -163,7 +164,7 @@ Window {
     Connections {
         target: u2
         function onPresenceChanged() {
-            if (!u2.present && win.activeDevice === "u2")
+            if (!u2.present && u2.deviceCount <= 1 && win.activeDevice === "u2")
                 win.activeDevice = "controller"
             else if (u2.present && bridge.controllers.length === 0 && !t3.present && !mouse.present
                      && win.activeDevice === "controller") {
@@ -453,14 +454,18 @@ Window {
                     mouseActive: win.activeDevice === "mouse"
                     t3Present: t3.present
                     t3Active: win.activeDevice === "t3pro"
+                    t3Count: t3.deviceCount
+                    t3Index: t3.deviceIndex
                     u2Present: u2.present
                     u2Active: win.activeDevice === "u2"
+                    u2Count: u2.deviceCount
+                    u2Index: u2.deviceIndex
                     onPickController: function (id) {
                         bridge.selectController(id); win.activeDevice = "controller"
                     }
                     onPickMouse: win.activeDevice = "mouse"
-                    onPickT3: { win.activeDevice = "t3pro"; win.currentTab = 0 }
-                    onPickU2: { win.activeDevice = "u2"; win.currentTab = 0 }
+                    onPickT3: function (index) { t3.selectDevice(index); win.activeDevice = "t3pro"; win.currentTab = 0 }
+                    onPickU2: function (index) { u2.selectDevice(index); win.activeDevice = "u2"; win.currentTab = 0 }
                 }
 
                 // Expand only once the full-width bar actually fits. MEASURED: expanded

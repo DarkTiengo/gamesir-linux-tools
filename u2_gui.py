@@ -61,9 +61,15 @@ def slot_matches(want, got):
     return True
 
 
+def usb_port(node):
+    """Sort key: the hidraw node's place in the USB tree, stable across replugs."""
+    return os.path.realpath('/sys/class/hidraw/' + os.path.basename(node) + '/device')
+
+
 class Ultimate2Bridge(QObject):
     presenceChanged = Signal()
     stateChanged = Signal()
+    devicesChanged = Signal()            # how many pads of this model, which one is shown
     busyChanged = Signal()
     message = Signal(str, bool)          # text, is_error
     _done = Signal(object)
@@ -72,6 +78,8 @@ class Ultimate2Bridge(QObject):
         super().__init__(parent)
         self._present = False
         self._nodes = ()
+        self._chosen = None              # node picked when there are several, else the first that answers
+        self._path = None                # node of the pad shown
         self._identifying = False
         self._busy = False
         self._pending = 0
@@ -91,10 +99,11 @@ class Ultimate2Bridge(QObject):
     # ---------------------------------------------------------------- worker
     def _worker(self):
         while True:
-            fn, ok_msg, identify, nodes = self._jobs.get()
+            fn, ok_msg, identify, nodes, chosen = self._jobs.get()
             result = {'ok_msg': ok_msg, 'identify': identify, 'nodes': nodes}
             try:
-                with p.open_pad(timeout=0.5) as u:
+                with p.open_pad(chosen, timeout=0.5) as u:
+                    result['path'] = u.path
                     result['info'] = dict(u.info)
                     result.update(fn(u) or {})
             except (p.ProtocolError, c.RecordError, OSError) as e:
@@ -106,7 +115,7 @@ class Ultimate2Bridge(QObject):
     def _submit(self, fn, ok_msg='', identify=False):
         self._pending += 1
         self._set_busy(True)
-        self._jobs.put((fn, ok_msg, identify, self._nodes))
+        self._jobs.put((fn, ok_msg, identify, self._nodes, self._chosen))
 
     def _set_busy(self, b):
         if b != self._busy:
@@ -121,7 +130,9 @@ class Ultimate2Bridge(QObject):
         if r.get('identify'):
             self._identifying = False
             if 'error' not in r and same:
+                self._path = r.get('path')
                 self._set_present(True)
+                self.devicesChanged.emit()
         changed = False
         if 'info' in r and r['info'] != self._info:
             self._info = r['info']
@@ -177,7 +188,7 @@ class Ultimate2Bridge(QObject):
     @staticmethod
     def _current_nodes():
         out = []
-        for path, _ in p.find_nodes():
+        for path, _ in sorted(p.find_nodes(), key=lambda n: usb_port(n[0])):
             try:
                 out.append((path, os.stat(path).st_ctime_ns))
             except OSError:
@@ -188,13 +199,40 @@ class Ultimate2Bridge(QObject):
         nodes = self._current_nodes()
         if nodes != self._nodes:
             self._nodes = nodes
+            if self._chosen not in [n for n, _ in nodes]:
+                self._chosen = None
             self._set_present(False)
+            self.devicesChanged.emit()
         if nodes and not self._present and not self._identifying:
             self._identifying = True
             self._submit(self._read_all, identify=True)
         elif self._present and not self._busy and time.monotonic() - self._last_status > STATUS_EVERY:
             self._last_status = time.monotonic()
             self._submit(lambda u: {})        # identify() refreshes battery and firmware
+
+    # ---------------------------------------------------------------- several pads
+    @Property(int, notify=devicesChanged)
+    def deviceCount(self):
+        return len(self._nodes)
+
+    @Property(int, notify=devicesChanged)
+    def deviceIndex(self):
+        paths = [n for n, _ in self._nodes]
+        cur = self._chosen or (self._path if self._present else None)
+        return paths.index(cur) if cur in paths else -1
+
+    @Slot(int)
+    def selectDevice(self, i):
+        """Show the pad behind the i-th receiver (USB port order)."""
+        if not 0 <= i < len(self._nodes) or self._nodes[i][0] == self._chosen:
+            return
+        self._chosen = self._nodes[i][0]
+        if self._present and self._path == self._chosen:     # already the one shown
+            self.devicesChanged.emit()
+            return
+        self._set_present(False)
+        self.devicesChanged.emit()
+        self._poll()
 
     # ---------------------------------------------------------------- properties
     @Property(bool, notify=presenceChanged)

@@ -153,10 +153,13 @@ def find_nodes(sys_root='/sys', dev_root='/dev'):
     return out
 
 
-def open_pad(**kw):
-    """An open Ultimate 2 that has answered as one."""
+def open_pad(only=None, **kw):
+    """An open Ultimate 2 that has answered as one: the first, or the receiver
+    at `only` when one of several is chosen."""
     error = None
     for path, js in find_nodes():
+        if only is not None and path != only:
+            continue
         pad = None
         try:
             pad = Ultimate2(path, js, **kw)
