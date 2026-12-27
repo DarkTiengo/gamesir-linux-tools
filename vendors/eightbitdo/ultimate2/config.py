@@ -271,8 +271,9 @@ class Record:
 
     # ---- profiles ----------------------------------------------------------
     def create_slot(self, n, name):
-        """A new profile in slot n that behaves like the built-in one: every
-        button sends itself, full-range sticks and triggers, full rumble, gyro off."""
+        """A new profile in slot n with plain defaults: every button sends
+        itself (extras send nothing), full-range sticks and triggers, full
+        rumble, gyro off."""
         if n not in range(SLOTS):
             raise RecordError(f'no profile slot {n}')
         o = self._offsets(n)

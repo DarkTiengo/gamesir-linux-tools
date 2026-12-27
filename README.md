@@ -135,6 +135,14 @@ can't positively identify. Fork it and customize it however you like.
 > device type before sending it anything else. Over the cable it's input-only
 > (`3537:1050`). See [Tarantula Pro (original)](docs/T3PRO.md).
 >
+> The **8BitDo Ultimate 2 Wireless** gets its own device tab too, through its
+> 2.4 GHz receiver in XInput mode (`2dc8:310b`): three profiles with rebinds (the
+> back paddles PR/PL and L4/R4 included, up to four buttons at once), sticks,
+> triggers, rumble and trigger rumble, gyro to a stick, light themes and colours,
+> and backups. The protocol comes from
+> [8bitdo-ultimate2-linux](https://github.com/MiguelSanzBr/8bitdo-ultimate2-linux)
+> by Miguel Sanz. See [8BitDo Ultimate 2](docs/8BITDO.md).
+>
 > **G7 Pro** support was contributed by [@brcly](https://github.com/brcly) and
 > verified on their hardware rather than mine. It covers the **Shadow Ember**
 > edition (`3537:109b` wired, `3537:109c` dongle), the **Amazon** edition
