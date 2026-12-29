@@ -20,6 +20,9 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   menu lists both and the mouse pages follow the one you pick.
 
 ### Fixed
+- **Motion settings are saved in every language** (#111). In French, Spanish,
+  Portuguese, German and the other translations, changes on the Motion page never
+  reached the Save list, so they were silently lost. English was unaffected.
 - **"Keep running in the tray" no longer turns itself off.** The setting was
   saved under a group name Qt treats specially in settings files, so every new
   start read it back under a different name and saw it as off. It now has its

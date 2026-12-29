@@ -13,7 +13,7 @@ Item {
     id: page
 
     property int sec: 0                                   // 0 = Aim, 1 = Tilt
-    readonly property string section: sec === 0 ? qsTranslate("UI", "Aim") : qsTranslate("UI", "Tilt")
+    readonly property string section: sec === 0 ? "Aim" : "Tilt"   // the back end's key: never translate
     property var aim: ({})
     property var tilt: ({})
     readonly property var cur: sec === 0 ? aim : tilt

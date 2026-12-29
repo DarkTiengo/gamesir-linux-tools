@@ -742,15 +742,13 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
         <translation>Executar</translation>
     </message>
     <message>
-        <location filename="../qml/App/MotionPage.qml" line="-191"/>
-        <location line="+123"/>
+        <location filename="../qml/App/MotionPage.qml" line="-68"/>
         <location line="+0"/>
         <source>Aim</source>
         <translation>Mira</translation>
     </message>
     <message>
-        <location line="-123"/>
-        <location line="+123"/>
+        <location line="+0"/>
         <source>Tilt</source>
         <translation>Inclinação</translation>
     </message>
