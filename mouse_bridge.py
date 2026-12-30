@@ -258,7 +258,7 @@ class MouseBridge(QObject):
         for usage, entry in pctoggles.load().items():
             btn = str(entry.get('button'))
             if (entry.get('profile') == (self._selected or self._active)
-                    and self._bindings.get(btn) == hostmacro.TRIGGER_NAMES[usage]):
+                    and str(self._bindings.get(btn, '')).lower() == hostmacro.TRIGGER_NAMES[usage]):
                 self._bindings[btn] = TOGGLE_LABEL
                 self._saved_macros[btn] = pctoggles.macrodef(entry)
         self.bindingsChanged.emit()

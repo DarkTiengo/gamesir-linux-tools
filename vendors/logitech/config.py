@@ -20,7 +20,7 @@ import macros       # noqa: E402  (richer key mapping for key: specs)
 
 
 # --- friendly binding labels for the UI ("Ctrl+C", "F5", "Mouse 5", "Sniper") ---
-def _usage_names():
+def _label_names():
     n = {}
     for nm, u in macros._NAMED.items():
         n.setdefault(u, nm[:1].upper() + nm[1:])        # space->Space, f5->F5, up->Up
@@ -31,16 +31,25 @@ def _usage_names():
             n[macros.char_to_key(ch)[0]] = ch
         except ValueError:
             pass
+    for i, nm in enumerate(('Left Ctrl', 'Left Shift', 'Left Alt', 'Left Meta',
+                            'Right Ctrl', 'Right Shift', 'Right Alt', 'Right Meta')):
+        n[0xE0 + i] = nm                                # modifier keys on their own
     return n
 
 
-_USAGE_NAMES = _usage_names()
+# button labels ('Ctrl+C', 'F5'); the macro code further down keeps its own
+# lowercase _USAGE_NAMES, which must parse back
+_LABEL_NAMES = _label_names()
 _MODS = [(0x01, 'Ctrl'), (0x02, 'Shift'), (0x04, 'Alt'), (0x08, 'Meta'),
          (0x10, 'RCtrl'), (0x20, 'RShift'), (0x40, 'RAlt'), (0x80, 'RMeta')]
 
 
 def _key_label(usage, mods):
-    name = _USAGE_NAMES.get(usage, 'key 0x%02x' % usage)
+    if 0xE0 <= usage <= 0xE7:
+        mods &= ~(1 << (usage - 0xE0))      # Shift held while sending Shift: just "Left Shift"
+    if usage == 0 and mods:
+        return '+'.join(m for bit, m in _MODS if mods & bit)   # modifiers alone, no key
+    name = _LABEL_NAMES.get(usage, 'key 0x%02x' % usage)
     return ''.join(m + '+' for bit, m in _MODS if mods & bit) + name
 
 
@@ -53,6 +62,8 @@ def friendly_binding(b):
         return 'Mouse %d' % (b.mouse_mask.bit_length() if b.mouse_mask else 0)
     if b.kind == 'function' and b.function == 0x0B:
         return 'G-Shift'
+    if b.kind == 'function' and b.function == 0x0A:
+        return 'Profile cycle'
     if b.kind == 'macro':
         return 'Macro'
     if b.behavior == onboard.BEHAVIOR_MACRO_STOP_ALL:

@@ -80,6 +80,7 @@ _FUNCTIONS = {'sniper': onboard.Button.sniper,                            # shif
               'dpi-down': lambda: onboard.Button.function_(0x04, param=0x00),  # prev-dpi (observed)
               'dpi-cycle': lambda: onboard.Button.function_(0x05, param=0x00), # cycle-dpi
               'stop-macros': onboard.Button.stop_macros,               # ends a running macro
+              'profile-cycle': lambda: onboard.Button.function_(0x0A, param=0x00),  # cycle-profile, as factory profiles store it
               'disabled': onboard.Button.disabled}
 
 

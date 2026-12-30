@@ -43,7 +43,7 @@
     <message>
         <location filename="../qml/App/AxisSide.qml" line="+188"/>
         <location filename="../qml/App/MotionPage.qml" line="+371"/>
-        <location filename="../qml/App/T3MotionPage.qml" line="+148"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+149"/>
         <source>Deadzone</source>
         <translation>Vùng chết</translation>
     </message>
@@ -565,7 +565,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
         <location line="+12"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="-127"/>
         <location filename="../qml/App/T3MotionPage.qml" line="-32"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="+128"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+129"/>
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
@@ -643,7 +643,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
     </message>
     <message>
         <location filename="../qml/App/MacroPage.qml" line="+148"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="-78"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-79"/>
         <source>Macro</source>
         <translation>Macro</translation>
     </message>
@@ -1086,7 +1086,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
         <translation>Hoạt động là DPI chuột dùng khi khởi động. Nút được gán DPI + / DPI − / Chuyển vòng DPI (ở thẻ Nút) sẽ chuyển qua các mức ở trên — hãy đặt các giá trị khác nhau để cảm nhận sự thay đổi.</translation>
     </message>
     <message>
-        <location filename="../qml/App/MouseKeyPicker.qml" line="+46"/>
+        <location filename="../qml/App/MouseKeyPicker.qml" line="+47"/>
         <source>Assign a key</source>
         <translation>Gán phím</translation>
     </message>
@@ -1192,7 +1192,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/App/T3MacrosPage.qml" line="+217"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="+218"/>
         <source>While held</source>
         <translation>Khi giữ</translation>
     </message>
@@ -1485,7 +1485,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
         <translation>Chuyển vòng hồ sơ</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Stop macros</source>
         <translation>Dừng macro</translation>
     </message>
@@ -1540,7 +1540,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="+87"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+88"/>
         <source>Save</source>
         <translation>Lưu</translation>
     </message>
@@ -1790,7 +1790,7 @@ Dùng Cấu hình tay cầm ở trên để sửa hoặc làm mới cài đặt.
         <location line="+55"/>
         <location filename="../qml/App/T3MotionPage.qml" line="+0"/>
         <location filename="../qml/App/T3OutputPicker.qml" line="-14"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="-86"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-87"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Mouse</source>
         <translation>Chuột</translation>
@@ -3096,12 +3096,17 @@ Deadband sẽ thử lại khi bạn chọn Cấu hình tay cầm.</translation>
         <translation>Thoát</translation>
     </message>
     <message>
-        <location filename="../qml/App/KeyGrid.qml" line="+64"/>
+        <location filename="../qml/App/KeyGrid.qml" line="+68"/>
         <source>chord onto the next key</source>
         <translation>kết hợp với phím tiếp theo</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+11"/>
+        <source>On its own:</source>
+        <translation>Riêng lẻ:</translation>
+    </message>
+    <message>
+        <location line="+60"/>
         <source>More keys (F13–F24, numpad)</source>
         <translation>Thêm phím (F13–F24, bàn phím số)</translation>
     </message>
@@ -3272,8 +3277,8 @@ Deadband sẽ thử lại khi bạn chọn Cấu hình tay cầm.</translation>
     </message>
     <message>
         <location filename="../qml/App/T3DevicePage.qml" line="-12"/>
-        <location filename="../qml/App/T3MacrosPage.qml" line="-119"/>
-        <location filename="../qml/App/T3MotionPage.qml" line="-111"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-120"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-112"/>
         <location filename="../qml/App/T3RemapPage.qml" line="+10"/>
         <location filename="../qml/App/T3VibrationPage.qml" line="-36"/>
         <source>Tarantula Pro not found. Plug its dongle in (XInput mode).</source>
@@ -3355,7 +3360,7 @@ Deadband sẽ thử lại khi bạn chọn Cấu hình tay cầm.</translation>
         <translation>(chọn)</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+64"/>
         <source>Macro button</source>
         <translation>Nút macro</translation>
     </message>
@@ -3545,7 +3550,7 @@ Deadband sẽ thử lại khi bạn chọn Cấu hình tay cầm.</translation>
         <translation>bật/tắt</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+25"/>
         <source>Pick a button</source>
         <translation>Chọn một nút</translation>
     </message>

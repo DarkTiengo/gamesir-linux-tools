@@ -12,6 +12,7 @@ Item {
     z: 1000
     property bool active: false
     signal picked(string spec)
+    property bool modifierKeys: false   // offer Shift/Ctrl/… on their own (#112)
     visible: active
 
     function close() { kp.active = false; grid.clearMods() }
@@ -48,6 +49,7 @@ Item {
             }
             KeyGrid {
                 id: grid
+                modifierKeys: kp.modifierKeys
                 onPicked: function (combo) { kp.picked("key:" + combo); kp.close() }
             }
         }

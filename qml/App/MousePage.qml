@@ -153,7 +153,8 @@ Item {
                                  onClicked: page.stage("scroll-up") }
                     PillButton { label: qsTranslate("UI", "Scroll down"); visible: mouse.kind === "glorious"
                                  onClicked: page.stage("scroll-down") }
-                    PillButton { label: qsTranslate("UI", "Profile cycle"); visible: mouse.kind === "glorious"
+                    PillButton { label: qsTranslate("UI", "Profile cycle")
+                                 visible: mouse.kind === "glorious" || page.editLayer === "default"
                                  onClicked: page.stage("profile-cycle") }
                     PillButton {
                         label: qsTranslate("UI", "Stop macros"); visible: page.editLayer === "default" && mouse.hasMacros
@@ -210,6 +211,7 @@ Item {
     // modal keyboard picker, opened by the assign panel's "Choose a key…"
     MouseKeyPicker {
         id: keyPicker
+        modifierKeys: mouse.kind === "logitech"     // the G502 X stores a lone modifier (#112)
         onPicked: function (spec) { page.stage(spec) }
     }
 }

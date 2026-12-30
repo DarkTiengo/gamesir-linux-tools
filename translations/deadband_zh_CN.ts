@@ -43,7 +43,7 @@
     <message>
         <location filename="../qml/App/AxisSide.qml" line="+188"/>
         <location filename="../qml/App/MotionPage.qml" line="+371"/>
-        <location filename="../qml/App/T3MotionPage.qml" line="+148"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+149"/>
         <source>Deadzone</source>
         <translation>死区</translation>
     </message>
@@ -565,7 +565,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <location line="+12"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="-127"/>
         <location filename="../qml/App/T3MotionPage.qml" line="-32"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="+128"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+129"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
@@ -643,7 +643,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/MacroPage.qml" line="+148"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="-78"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-79"/>
         <source>Macro</source>
         <translation>宏</translation>
     </message>
@@ -1086,7 +1086,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>“当前”是鼠标启动时使用的 DPI。设为 DPI + / DPI − / DPI 循环（在“按键”标签页）的按键会在上面的档位之间切换——给它们设置不同的值才能感受到变化。</translation>
     </message>
     <message>
-        <location filename="../qml/App/MouseKeyPicker.qml" line="+46"/>
+        <location filename="../qml/App/MouseKeyPicker.qml" line="+47"/>
         <source>Assign a key</source>
         <translation>分配按键</translation>
     </message>
@@ -1192,7 +1192,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/App/T3MacrosPage.qml" line="+217"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="+218"/>
         <source>While held</source>
         <translation>按住时</translation>
     </message>
@@ -1485,7 +1485,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>循环切换配置</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Stop macros</source>
         <translation>停止宏</translation>
     </message>
@@ -1540,7 +1540,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="+87"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+88"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1790,7 +1790,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <location line="+55"/>
         <location filename="../qml/App/T3MotionPage.qml" line="+0"/>
         <location filename="../qml/App/T3OutputPicker.qml" line="-14"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="-86"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-87"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Mouse</source>
         <translation>鼠标</translation>
@@ -3096,12 +3096,17 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>退出</translation>
     </message>
     <message>
-        <location filename="../qml/App/KeyGrid.qml" line="+64"/>
+        <location filename="../qml/App/KeyGrid.qml" line="+68"/>
         <source>chord onto the next key</source>
         <translation>与下一个按键组合</translation>
     </message>
     <message>
-        <location line="+45"/>
+        <location line="+11"/>
+        <source>On its own:</source>
+        <translation>单独：</translation>
+    </message>
+    <message>
+        <location line="+60"/>
         <source>More keys (F13–F24, numpad)</source>
         <translation>更多按键（F13–F24、数字小键盘）</translation>
     </message>
@@ -3272,8 +3277,8 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location filename="../qml/App/T3DevicePage.qml" line="-12"/>
-        <location filename="../qml/App/T3MacrosPage.qml" line="-119"/>
-        <location filename="../qml/App/T3MotionPage.qml" line="-111"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-120"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-112"/>
         <location filename="../qml/App/T3RemapPage.qml" line="+10"/>
         <location filename="../qml/App/T3VibrationPage.qml" line="-36"/>
         <source>Tarantula Pro not found. Plug its dongle in (XInput mode).</source>
@@ -3355,7 +3360,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>（选择）</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+64"/>
         <source>Macro button</source>
         <translation>宏按键</translation>
     </message>
@@ -3545,7 +3550,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>切换</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+25"/>
         <source>Pick a button</source>
         <translation>选择按键</translation>
     </message>

@@ -66,6 +66,9 @@ for _i in range(26):
 for _i in range(9):
     _USAGE_NAMES[0x1E + _i] = str(_i + 1)
 _USAGE_NAMES[0x27] = '0'
+for _i, _nm in enumerate(('Left Ctrl', 'Left Shift', 'Left Alt', 'Left Meta',
+                          'Right Ctrl', 'Right Shift', 'Right Alt', 'Right Meta')):
+    _USAGE_NAMES[0xE0 + _i] = _nm
 _MODS = [(0x01, 'Ctrl'), (0x02, 'Shift'), (0x04, 'Alt'), (0x08, 'Meta')]
 
 

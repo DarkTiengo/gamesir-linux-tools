@@ -30,6 +30,12 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   their own pad (#75).
 
 ### Fixed
+- **G502 X: Shift, Ctrl, Alt and Meta on their own, and Profile cycle** (#112).
+  "Choose a key…" has a new "On its own" row, so a button can be just Left Shift
+  (or any of the eight modifier keys) instead of only a combination, and a button
+  can now cycle the onboard profiles. Modifier keys already on a button show their
+  name ("Left Shift") instead of a code like `key 0xe1`, and key labels are
+  capitalised again ("Ctrl+C", "F5", "Space").
 - **Motion settings are saved in every language** (#111). In French, Spanish,
   Portuguese, German and the other translations, changes on the Motion page never
   reached the Save list, so they were silently lost. English was unaffected.

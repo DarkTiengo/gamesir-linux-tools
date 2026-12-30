@@ -25,6 +25,10 @@ Column {
     readonly property real ku: 28       // key unit (px)
     readonly property real kgap: 4
     property bool showExtended: false    // reveal F13–F24 + numpad + system keys
+    // A row of modifier keys picked ON THEIR OWN (a button that is Shift, say).
+    // Off by default: only pickers whose device stores a lone modifier turn it on.
+    property bool modifierKeys: false
+    function chooseAlone(k) { kg.picked(k); kg.clearMods() }
 
     readonly property var rows: [
         [{t:"Esc",k:"esc"},{t:"F1",k:"f1"},{t:"F2",k:"f2"},{t:"F3",k:"f3"},{t:"F4",k:"f4"},{t:"F5",k:"f5"},{t:"F6",k:"f6"},{t:"F7",k:"f7"},{t:"F8",k:"f8"},{t:"F9",k:"f9"},{t:"F10",k:"f10"},{t:"F11",k:"f11"},{t:"F12",k:"f12"}],
@@ -63,6 +67,32 @@ Column {
             anchors.verticalCenter: parent.verticalCenter
             text: qsTranslate("UI", "chord onto the next key"); color: Theme.textFaint
             font.family: Theme.fontFamily; font.pixelSize: Theme.fontS
+        }
+    }
+
+    // modifier keys on their own (the toggles above only combine with a key)
+    Row {
+        visible: kg.modifierKeys
+        spacing: 6
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: qsTranslate("UI", "On its own:"); color: Theme.textFaint
+            font.family: Theme.fontFamily; font.pixelSize: Theme.fontS
+        }
+        Repeater {
+            model: [{k:"leftctrl",t:"L Ctrl"},{k:"leftshift",t:"L Shift"},{k:"leftalt",t:"L Alt"},{k:"leftmeta",t:"L Meta"},
+                    {k:"rightctrl",t:"R Ctrl"},{k:"rightshift",t:"R Shift"},{k:"rightalt",t:"R Alt"},{k:"rightmeta",t:"R Meta"}]
+            delegate: Rectangle {
+                required property var modelData
+                radius: 6; height: 26; width: lt.implicitWidth + 14
+                color: lh.hovered ? Theme.accent : Theme.bg
+                border.color: lh.hovered ? Theme.accent : Theme.cardBorder; border.width: 1
+                Text { id: lt; anchors.centerIn: parent; text: modelData.t
+                       color: lh.hovered ? Theme.textOnAccent : Theme.text
+                       font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
+                HoverHandler { id: lh }
+                TapHandler { onTapped: kg.chooseAlone(modelData.k) }
+            }
         }
     }
 
