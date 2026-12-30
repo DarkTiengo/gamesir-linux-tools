@@ -57,7 +57,9 @@ The configurable models offer:
   in one verified write.
 - **Mouse profiles** — all five onboard profiles: pick which one you're editing,
   name them, switch which one the mouse runs, and restore any of them to the
-  mouse's own factory copy. **Back up** the whole mouse to one file and restore it.
+  mouse's own factory copy. A mouse set up by Deadband starts with two (the
+  factory ones); **+** adds the rest as copies. **Back up** the whole mouse to one
+  file and restore it.
 - **Glorious Model D Wireless** (cable or receiver) — button remaps, onboard
   macros (once, while held, or on/off), 1–6 DPI stages, report rate, lift-off,
   debounce, sleep timer, and lighting, on all three onboard profiles, plus

@@ -165,6 +165,13 @@ Kaleid) is handed back to games. Both need a desktop that shows tray icons; on
 GNOME that takes the AppIndicator extension. You can also start Deadband in the
 tray yourself with `deadband --tray`.
 
+Deadband opens on the device you last picked in the device menu: pick the mouse
+once, and it opens on the mouse from then on, as soon as the mouse shows up after
+starting. A device that only turns up later, such as a wireless mouse waking up a
+few minutes in, doesn't take over the page you're on. Automatic switches, like
+falling back to the controller when the mouse is unplugged, don't change what's
+remembered.
+
 ### Game profiles
 
 The gamepad button in the top bar, next to ⚙, opens **Game profiles** (Linux).
@@ -214,9 +221,12 @@ factory profiles as before.
 If a slot already holds data Deadband doesn't recognise, setup leaves it alone and
 changes nothing.
 
+The G502 X ships with two factory profiles, so setup gives you profiles **1** and
+**2**. Add the other three with the **+** after the profile pills (see below).
+
 ### Mouse profiles
 
-The mouse stores **five profiles**, shown as pills in the header. Two different
+The mouse has room for **five profiles**, shown as pills in the header. Two different
 things are marked, because they're often not the same profile:
 
 - **Filled pill** — the profile you're editing.
@@ -234,10 +244,17 @@ in the mouse's own ROM. That's a real factory restore rather than defaults inven
 by the app. It's around a hundred reads and writes, so it takes a few seconds with
 the controls disabled while it runs.
 
+**+** after the pills appears while a profile slot is empty (a mouse set up by
+Deadband starts with two; one set up by G HUB usually has all five). It copies the
+profile you're editing into the next empty slot as an unnamed **Profile N**, and
+shows the new one. A backup is saved first, the copy is read back, and the profile
+list is updated last, so a failure partway leaves the mouse as it was. A slot
+holding data Deadband doesn't recognise is never written over.
+
 ### Back up the whole mouse
 
 **⚙ Settings → Devices → Mouse backup (G502 X)** saves everything to one JSON file you
-choose: all five profiles with their names, buttons on both layers, DPI stages and
+choose: every profile with its name, buttons on both layers, DPI stages and
 polling rate, every macro, the Toggle macros Deadband plays, and which profile is
 active. Edits you haven't applied yet aren't part of it.
 
@@ -251,8 +268,14 @@ fails the previous settings are put back.
 
 Pick a button on the left, assign it on the right. Targets are the mouse buttons
 (M1–M5), a keyboard key or combination, the DPI controls (up, down, cycle, and
-**Sniper**, the hold-to-drop-DPI button), **Stop macros** (ends a macro set to
-play until stopped), or **Disabled**.
+**Sniper**, the hold-to-drop-DPI button), **Profile cycle** (steps through the
+mouse's profiles, the way the button under the wheel does out of the box),
+**Stop macros** (ends a macro set to play until stopped), or **Disabled**.
+
+In **Choose a key…**, the Ctrl, Shift, Alt and Meta toggles combine with the next
+key you click (Ctrl+C). To make a button *be* a modifier, for example a thumb
+button that works as Shift while held, use the **On its own** row: left and right
+Ctrl, Shift, Alt and Meta.
 
 **G-Shift** is a second layer: hold a button assigned as the G-Shift trigger and
 every other button uses its G-Shift binding instead. Switch between **Default** and
@@ -420,6 +443,7 @@ the controller reappears under a different ID. Known so far:
 | G7 Pro 8K PC, newer plain black units (receiver) | `3537:1035` | `3537:10b8` |
 | G7 SE, firmware 6.64 | `3537:10a0` | `3537:1082` |
 | G7 Pro Shadow Ember, pad firmware 2.55 (wired) | `3537:109b` | `3537:1022` |
+| Tarantula Pro for Xbox, firmware 2.04 (wired) | `3537:1044` | `3537:1045` (no rumble) |
 
 A kernel setting fixes it by making that first request the way Windows does. To
 try it until the next reboot:
@@ -445,6 +469,15 @@ in `/etc/default/grub` (then `sudo grub-mkconfig -o /boot/grub/grub.cfg`), for
 systemd-boot the `options` line in your entry under `/boot/loader/entries/`. Your
 distribution's documentation on kernel parameters covers the rest.
 
+**Tarantula Pro for Xbox (wired).** Its message is
+`unable to read config index 0 descriptor/all`, and the fallback (`3537:1045`)
+has buttons but no rumble. With `3537:1044:r` set, it comes up as `3537:1042` with
+the `xpad` driver, and the grip motors rumble in games. `xpad` doesn't drive the
+trigger motors, and the gyro doesn't work there. If it was plugged in while the
+computer started, it can still come up as `1045`; unplugging and replugging fixes
+that. Reported on one controller, firmware 2.04, in
+[#43](https://github.com/broroeror/deadband/issues/43).
+
 ### Volume and media keys do nothing (Cyclone 2, G7 Pro)
 
 The Cyclone 2 and the G7 Pro send media keys, but they describe them to Linux in a
@@ -468,6 +501,24 @@ reboot. Bind them from the **Numpad** tab of the key picker. Only the descriptio
 changes: nothing is written to the controller.
 
 The install prints the two files it added, and removing those undoes it.
+
+### No vibration in games: G7 Pro on its dongle as `3537:6701`
+
+On some G7 Pros, the dongle shows up as `3537:6701` (its HID game mode). Games
+see the buttons and sticks, but nothing vibrates: the dongle accepts a vibration
+report (output report 2), and no Linux driver sends it. Binding the pad to the
+kernel's Xbox driver doesn't help either, because that driver sends a different
+report the dongle ignores.
+
+A community member wrote a small program that does send it: it hands games a
+virtual Xbox pad with vibration and passes their vibration on to the real one.
+It needs write access to `/dev/uinput` and to the pad, and games have to be told
+to ignore the real pad, for example with
+`SDL_GAMECONTROLLER_IGNORE_DEVICES=0x3537/0x6701`. It's described, with its source,
+in [#115](https://github.com/broroeror/deadband/issues/115). It isn't part of
+Deadband and hasn't been tested by us; at the time of writing it had been tried
+on one pad in one game. Read it before building and running it, as with any code
+from the internet.
 
 ### Settings don't stick, or a restore reports unconfirmed blocks
 
