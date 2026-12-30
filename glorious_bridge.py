@@ -455,6 +455,14 @@ class GloriousBridge(QObject):
     def needsProfileSetup(self):
         return False
 
+    @Property(bool, constant=True)
+    def canAddProfile(self):
+        return False                    # three fixed onboard profiles
+
+    @Slot()
+    def addProfile(self):
+        pass
+
     @Slot()
     def setupProfiles(self):
         pass

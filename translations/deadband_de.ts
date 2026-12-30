@@ -3589,5 +3589,10 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <source>Saving a remap on this button removes its macro.</source>
         <translation>Eine Belegung auf dieser Taste entfernt ihr Makro.</translation>
     </message>
+    <message>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>Profil hinzufügen: kopiert das ausgewählte Profil in den nächsten freien Platz</translation>
+    </message>
 </context>
 </TS>

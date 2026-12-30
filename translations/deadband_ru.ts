@@ -3589,5 +3589,10 @@ Deadband повторит попытку при выборе «Настроит�
         <source>Saving a remap on this button removes its macro.</source>
         <translation>Сохранение назначения на этой кнопке удаляет её макрос.</translation>
     </message>
+    <message>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>Добавить профиль: копирует выбранный профиль в следующий свободный слот</translation>
+    </message>
 </context>
 </TS>

@@ -3589,5 +3589,10 @@ Deadband will retry when you choose Configure controller.</source>
         <source>Saving a remap on this button removes its macro.</source>
         <translation>このボタンに割り当てを保存するとマクロは削除されます。</translation>
     </message>
+    <message>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>プロファイルを追加：選択中のプロファイルを次の空きスロットにコピーします</translation>
+    </message>
 </context>
 </TS>

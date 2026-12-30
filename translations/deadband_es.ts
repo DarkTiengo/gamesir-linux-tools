@@ -3589,5 +3589,10 @@ Deadband reintentará al elegir Configurar mando.</translation>
         <source>Saving a remap on this button removes its macro.</source>
         <translation>Guardar una asignación en este botón elimina su macro.</translation>
     </message>
+    <message>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>Añadir un perfil: copia el perfil seleccionado en la siguiente ranura libre</translation>
+    </message>
 </context>
 </TS>

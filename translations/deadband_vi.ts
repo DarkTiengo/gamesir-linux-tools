@@ -3589,5 +3589,10 @@ Deadband sẽ thử lại khi bạn chọn Cấu hình tay cầm.</translation>
         <source>Saving a remap on this button removes its macro.</source>
         <translation>Lưu cách gán trên nút này sẽ xóa macro của nó.</translation>
     </message>
+    <message>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>Thêm cấu hình: sao chép cấu hình đang chọn vào ô trống tiếp theo</translation>
+    </message>
 </context>
 </TS>

@@ -3589,5 +3589,10 @@ Deadband réessaiera lorsque vous choisirez Configurer la manette.</translation>
         <source>Saving a remap on this button removes its macro.</source>
         <translation>Enregistrer une affectation sur ce bouton supprime sa macro.</translation>
     </message>
+    <message>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>Ajouter un profil : copie le profil sélectionné dans le prochain emplacement libre</translation>
+    </message>
 </context>
 </TS>

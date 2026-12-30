@@ -18,6 +18,10 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   whose notes on this mouse's protocol helped.
 - **More than one mouse.** With a G502 X and a Model D both connected, the device
   menu lists both and the mouse pages follow the one you pick.
+- **G502 X: add profiles 3 to 5** (#109). Deadband's first-time setup copies the
+  mouse's factory profiles, and a G502 X ships with only two, so a mouse set up
+  by Deadband (not G HUB) showed only profiles 1 and 2. A **+** after the profile
+  buttons now copies the selected profile into the next empty slot, up to five.
 - **Original GameSir Tarantula Pro** (2024, not the 8K) on its 2.4 GHz dongle
   (`3537:103e`, XInput mode), in its own device tab: lights with a live drawing,
   rebinds to pad buttons, keyboard, mouse or media keys with turbo and toggle,

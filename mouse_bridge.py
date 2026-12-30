@@ -108,6 +108,7 @@ class MouseBridge(QObject):
         self._profiles = []             # [{index, sector, name, enabled}] from the directory
         self._selected = 0              # sector being EDITED (0 = follow the active one)
         self._button_count = 0
+        self._profile_slots = 0         # profile slots the mouse has (5 on a G502 X)
         self._battery = -1              # state-of-charge %, -1 = unknown
         self._wireless = False
         self._status = ''
@@ -547,6 +548,45 @@ class MouseBridge(QObject):
             except Exception as e:
                 self._profileDone.emit(False, f'setup failed: {e}', 0)
 
+    @Property(bool, notify=profilesChanged)
+    def canAddProfile(self):
+        """A profile slot is free (a mouse set up by Deadband lists only its two
+        factory profiles; #109) and nothing is staged or running."""
+        return (self._present and not self._needs_setup
+                and 0 < len(self._profiles) < self._profile_slots)
+
+    @Slot()
+    def addProfile(self):
+        """Copy the SELECTED profile into the next free slot and list it
+        (config.add_profile). Off-thread; then the new profile is shown."""
+        if self._busy or self._refuse_if_factory() or not self.canAddProfile:
+            return
+        if self._pending or self._pending_sensor or self._pending_macros:
+            self._set_apply('⚠ apply or discard your staged changes first')
+            return
+        self._busy = True
+        self.busyChanged.emit()
+        self._set_apply('Adding a profile…')
+        threading.Thread(target=self._add_profile_worker, args=(self._selected,),
+                         daemon=True).start()
+
+    def _add_profile_worker(self, source):
+        with self._io:
+            dev = hidpp.find_device()
+            if dev is None:
+                self._profileDone.emit(False, 'mouse not accessible — connected and permitted?', 0)
+                return
+            try:
+                with dev:
+                    info = dev.onboard_info()
+                    ok, msg, new = logi_config.add_profile(dev, info, source)
+                    now = dev.current_profile()
+                if ok:
+                    self._selected = new            # show the new copy (refresh keeps it)
+                self._profileDone.emit(ok, msg, now)
+            except Exception as e:
+                self._profileDone.emit(False, f'adding a profile failed: {e}', 0)
+
     @Slot(int, str)
     def renameProfile(self, sector, name):
         """Rename a profile (a flash write, so it's gated + backed up like any
@@ -866,6 +906,7 @@ class MouseBridge(QObject):
             try:
                 with dev:
                     info = dev.onboard_info()
+                    self._profile_slots = info.get('profile_count', 0)
                     self._needs_setup = logi_config.factory_only(dev)
                     active = dev.current_profile()
                     profiles = self._read_profiles(dev)

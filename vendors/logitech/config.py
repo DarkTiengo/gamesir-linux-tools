@@ -766,6 +766,68 @@ def _directory_bytes(entries, size):
     return bytes(body) + onboard.crc16_ccitt(bytes(body)).to_bytes(2, 'big')
 
 
+def add_profile(dev, info, source):
+    """Fill the next empty profile slot with a copy of profile `source` and list
+    it in the directory (#109). Deadband's first-time setup copies only the
+    factory profiles -- two on a G502 X -- so slots 3-5 stay unlisted; G HUB
+    lists all five. Returns (ok, message, new_sector).
+
+    The copy is the source sector byte for byte with its name cleared (so it
+    shows as "Profile N", not a second "Default"), CRC recomputed. Macro sectors
+    it points to are shared, which is safe: a macro edit always writes a NEW
+    sector and repoints only the edited profile, and a sector stays "in use"
+    while any listed profile references it. Same order as the setup: the slot
+    first, the directory LAST, so a failure before the directory write leaves
+    everything the mouse uses as it was. The slot must be erased flash or a
+    valid profile the directory no longer lists; anything else is left alone."""
+    size = info['sector_size']
+    if factory_only(dev):
+        return False, 'set up editable profiles first', 0
+    headers = list(dev.profile_headers())
+    listed = {s for s, _en in headers}
+    if source not in listed:
+        return False, 'that profile is not on the mouse - nothing was changed', 0
+    free = [s for s in range(1, info['profile_count'] + 1) if s not in listed]
+    if not free:
+        return False, f"all {info['profile_count']} profile slots are in use", 0
+    target = free[0]
+    src = dev.read_sector(source, size)
+    prof = onboard.OnboardProfile.decode(src, sector=source)
+    if not prof.crc_ok:
+        return False, 'the profile to copy does not read back cleanly - nothing was changed', 0
+    ok, why = _plausible_profile(prof)
+    if not ok:
+        return False, f'the profile to copy does not look valid ({why}) - nothing was changed', 0
+    body = bytearray(src)
+    body[160:208] = b'\x00' * 48                    # unnamed: this device pads names with 0x00
+    body[-2:] = onboard.crc16_ccitt(bytes(body[:-2])).to_bytes(2, 'big')
+    payload = bytes(body)
+    current = dev.read_sector(target, size)
+    if set(current) not in ({0xFF}, {0x00}) and not onboard.OnboardProfile.decode(
+            current, sector=target).crc_ok:
+        return False, (f'profile slot {target} holds data Deadband does not recognise, '
+                       'so it was left alone - nothing was changed'), 0
+    directory = _directory_bytes(headers + [(target, 1)], size)
+    try:
+        remap.backup_all(dev, info, [(hidpp.RAM_DIRECTORY, 1), (target, 1)] + headers)
+    except OSError as e:
+        return False, f'could not save the safety backup ({e}) - nothing was changed', 0
+    try:
+        dev.write_sector(target, payload)
+        if dev.read_sector(target, size) != payload:
+            return False, (f'profile slot {target} did not read back correctly; the mouse '
+                           'lists the same profiles as before'), 0
+    except Exception as e:
+        return False, f'writing profile slot {target} failed ({e}); the mouse lists the same profiles as before', 0
+    try:
+        dev.write_sector(hidpp.RAM_DIRECTORY, directory)
+        if dev.read_sector(hidpp.RAM_DIRECTORY, size) != directory:
+            return False, 'the profile list did not read back correctly (a backup was saved)', 0
+    except Exception as e:
+        return False, f'writing the profile list failed ({e}); a backup was saved', 0
+    return True, f'added profile {len(headers) + 1}', target
+
+
 def setup_editable_profiles(dev, info):
     """First-time setup for a mouse still on its factory profiles: copy each ROM
     profile into the matching RAM slot (1, 2, ...) with a valid CRC, then write
