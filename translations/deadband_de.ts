@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+946"/>
+        <location filename="../qml/Main.qml" line="+985"/>
         <source>Left Stick</source>
         <translation>Linker Stick</translation>
     </message>
@@ -482,8 +482,8 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+3"/>
-        <source>Lighting is shared by all controller profiles (P1–P4): switching profile doesn&apos;t change it.</source>
-        <translation>Alle Controllerprofile P1–P4 teilen die Beleuchtung; ein Profilwechsel ändert sie nicht.</translation>
+        <source>Each controller profile (P1–P4) has its own lighting: this page edits the selected profile&apos;s.</source>
+        <translation>Jedes Controllerprofil (P1–P4) hat eine eigene Beleuchtung; diese Seite bearbeitet die des gewählten Profils.</translation>
     </message>
     <message>
         <location line="+32"/>
@@ -1435,7 +1435,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-977"/>
+        <location filename="../qml/Main.qml" line="-1016"/>
         <source>Buttons</source>
         <translation>Tasten</translation>
     </message>
@@ -1583,7 +1583,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+403"/>
+        <location filename="../qml/Main.qml" line="+442"/>
         <location line="+574"/>
         <source>Configure controller</source>
         <translation>Controller konfigurieren</translation>
@@ -1960,7 +1960,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Test läuft…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1375"/>
+        <location filename="../qml/Main.qml" line="-1414"/>
         <source>this profile</source>
         <translation>dieses Profil</translation>
     </message>
@@ -1986,12 +1986,12 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
-        <location line="+938"/>
+        <location line="+977"/>
         <source>Motion</source>
         <translation>Bewegung</translation>
     </message>
     <message>
-        <location line="-937"/>
+        <location line="-976"/>
         <source>Device</source>
         <translation>Gerät</translation>
     </message>
@@ -2002,17 +2002,17 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
-        <location line="+911"/>
+        <location line="+950"/>
         <source>Macros</source>
         <translation>Makros</translation>
     </message>
     <message>
-        <location line="-909"/>
+        <location line="-948"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+202"/>
         <source>Theme imported</source>
         <translation>Design importiert</translation>
     </message>

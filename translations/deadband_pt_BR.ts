@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+946"/>
+        <location filename="../qml/Main.qml" line="+985"/>
         <source>Left Stick</source>
         <translation>Analógico esquerdo</translation>
     </message>
@@ -482,8 +482,8 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
     </message>
     <message>
         <location line="+3"/>
-        <source>Lighting is shared by all controller profiles (P1–P4): switching profile doesn&apos;t change it.</source>
-        <translation>A iluminação é compartilhada entre P1–P4: trocar de perfil não a altera.</translation>
+        <source>Each controller profile (P1–P4) has its own lighting: this page edits the selected profile&apos;s.</source>
+        <translation>Cada perfil do controle (P1–P4) tem sua própria iluminação: esta página edita a do perfil selecionado.</translation>
     </message>
     <message>
         <location line="+32"/>
@@ -1435,7 +1435,7 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-977"/>
+        <location filename="../qml/Main.qml" line="-1016"/>
         <source>Buttons</source>
         <translation>Botões</translation>
     </message>
@@ -1583,7 +1583,7 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+403"/>
+        <location filename="../qml/Main.qml" line="+442"/>
         <location line="+574"/>
         <source>Configure controller</source>
         <translation>Configurar controle</translation>
@@ -1960,7 +1960,7 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
         <translation>Testando…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1375"/>
+        <location filename="../qml/Main.qml" line="-1414"/>
         <source>this profile</source>
         <translation>este perfil</translation>
     </message>
@@ -1986,12 +1986,12 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
     </message>
     <message>
         <location line="+1"/>
-        <location line="+938"/>
+        <location line="+977"/>
         <source>Motion</source>
         <translation>Movimento</translation>
     </message>
     <message>
-        <location line="-937"/>
+        <location line="-976"/>
         <source>Device</source>
         <translation>Dispositivo</translation>
     </message>
@@ -2002,17 +2002,17 @@ Use Configurar controle acima para editar ou atualizar as configurações.</tran
     </message>
     <message>
         <location line="+1"/>
-        <location line="+911"/>
+        <location line="+950"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location line="-909"/>
+        <location line="-948"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+202"/>
         <source>Theme imported</source>
         <translation>Tema importado</translation>
     </message>

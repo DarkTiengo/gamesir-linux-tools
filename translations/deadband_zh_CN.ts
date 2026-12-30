@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+946"/>
+        <location filename="../qml/Main.qml" line="+985"/>
         <source>Left Stick</source>
         <translation>左摇杆</translation>
     </message>
@@ -482,8 +482,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+3"/>
-        <source>Lighting is shared by all controller profiles (P1–P4): switching profile doesn&apos;t change it.</source>
-        <translation>所有手柄配置文件（P1–P4）共用灯光，切换配置文件不会改变灯光。</translation>
+        <source>Each controller profile (P1–P4) has its own lighting: this page edits the selected profile&apos;s.</source>
+        <translation>每个手柄配置文件（P1–P4）都有自己的灯光，此页面编辑的是所选配置文件的灯光。</translation>
     </message>
     <message>
         <location line="+32"/>
@@ -1435,7 +1435,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-977"/>
+        <location filename="../qml/Main.qml" line="-1016"/>
         <source>Buttons</source>
         <translation>按键</translation>
     </message>
@@ -1583,7 +1583,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+403"/>
+        <location filename="../qml/Main.qml" line="+442"/>
         <location line="+574"/>
         <source>Configure controller</source>
         <translation>配置手柄</translation>
@@ -1960,7 +1960,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>测试中…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1375"/>
+        <location filename="../qml/Main.qml" line="-1414"/>
         <source>this profile</source>
         <translation>此配置文件</translation>
     </message>
@@ -1986,12 +1986,12 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+938"/>
+        <location line="+977"/>
         <source>Motion</source>
         <translation>体感</translation>
     </message>
     <message>
-        <location line="-937"/>
+        <location line="-976"/>
         <source>Device</source>
         <translation>设备</translation>
     </message>
@@ -2002,17 +2002,17 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+911"/>
+        <location line="+950"/>
         <source>Macros</source>
         <translation>宏</translation>
     </message>
     <message>
-        <location line="-909"/>
+        <location line="-948"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+202"/>
         <source>Theme imported</source>
         <translation>主题已导入</translation>
     </message>

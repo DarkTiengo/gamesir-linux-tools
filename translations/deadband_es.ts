@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+946"/>
+        <location filename="../qml/Main.qml" line="+985"/>
         <source>Left Stick</source>
         <translation>Stick izquierdo</translation>
     </message>
@@ -482,8 +482,8 @@ Usa Configurar mando arriba para editar o actualizar los ajustes.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Lighting is shared by all controller profiles (P1–P4): switching profile doesn&apos;t change it.</source>
-        <translation>La iluminación es común a P1–P4: cambiar de perfil no la modifica.</translation>
+        <source>Each controller profile (P1–P4) has its own lighting: this page edits the selected profile&apos;s.</source>
+        <translation>Cada perfil del mando (P1–P4) tiene su propia iluminación: esta página edita la del perfil seleccionado.</translation>
     </message>
     <message>
         <location line="+32"/>
@@ -1435,7 +1435,7 @@ Usa Configurar mando arriba para editar o actualizar los ajustes.</translation>
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-977"/>
+        <location filename="../qml/Main.qml" line="-1016"/>
         <source>Buttons</source>
         <translation>Botones</translation>
     </message>
@@ -1583,7 +1583,7 @@ Usa Configurar mando arriba para editar o actualizar los ajustes.</translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+403"/>
+        <location filename="../qml/Main.qml" line="+442"/>
         <location line="+574"/>
         <source>Configure controller</source>
         <translation>Configurar mando</translation>
@@ -1960,7 +1960,7 @@ Usa Configurar mando arriba para editar o actualizar los ajustes.</translation>
         <translation>Probando…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1375"/>
+        <location filename="../qml/Main.qml" line="-1414"/>
         <source>this profile</source>
         <translation>este perfil</translation>
     </message>
@@ -1986,12 +1986,12 @@ Usa Configurar mando arriba para editar o actualizar los ajustes.</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+938"/>
+        <location line="+977"/>
         <source>Motion</source>
         <translation>Movimiento</translation>
     </message>
     <message>
-        <location line="-937"/>
+        <location line="-976"/>
         <source>Device</source>
         <translation>Dispositivo</translation>
     </message>
@@ -2002,17 +2002,17 @@ Usa Configurar mando arriba para editar o actualizar los ajustes.</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+911"/>
+        <location line="+950"/>
         <source>Macros</source>
         <translation>Macros</translation>
     </message>
     <message>
-        <location line="-909"/>
+        <location line="-948"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+163"/>
+        <location line="+202"/>
         <source>Theme imported</source>
         <translation>Tema importado</translation>
     </message>

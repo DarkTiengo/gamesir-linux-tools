@@ -39,6 +39,13 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   mouse waking up minutes in, doesn't take over the page you're on.
 
 ### Fixed
+- **G7 Pro 8K PC: ring lighting on profiles 2 to 4** (#104). Each controller
+  profile has its own ring lighting, but Deadband only read and wrote profile 1's,
+  so on P2 to P4 the Lights page said "Applied" while the ring never changed (and
+  quietly edited P1's instead). The Lights page now edits the selected profile's
+  ring; auto on/off, the sleep timer and the dock LED stay shared. Backups now
+  cover all four profiles' lighting, and older backup files still restore.
+  Thanks to @Veyrqo.
 - **G502 X: Shift, Ctrl, Alt and Meta on their own, and Profile cycle** (#112).
   "Choose a key…" has a new "On its own" row, so a button can be just Left Shift
   (or any of the eight modifier keys) instead of only a combination, and a button
