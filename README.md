@@ -5,9 +5,9 @@
 # Deadband — a Linux configuration app for controllers and mice
 
 A Linux GUI for gaming input devices, driven over each device's vendor (hidraw)
-interface (or vendor-class USB for the G7 Pro, G7 SE and Kaleid). Currently
-supports the **GameSir Cyclone 2**, **G7 Pro**, **G7 Pro 8K PC**, **G7 SE**,
-**Nova 2 Lite** and **Tarantula Pro 8K** controllers, the **GameSir Super Nova** (remaps,
+interface (or vendor-class USB for the G7 Pro, G7 SE, G7 HE and Kaleid). Currently
+supports the **GameSir Cyclone 2**, **G7 Pro**, **G7 Pro 8K PC**, **G7 SE**, **G7 HE**,
+**Nova 2 Lite**, **Tarantula Pro 8K** and original **Tarantula Pro** controllers, the **GameSir Super Nova** (remaps,
 vibration, deadzones and battery, over its 2.4 GHz dongle), the **GameSir Kaleid**
 (lighting only) and the
 **Logitech G502 X LIGHTSPEED** mouse (see Tested hardware); the protocol modules are per-vendor
@@ -129,6 +129,13 @@ can't positively identify. Fork it and customize it however you like.
 > trigger vibration, report rate and Backup & Restore. 6.64 only reaches 1069
 > when the PC firmware enumerates it first (plug it in at the boot menu); a
 > hot-plugged pad falls back to `3537:1082`. See [G7 SE support](docs/g7se.md).
+>
+> The **G7 HE** (`3537:1065`, firmware 6.64, wired) is configured like a G7 SE on
+> 6.64, with four profiles: L4/R4 remaps, sticks, triggers, grip and trigger
+> vibration, a 250/500/1000 Hz report rate per profile, and Backup & Restore. Only
+> the rear buttons are remappable for now, and only firmware 6.64 is enabled. It
+> was added and verified on their own pad by
+> [@cullam3n](https://github.com/cullam3n).
 >
 > The **Tarantula Pro 8K** is configured in its PC mode, `3537:103d`: rebinds for all
 > nine extra buttons (L4, R4, C1–C4, T1–T3), macros, sticks, triggers, gyro and
@@ -505,7 +512,10 @@ everything it does is **reversible** and stays **on your machine**. The specific
   The G7 Pro 8K PC Royal2 and Championship editions were added by their owners,
   and the Nova 2 Lite by [@ry2x](https://github.com/ry2x).
   The Super Nova (dongle `3537:103e`) was verified by its contributor; over its
-  USB-C cable it's input-only.
+  USB-C cable it's input-only. The G7 HE (`3537:1065`) was added by
+  [@cullam3n](https://github.com/cullam3n) and the original Tarantula Pro (dongle
+  `3537:103e`) by [@DarkTiengo](https://github.com/DarkTiengo), each verified on
+  their own pad.
   Treat anything not listed as unproven and use it at your own risk.
 
 ## How it works

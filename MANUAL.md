@@ -161,7 +161,7 @@ you turn them on:
   use its menu to quit.
 
 While the window is hidden, a controller you were configuring (G7 Pro, G7 SE,
-Kaleid) is handed back to games. Both need a desktop that shows tray icons; on
+G7 HE, Kaleid) is handed back to games. Both need a desktop that shows tray icons; on
 GNOME that takes the AppIndicator extension. You can also start Deadband in the
 tray yourself with `deadband --tray`.
 
@@ -193,8 +193,8 @@ doesn't change anything.
   in the tray** under [Startup and tray](#startup-and-tray).
 - Only the profile switch is sent; the profiles themselves aren't changed.
 - The controller has to be one that can switch profiles from the computer
-  (Cyclone 2, G7 Pro 8K PC, Tarantula 8K). The G7 Pro and G7 SE switch profiles
-  only with their own button, so game profiles leave them alone.
+  (Cyclone 2, G7 Pro 8K PC, Tarantula 8K). The G7 Pro, G7 SE and G7 HE switch
+  profiles only with their own button, so game profiles leave them alone.
 
 ## The mouse (G502 X)
 

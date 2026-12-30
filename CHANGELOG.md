@@ -8,6 +8,11 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
 ## [Unreleased]
 
 ### Added
+- **GameSir G7 HE** (`3537:1065`, firmware 6.64, wired), configured like a G7 SE
+  on 6.64 with four profiles: L4/R4 remaps, sticks, triggers, grip and trigger
+  vibration, report rate per profile (250/500/1000 Hz) and Backup & Restore.
+  Thanks to [@cullam3n](https://github.com/cullam3n), who worked it out from
+  captures and verified it on their own pad (#100).
 - **Glorious Model D Wireless support**, over its cable or wireless receiver.
   Buttons, onboard macros (once, while held, or on/off from the same button), one
   to six DPI stages, report rate, lift-off distance, debounce, sleep timer and
