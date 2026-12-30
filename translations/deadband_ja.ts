@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+124"/>
+        <location filename="../i18n.py" line="+128"/>
         <source>System language</source>
         <translation>システムの言語</translation>
     </message>
@@ -2673,7 +2673,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>🩺 診断…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-105"/>
+        <location filename="../i18n.py" line="-109"/>
         <source>Linear</source>
         <translation>リニア</translation>
     </message>
@@ -2721,6 +2721,26 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
+        <source>Left upper</source>
+        <translation>左上</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left lower</source>
+        <translation>左下</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right upper</source>
+        <translation>右上</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right lower</source>
+        <translation>右下</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Profile</source>
         <translation>プロファイル</translation>
     </message>

@@ -161,7 +161,7 @@ you turn them on:
   use its menu to quit.
 
 While the window is hidden, a controller you were configuring (G7 Pro, G7 SE,
-G7 HE, Kaleid) is handed back to games. Both need a desktop that shows tray icons; on
+G7 HE, Kaleid, T4 Kaleid) is handed back to games. Both need a desktop that shows tray icons; on
 GNOME that takes the AppIndicator extension. You can also start Deadband in the
 tray yourself with `deadband --tray`.
 

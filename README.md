@@ -7,7 +7,7 @@
 A Linux GUI for gaming input devices, driven over each device's vendor (hidraw)
 interface (or vendor-class USB for the G7 Pro, G7 SE, G7 HE and Kaleid). Currently
 supports the **GameSir Cyclone 2**, **G7 Pro**, **G7 Pro 8K PC**, **G7 SE**, **G7 HE**,
-**Nova 2 Lite**, **Tarantula Pro 8K** and original **Tarantula Pro** controllers, the **GameSir Super Nova** (remaps,
+**Nova 2 Lite**, **T4 Kaleid**, **Tarantula Pro 8K** and original **Tarantula Pro** controllers, the **GameSir Super Nova** (remaps,
 vibration, deadzones and battery, over its 2.4 GHz dongle), the **GameSir Kaleid**
 (lighting only) and the
 **Logitech G502 X LIGHTSPEED** mouse (see Tested hardware); the protocol modules are per-vendor
@@ -195,8 +195,15 @@ can't positively identify. Fork it and customize it however you like.
 > vendor's profile-select command turned out to corrupt this pad's
 > profile-to-lighting link, so Deadband refuses to send it.
 >
-> Not the **T4 Kaleid** (`3537:1004`), which is a different, older product; see
-> the note below.
+> Not the **T4 Kaleid** (`3537:1004`), which is a different, older product. It
+> is configured by switching it into its configuration mode (`3537:9129`) while
+> you edit, and it goes back to games when you release it: lighting on four
+> zones, rebinds for every button including L4/R4, sticks, triggers and hair
+> trigger, vibration, report rate, D-pad options and Backup & Restore. It has a
+> single profile, and its gyro settings aren't in Deadband yet. In its Android/HID
+> mode (`3537:1005`) it's input-only. It was added and verified on their own pad
+> (firmware 1.44) by [@cullam3n](https://github.com/cullam3n). It shares
+> `3537:1004` with the G7 Pro White Trimode's dock; see the note below.
 >
 > The **Nova 2 Lite** (`3537:100f` wired, `3537:1098` on its 2.4 GHz receiver) was
 > contributed by [@ry2x](https://github.com/ry2x) and verified on their pad:
@@ -243,7 +250,8 @@ can't positively identify. Fork it and customize it however you like.
 > ([#14](https://github.com/broroeror/deadband/issues/14)). Nothing
 > about the pad itself has changed. On the **cable** (`3537:1003`) it should
 > work normally, since the kernel only mislabels `1004`. Deadband only treats `1004` as a G7 Pro when the device names itself
-> one, so a real T4 Kaleid is never touched.
+> one, and as a T4 Kaleid only when it names itself one *and* has the Xbox 360
+> interface a T4 Kaleid has, so neither is ever mistaken for the other.
 > Other GameSir controllers, other Logitech mice, other dongles, and firmware
 > revisions I haven't seen are **unsupported and untested** and may misbehave. The
 > app won't send config writes to a device it can't positively recognize, but
@@ -512,8 +520,8 @@ everything it does is **reversible** and stays **on your machine**. The specific
   The G7 Pro 8K PC Royal2 and Championship editions were added by their owners,
   and the Nova 2 Lite by [@ry2x](https://github.com/ry2x).
   The Super Nova (dongle `3537:103e`) was verified by its contributor; over its
-  USB-C cable it's input-only. The G7 HE (`3537:1065`) was added by
-  [@cullam3n](https://github.com/cullam3n) and the original Tarantula Pro (dongle
+  USB-C cable it's input-only. The G7 HE (`3537:1065`) and T4 Kaleid
+  (`3537:1004`/`9129`) were added by [@cullam3n](https://github.com/cullam3n) and the original Tarantula Pro (dongle
   `3537:103e`) by [@DarkTiengo](https://github.com/DarkTiengo), each verified on
   their own pad.
   Treat anything not listed as unproven and use it at your own risk.

@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+124"/>
+        <location filename="../i18n.py" line="+128"/>
         <source>System language</source>
         <translation>Systemsprache</translation>
     </message>
@@ -2673,7 +2673,7 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>🩺 Diagnose…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-105"/>
+        <location filename="../i18n.py" line="-109"/>
         <source>Linear</source>
         <translation>Linear</translation>
     </message>
@@ -2721,6 +2721,26 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
+        <source>Left upper</source>
+        <translation>Links oben</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left lower</source>
+        <translation>Links unten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right upper</source>
+        <translation>Rechts oben</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right lower</source>
+        <translation>Rechts unten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Profile</source>
         <translation>Profil</translation>
     </message>

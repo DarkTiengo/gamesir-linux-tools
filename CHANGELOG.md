@@ -8,6 +8,15 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
 ## [Unreleased]
 
 ### Added
+- **GameSir T4 Kaleid** (`3537:1004`, the older Kaleid). While you edit, Deadband
+  switches it into its configuration mode and hands it back to games when you
+  release it: lighting on four zones, rebinds for every button including L4/R4,
+  sticks, triggers and hair trigger, vibration, report rate, D-pad options and
+  Backup & Restore. `3537:1004` is also the G7 Pro White Trimode's dock id, so the
+  T4 Kaleid is only switched when it names itself one and has the Xbox 360
+  interface; a G7 Pro is never touched. Thanks to
+  [@cullam3n](https://github.com/cullam3n), who worked it out from captures and
+  verified it on their own pad (#108).
 - **GameSir G7 HE** (`3537:1065`, firmware 6.64, wired), configured like a G7 SE
   on 6.64 with four profiles: L4/R4 remaps, sticks, triggers, grip and trigger
   vibration, report rate per profile (250/500/1000 Hz) and Backup & Restore.

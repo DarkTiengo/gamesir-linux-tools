@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+124"/>
+        <location filename="../i18n.py" line="+128"/>
         <source>System language</source>
         <translation>Системный язык</translation>
     </message>
@@ -2673,7 +2673,7 @@ Deadband повторит попытку при выборе «Настроит�
         <translation>🩺 Диагностика…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-105"/>
+        <location filename="../i18n.py" line="-109"/>
         <source>Linear</source>
         <translation>Линейная</translation>
     </message>
@@ -2721,6 +2721,26 @@ Deadband повторит попытку при выборе «Настроит�
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
+        <source>Left upper</source>
+        <translation>Слева сверху</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left lower</source>
+        <translation>Слева снизу</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right upper</source>
+        <translation>Справа сверху</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right lower</source>
+        <translation>Справа снизу</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Profile</source>
         <translation>Профиль</translation>
     </message>

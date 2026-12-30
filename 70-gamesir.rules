@@ -36,8 +36,9 @@ SUBSYSTEM=="input", ATTRS{idVendor}=="3537", TAG+="uaccess"
 # diagnostics even though everything else is correct.
 #
 # White Trimode is 1003 (cable) / 1004 (charging dock). 1004 is shared with the
-# T4 Kaleid; granting a T4 owner access to their own pad is harmless, and the
-# app only ever opens 1004 when the device names itself a G7 Pro.
+# T4 Kaleid, which Deadband also configures (#108): it opens 1004 as a G7 Pro
+# only when the device names itself one, and as a T4 Kaleid only when it names
+# itself one AND interface 0 is Xbox 360 (ff/5d/01), never for a G7 Pro.
 
 # Zenless Zone Zero edition: configuration verified wired and on its dongle.
 SUBSYSTEM=="usb", ATTR{idVendor}=="3537", ATTR{idProduct}=="105d", TAG+="uaccess"
