@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+100"/>
+        <location filename="../i18n.py" line="+124"/>
         <source>System language</source>
         <translation>システムの言語</translation>
     </message>
@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+893"/>
+        <location filename="../qml/Main.qml" line="+946"/>
         <source>Left Stick</source>
         <translation>左スティック</translation>
     </message>
@@ -43,6 +43,7 @@
     <message>
         <location filename="../qml/App/AxisSide.qml" line="+188"/>
         <location filename="../qml/App/MotionPage.qml" line="+371"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+148"/>
         <source>Deadzone</source>
         <translation>デッドゾーン</translation>
     </message>
@@ -129,6 +130,7 @@
     <message>
         <location line="+8"/>
         <location filename="../qml/App/MotionPage.qml" line="-164"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-30"/>
         <source>Output</source>
         <translation>出力</translation>
     </message>
@@ -189,7 +191,7 @@
         <location line="+9"/>
         <location filename="../qml/App/MouseBackupPanel.qml" line="+17"/>
         <location line="+9"/>
-        <location filename="../qml/Main.qml" line="-606"/>
+        <location filename="../qml/Main.qml" line="-642"/>
         <location line="+14"/>
         <source>JSON files (*.json)</source>
         <translation>JSON ファイル (*.json)</translation>
@@ -459,6 +461,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <location line="+193"/>
         <location filename="../qml/App/LightsPage.qml" line="+203"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="+142"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+146"/>
         <source>Brightness</source>
         <translation>明るさ</translation>
     </message>
@@ -554,13 +557,15 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../qml/Main.qml" line="+1016"/>
+        <location filename="../qml/Main.qml" line="+1063"/>
         <source>Presets</source>
         <translation>プリセット</translation>
     </message>
     <message>
         <location line="+12"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="-127"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-32"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+128"/>
         <source>Off</source>
         <translation>オフ</translation>
     </message>
@@ -577,6 +582,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="+16"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="+107"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+10"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
@@ -637,6 +643,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/MacroPage.qml" line="+148"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-78"/>
         <source>Macro</source>
         <translation>マクロ</translation>
     </message>
@@ -764,6 +771,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+13"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-5"/>
         <source>Activation</source>
         <translation>有効化</translation>
     </message>
@@ -871,6 +879,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+21"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+69"/>
         <source>Anti-deadzone</source>
         <translation>アンチデッドゾーン</translation>
     </message>
@@ -986,7 +995,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../qml/Main.qml" line="-305"/>
+        <location filename="../qml/Main.qml" line="-316"/>
         <source>Retry</source>
         <translation>再試行</translation>
     </message>
@@ -1102,12 +1111,14 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="-488"/>
         <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+26"/>
         <source>Back</source>
         <translation>戻る</translation>
     </message>
     <message>
         <location line="-488"/>
         <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+1"/>
         <source>Forward</source>
         <translation>進む</translation>
     </message>
@@ -1124,6 +1135,8 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="+1"/>
         <location line="+357"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-10"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+4"/>
         <source>Media</source>
         <translation>メディア</translation>
     </message>
@@ -1179,6 +1192,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="+217"/>
         <source>While held</source>
         <translation>押している間</translation>
     </message>
@@ -1356,6 +1370,9 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="-45"/>
         <location line="+55"/>
+        <location filename="../qml/App/T3DevicePage.qml" line="+24"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="-62"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-1"/>
         <source>Controller</source>
         <translation>コントローラー</translation>
     </message>
@@ -1418,7 +1435,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-926"/>
+        <location filename="../qml/Main.qml" line="-977"/>
         <source>Buttons</source>
         <translation>ボタン</translation>
     </message>
@@ -1479,6 +1496,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+15"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+0"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-2"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Keyboard</source>
         <translation>キーボード</translation>
@@ -1521,6 +1540,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+87"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1563,8 +1583,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+385"/>
-        <location line="+541"/>
+        <location filename="../qml/Main.qml" line="+403"/>
+        <location line="+574"/>
         <source>Configure controller</source>
         <translation>コントローラーを設定</translation>
     </message>
@@ -1575,6 +1595,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+5"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+15"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
@@ -1625,7 +1646,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/StatusPill.qml" line="+20"/>
-        <location filename="../qml/Main.qml" line="-408"/>
+        <location filename="../qml/Main.qml" line="-441"/>
+        <location line="+32"/>
         <source>Connected</source>
         <translation>接続済み</translation>
     </message>
@@ -1692,11 +1714,13 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-28"/>
         <source>Left stick</source>
         <translation>左スティック</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+1"/>
         <source>Right stick</source>
         <translation>右スティック</translation>
     </message>
@@ -1764,6 +1788,9 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/GameProfilesSection.qml" line="+89"/>
         <location line="+55"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+0"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-14"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-86"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Mouse</source>
         <translation>マウス</translation>
@@ -1780,7 +1807,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/Main.qml" line="+760"/>
+        <location filename="../qml/Main.qml" line="+772"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
@@ -1933,12 +1960,12 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>テスト中…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1311"/>
+        <location filename="../qml/Main.qml" line="-1375"/>
         <source>this profile</source>
         <translation>このプロファイル</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+27"/>
         <source>Rebinds</source>
         <translation>ボタン割り当て</translation>
     </message>
@@ -1959,12 +1986,12 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+887"/>
+        <location line="+938"/>
         <source>Motion</source>
         <translation>モーション</translation>
     </message>
     <message>
-        <location line="-886"/>
+        <location line="-937"/>
         <source>Device</source>
         <translation>デバイス</translation>
     </message>
@@ -1975,17 +2002,17 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+860"/>
+        <location line="+911"/>
         <source>Macros</source>
         <translation>マクロ</translation>
     </message>
     <message>
-        <location line="-858"/>
+        <location line="-909"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+148"/>
+        <location line="+163"/>
         <source>Theme imported</source>
         <translation>テーマをインポートしました</translation>
     </message>
@@ -2072,7 +2099,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>テーマをインポート</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location line="+174"/>
         <source>Release to games</source>
         <translation>ゲームに解放</translation>
     </message>
@@ -2152,11 +2179,12 @@ Same setting as System Settings → Game Controller; applied live and remembered
     </message>
     <message>
         <location line="+31"/>
+        <location line="+33"/>
         <source>Not connected</source>
         <translation>未接続</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="-18"/>
         <source>Wireless</source>
         <translation>ワイヤレス</translation>
     </message>
@@ -2166,7 +2194,12 @@ Same setting as System Settings → Game Controller; applied live and remembered
         <translation>有線</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+17"/>
+        <source>Saving…</source>
+        <translation>保存中…</translation>
+    </message>
+    <message>
+        <location line="+101"/>
         <source>Poll rate</source>
         <translation>ポーリングレート</translation>
     </message>
@@ -2315,7 +2348,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>設定にはコントローラーまたはレシーバーへの一時的な排他アクセスが必要です。解放すると Deadband が xpad を復元します。</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+125"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
@@ -2484,6 +2517,7 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location line="+4"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-1"/>
         <source>None</source>
         <translation>なし</translation>
     </message>
@@ -2639,7 +2673,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>🩺 診断…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-81"/>
+        <location filename="../i18n.py" line="-105"/>
         <source>Linear</source>
         <translation>リニア</translation>
     </message>
@@ -2659,17 +2693,34 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>ヨー</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../qml/App/T3VibrationPage.qml" line="+34"/>
+        <source>Motor level (stored in the pad)</source>
+        <translation>モーターの強さ（コントローラーに保存）</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../i18n.py" line="+1"/>
         <source>Left grip</source>
         <translation>左グリップ</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location filename="../i18n.py" line="+1"/>
         <source>Right grip</source>
         <translation>右グリップ</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+9"/>
+        <source>The motors have 5 levels (0, 25, 50, 75, 100 %).</source>
+        <translation>モーターは 5 段階です（0、25、50、75、100 %）。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Test rumble</source>
+        <translation>振動をテスト</translation>
+    </message>
+    <message>
+        <location filename="../i18n.py" line="+1"/>
         <source>Profile</source>
         <translation>プロファイル</translation>
     </message>
@@ -2749,12 +2800,223 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>押して切り替え</translation>
     </message>
     <message>
+        <location line="+19"/>
+        <source>Solid</source>
+        <translation>固定</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Phantom</source>
+        <translation>ファントム</translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Streamer</source>
+        <translation>ストリーマー</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Radar</source>
+        <translation>レーダー</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A / B / X / Y</source>
+        <translation>A / B / X / Y</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bar</source>
+        <translation>バー</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Switch layout (BAYX)</source>
+        <translation>Switch 配置（BAYX）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lights saved</source>
+        <translation>ライティングを保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Colour saved</source>
+        <translation>色を保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Button layout saved</source>
+        <translation>ボタン配置を保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Button saved</source>
+        <translation>ボタンを保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro saved</source>
+        <translation>マクロを保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro cleared</source>
+        <translation>マクロを消去しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gyro settings saved</source>
+        <translation>ジャイロ設定を保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vibration level saved</source>
+        <translation>振動の強さを保存しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different light settings</source>
+        <translation>コントローラーに別のライティング設定が残っています</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad stored a different colour</source>
+        <translation>コントローラーに別の色が保存されました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different vibration level</source>
+        <translation>コントローラーに別の振動の強さが残っています</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different button layout</source>
+        <translation>コントローラーに別のボタン配置が残っています</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different mapping</source>
+        <translation>コントローラーに別の割り当てが残っています</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different gyro settings</source>
+        <translation>コントローラーに別のジャイロ設定が残っています</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro read back with a different number of steps</source>
+        <translation>読み戻したマクロのステップ数が違います</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3MotionPage.qml" line="-36"/>
+        <source>While holding a button</source>
+        <translation>ボタンを押している間</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../i18n.py" line="-40"/>
         <source>Always on</source>
         <translation>常にオン</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>On/off with a button</source>
+        <translation>ボタンでオン/オフ</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>The gyro works only while the activation button is held.</source>
+        <translation>ジャイロは有効化ボタンを押している間だけ動作します。</translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Each press of the activation button turns the gyro on or off.</source>
+        <translation>有効化ボタンを押すたびにジャイロがオン/オフします。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The gyro is always active.</source>
+        <translation>ジャイロは常に有効です。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The controller does not use the gyro by itself.</source>
+        <translation>コントローラーはジャイロを単独では使いません。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Activation button: &lt;b&gt;%1&lt;/b&gt; — click a button on the drawing</source>
+        <translation>有効化ボタン：&lt;b&gt;%1&lt;/b&gt; — 図のボタンをクリックしてください</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Mode</source>
+        <translation>モード</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Aim (turn the controller)</source>
+        <translation>エイム（コントローラーを回す）</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tilt (steering)</source>
+        <translation>傾き（ステアリング）</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Axes</source>
+        <translation>軸</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Combined</source>
+        <translation>組み合わせ</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response</source>
+        <translation>レスポンス</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Horizontal sensitivity</source>
+        <translation>横方向の感度</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Vertical sensitivity</source>
+        <translation>縦方向の感度</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Tilt range</source>
+        <translation>傾きの範囲</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Invert horizontal</source>
+        <translation>横方向を反転</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Invert vertical</source>
+        <translation>縦方向を反転</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Save gyro settings</source>
+        <translation>ジャイロ設定を保存</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Discard changes</source>
+        <translation>変更を破棄</translation>
+    </message>
+    <message>
+        <location filename="../i18n.py" line="+1"/>
         <source>Both</source>
         <translation>両方</translation>
     </message>
@@ -2929,7 +3191,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>レトロウェーブ</translation>
     </message>
     <message>
-        <location filename="../qml/App/ControllerPicker.qml" line="+151"/>
+        <location filename="../qml/App/ControllerPicker.qml" line="+163"/>
         <location filename="../qml/Main.qml" line="-117"/>
         <source>not supported yet</source>
         <translation>未対応</translation>
@@ -2946,6 +3208,7 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../i18n.py" line="+3"/>
         <source>Breathing</source>
         <translation>呼吸</translation>
     </message>
@@ -2986,12 +3249,14 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location line="+6"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+31"/>
         <source>Effect</source>
         <translation>エフェクト</translation>
     </message>
     <message>
         <location line="+18"/>
         <location line="+4"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+89"/>
         <source>Colour</source>
         <translation>色</translation>
     </message>
@@ -2999,6 +3264,325 @@ Deadband will retry when you choose Configure controller.</source>
         <location line="+7"/>
         <source>Second colour</source>
         <translation>2 番目の色</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3ControllerView.qml" line="+155"/>
+        <source>L4 / R4, C1–C4 and T1–T3 are on the back of the controller</source>
+        <translation>L4 / R4、C1～C4、T1～T3 はコントローラーの背面にあります</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3DevicePage.qml" line="-12"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-119"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-111"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+10"/>
+        <location filename="../qml/App/T3VibrationPage.qml" line="-36"/>
+        <source>Tarantula Pro not found. Plug its dongle in (XInput mode).</source>
+        <translation>Tarantula Pro が見つかりません。ドングルを接続してください（XInput モード）。</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Model</source>
+        <translation>モデル</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Firmware</source>
+        <translation>ファームウェア</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Battery</source>
+        <translation>バッテリー</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Read again from the controller</source>
+        <translation>コントローラーから再読み込み</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3LightsPage.qml" line="-144"/>
+        <source>Tarantula Pro not found. Plug its 2.4 GHz dongle in and switch the pad to XInput mode.</source>
+        <translation>Tarantula Pro が見つかりません。2.4 GHz ドングルを接続し、コントローラーを XInput モードにしてください。</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Click A, B, X, Y, HOME or the light bar to change its colour.</source>
+        <translation>A、B、X、Y、HOME またはライトバーをクリックして色を変更します。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Button layout</source>
+        <translation>ボタン配置</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Each layout keeps its own A/B/X/Y colours: Xbox uses the ABXY zone, Switch uses the BAYX zone. The same layout switch is on the controller (hold the gear button).</source>
+        <translation>配置ごとに A/B/X/Y の色を持ちます：Xbox は ABXY ゾーン、Switch は BAYX ゾーンを使います。同じ配置の切り替えはコントローラーでもできます（歯車ボタンを長押し）。</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>The bar shows its own colour only in Solid mode; animated effects draw their own colours there.</source>
+        <translation>バーは固定モードでのみ独自の色を表示します。アニメーション効果ではそこに効果自身の色が表示されます。</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Zones</source>
+        <translation>ゾーン</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>all LEDs</source>
+        <translation>すべての LED</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>LED %1</source>
+        <translation>LED %1</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Click a zone to colour all its LEDs, or a single dot to colour just that one.</source>
+        <translation>ゾーンをクリックするとその LED すべてに、点を 1 つクリックするとその LED だけに色を付けます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-44"/>
+        <source>(choose)</source>
+        <translation>（選択）</translation>
+    </message>
+    <message>
+        <location line="+63"/>
+        <source>Macro button</source>
+        <translation>マクロボタン</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Only the back buttons (L4, R4, C1–C4, T1–T3) can hold a macro. Green dot = macro saved.</source>
+        <translation>マクロを保存できるのは背面ボタン（L4、R4、C1～C4、T1～T3）だけです。緑の点 = マクロ保存済み。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Macro on %1 (stored in the controller)</source>
+        <translation>%1 のマクロ（コントローラーに保存）</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Stop recording</source>
+        <translation>記録を停止</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>● Record on the controller</source>
+        <translation>● コントローラーで記録</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Recording… press the sequence on the controller (real timings are kept). Press HOME or Stop to finish. Nothing is saved until you press Save.</source>
+        <translation>記録中… コントローラーで操作を入力してください（実際のタイミングが保持されます）。HOME または停止で終了します。保存を押すまで何も保存されません。</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>hold</source>
+        <translation>押す</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>wait</source>
+        <translation>待つ</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>+ Step</source>
+        <translation>+ ステップ</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Step %1 sends:</source>
+        <translation>ステップ %1 の送信内容：</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>How it plays</source>
+        <translation>再生方法</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Once per press</source>
+        <translation>押すたびに 1 回</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Repeat, cycle every</source>
+        <translation>繰り返し、周期</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Save to %1</source>
+        <translation>%1 に保存</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Clear %1</source>
+        <translation>%1 を消去</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Saving a macro replaces the button&apos;s own mapping. Clearing it maps the button back to itself.</source>
+        <translation>マクロを保存するとボタン本来の割り当てが置き換わります。消去するとボタンは元の自分自身の割り当てに戻ります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+6"/>
+        <source>Right Ctrl</source>
+        <translation>右 Ctrl</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right Shift</source>
+        <translation>右 Shift</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right Win</source>
+        <translation>右 Win</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left click</source>
+        <translation>左クリック</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right click</source>
+        <translation>右クリック</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Middle click</source>
+        <translation>中クリック</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wheel up</source>
+        <translation>ホイール上</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wheel down</source>
+        <translation>ホイール下</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Mute</source>
+        <translation>ミュート</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Volume −</source>
+        <translation>音量 −</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Volume +</source>
+        <translation>音量 +</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mic mute</source>
+        <translation>マイクミュート</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Play/Pause</source>
+        <translation>再生/一時停止</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Previous</source>
+        <translation>前へ</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Next</source>
+        <translation>次へ</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Capture</source>
+        <translation>キャプチャ</translation>
+    </message>
+    <message>
+        <location line="+38"/>
+        <source>Pick up to %1 buttons pressed together.</source>
+        <translation>同時に押すボタンを最大 %1 個まで選択します。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pick modifiers (Ctrl, Shift, Alt, Win) plus up to 3 keys.</source>
+        <translation>修飾キー（Ctrl、Shift、Alt、Win）と最大 3 つのキーを選択します。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mouse buttons and/or the wheel.</source>
+        <translation>マウスボタンやホイール。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Media keys.</source>
+        <translation>メディアキー。</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3RemapPage.qml" line="-13"/>
+        <source>Nothing</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>toggle</source>
+        <translation>トグル</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Pick a button</source>
+        <translation>ボタンを選択</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Green dot = button with a custom setting. HOME and M are reserved by the controller.</source>
+        <translation>緑の点 = カスタム設定のあるボタン。HOME と M はコントローラーが使用します。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Button %1</source>
+        <translation>ボタン %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Sends</source>
+        <translation>送信内容</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Toggle: one press holds it down, the next releases it</source>
+        <translation>トグル：1 回押すと押したままになり、もう一度押すと離します</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Turbo</source>
+        <translation>Turbo</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Remove remap</source>
+        <translation>割り当てを削除</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Saving a remap on this button removes its macro.</source>
+        <translation>このボタンに割り当てを保存するとマクロは削除されます。</translation>
     </message>
 </context>
 </TS>

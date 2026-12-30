@@ -18,6 +18,16 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   whose notes on this mouse's protocol helped.
 - **More than one mouse.** With a G502 X and a Model D both connected, the device
   menu lists both and the mouse pages follow the one you pick.
+- **Original GameSir Tarantula Pro** (2024, not the 8K) on its 2.4 GHz dongle
+  (`3537:103e`, XInput mode), in its own device tab: lights with a live drawing,
+  rebinds to pad buttons, keyboard, mouse or media keys with turbo and toggle,
+  timed macros (also recorded from the pad), the pad's own gyro, Xbox/Switch
+  layout and vibration. The dongle id is the Super Nova's too, so nothing but the
+  device-info read is sent until the pad reports it is a Tarantula Pro.
+  Every save is read back, and a short warning says if the pad kept something
+  different. `tools/t3pro.py` is the command-line companion. Thanks to
+  [@DarkTiengo](https://github.com/DarkTiengo), who built and tested this on
+  their own pad (#75).
 
 ### Fixed
 - **Motion settings are saved in every language** (#111). In French, Spanish,

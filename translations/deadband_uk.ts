@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+100"/>
+        <location filename="../i18n.py" line="+124"/>
         <source>System language</source>
         <translation>Мова системи</translation>
     </message>
@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+893"/>
+        <location filename="../qml/Main.qml" line="+946"/>
         <source>Left Stick</source>
         <translation>Лівий стік</translation>
     </message>
@@ -43,6 +43,7 @@
     <message>
         <location filename="../qml/App/AxisSide.qml" line="+188"/>
         <location filename="../qml/App/MotionPage.qml" line="+371"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+148"/>
         <source>Deadzone</source>
         <translation>Мертва зона</translation>
     </message>
@@ -129,6 +130,7 @@
     <message>
         <location line="+8"/>
         <location filename="../qml/App/MotionPage.qml" line="-164"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-30"/>
         <source>Output</source>
         <translation>Вихід</translation>
     </message>
@@ -189,7 +191,7 @@
         <location line="+9"/>
         <location filename="../qml/App/MouseBackupPanel.qml" line="+17"/>
         <location line="+9"/>
-        <location filename="../qml/Main.qml" line="-606"/>
+        <location filename="../qml/Main.qml" line="-642"/>
         <location line="+14"/>
         <source>JSON files (*.json)</source>
         <translation>Файли JSON (*.json)</translation>
@@ -459,6 +461,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <location line="+193"/>
         <location filename="../qml/App/LightsPage.qml" line="+203"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="+142"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+146"/>
         <source>Brightness</source>
         <translation>Яскравість</translation>
     </message>
@@ -554,13 +557,15 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../qml/Main.qml" line="+1016"/>
+        <location filename="../qml/Main.qml" line="+1063"/>
         <source>Presets</source>
         <translation>Шаблони</translation>
     </message>
     <message>
         <location line="+12"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="-127"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-32"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+128"/>
         <source>Off</source>
         <translation>Вимк.</translation>
     </message>
@@ -577,6 +582,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="+16"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="+107"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+10"/>
         <source>Speed</source>
         <translation>Швидкість</translation>
     </message>
@@ -637,6 +643,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/MacroPage.qml" line="+148"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-78"/>
         <source>Macro</source>
         <translation>Макрос</translation>
     </message>
@@ -764,6 +771,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+13"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-5"/>
         <source>Activation</source>
         <translation>Активація</translation>
     </message>
@@ -871,6 +879,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+21"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+69"/>
         <source>Anti-deadzone</source>
         <translation>Антимертва зона</translation>
     </message>
@@ -986,7 +995,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../qml/Main.qml" line="-305"/>
+        <location filename="../qml/Main.qml" line="-316"/>
         <source>Retry</source>
         <translation>Повторити</translation>
     </message>
@@ -1102,12 +1111,14 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="-488"/>
         <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+26"/>
         <source>Back</source>
         <translation>Назад</translation>
     </message>
     <message>
         <location line="-488"/>
         <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+1"/>
         <source>Forward</source>
         <translation>Вперед</translation>
     </message>
@@ -1124,6 +1135,8 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="+1"/>
         <location line="+357"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-10"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+4"/>
         <source>Media</source>
         <translation>Мультимедіа</translation>
     </message>
@@ -1179,6 +1192,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="+217"/>
         <source>While held</source>
         <translation>Поки утримується</translation>
     </message>
@@ -1356,6 +1370,9 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="-45"/>
         <location line="+55"/>
+        <location filename="../qml/App/T3DevicePage.qml" line="+24"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="-62"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-1"/>
         <source>Controller</source>
         <translation>Контролер</translation>
     </message>
@@ -1418,7 +1435,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-926"/>
+        <location filename="../qml/Main.qml" line="-977"/>
         <source>Buttons</source>
         <translation>Кнопки</translation>
     </message>
@@ -1479,6 +1496,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+15"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+0"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-2"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Keyboard</source>
         <translation>Клавіатура</translation>
@@ -1521,6 +1540,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+87"/>
         <source>Save</source>
         <translation>Зберегти</translation>
     </message>
@@ -1563,8 +1583,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+385"/>
-        <location line="+541"/>
+        <location filename="../qml/Main.qml" line="+403"/>
+        <location line="+574"/>
         <source>Configure controller</source>
         <translation>Налаштувати контролер</translation>
     </message>
@@ -1575,6 +1595,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+5"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+15"/>
         <source>Stop</source>
         <translation>Зупинити</translation>
     </message>
@@ -1625,7 +1646,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/StatusPill.qml" line="+20"/>
-        <location filename="../qml/Main.qml" line="-408"/>
+        <location filename="../qml/Main.qml" line="-441"/>
+        <location line="+32"/>
         <source>Connected</source>
         <translation>Підключено</translation>
     </message>
@@ -1692,11 +1714,13 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-28"/>
         <source>Left stick</source>
         <translation>Лівий стік</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+1"/>
         <source>Right stick</source>
         <translation>Правий стік</translation>
     </message>
@@ -1764,6 +1788,9 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/GameProfilesSection.qml" line="+89"/>
         <location line="+55"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+0"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-14"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-86"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Mouse</source>
         <translation>Миша</translation>
@@ -1780,7 +1807,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/Main.qml" line="+760"/>
+        <location filename="../qml/Main.qml" line="+772"/>
         <source>Background</source>
         <translation>Тло</translation>
     </message>
@@ -1933,12 +1960,12 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>Тестування…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1311"/>
+        <location filename="../qml/Main.qml" line="-1375"/>
         <source>this profile</source>
         <translation>цей профіль</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+27"/>
         <source>Rebinds</source>
         <translation>Призначення</translation>
     </message>
@@ -1959,12 +1986,12 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+887"/>
+        <location line="+938"/>
         <source>Motion</source>
         <translation>Рух</translation>
     </message>
     <message>
-        <location line="-886"/>
+        <location line="-937"/>
         <source>Device</source>
         <translation>Пристрій</translation>
     </message>
@@ -1975,17 +2002,17 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+860"/>
+        <location line="+911"/>
         <source>Macros</source>
         <translation>Макроси</translation>
     </message>
     <message>
-        <location line="-858"/>
+        <location line="-909"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+148"/>
+        <location line="+163"/>
         <source>Theme imported</source>
         <translation>Тему імпортовано</translation>
     </message>
@@ -2072,7 +2099,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>Імпорт теми</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location line="+174"/>
         <source>Release to games</source>
         <translation>Передати іграм</translation>
     </message>
@@ -2152,11 +2179,12 @@ Same setting as System Settings → Game Controller; applied live and remembered
     </message>
     <message>
         <location line="+31"/>
+        <location line="+33"/>
         <source>Not connected</source>
         <translation>Не підключено</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="-18"/>
         <source>Wireless</source>
         <translation>Бездротовий</translation>
     </message>
@@ -2166,7 +2194,12 @@ Same setting as System Settings → Game Controller; applied live and remembered
         <translation>Дротовий</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+17"/>
+        <source>Saving…</source>
+        <translation>Збереження…</translation>
+    </message>
+    <message>
+        <location line="+101"/>
         <source>Poll rate</source>
         <translation>Частота опитування</translation>
     </message>
@@ -2315,7 +2348,7 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <translation>Для налаштування потрібен тимчасовий ексклюзивний доступ до контролера або приймача. Deadband відновлює xpad щоразу, коли ви його звільняєте.</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+125"/>
         <source>Settings</source>
         <translation>Налаштування</translation>
     </message>
@@ -2484,6 +2517,7 @@ Deadband спробує знову, коли ви виберете «Налаш�
     </message>
     <message>
         <location line="+4"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-1"/>
         <source>None</source>
         <translation>Немає</translation>
     </message>
@@ -2639,7 +2673,7 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <translation>🩺 Відкрити діагностику…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-81"/>
+        <location filename="../i18n.py" line="-105"/>
         <source>Linear</source>
         <translation>Лінійна</translation>
     </message>
@@ -2659,17 +2693,34 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <translation>Рискання</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../qml/App/T3VibrationPage.qml" line="+34"/>
+        <source>Motor level (stored in the pad)</source>
+        <translation>Рівень моторів (зберігається в контролері)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../i18n.py" line="+1"/>
         <source>Left grip</source>
         <translation>Ліве руків’я</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location filename="../i18n.py" line="+1"/>
         <source>Right grip</source>
         <translation>Праве руків’я</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+9"/>
+        <source>The motors have 5 levels (0, 25, 50, 75, 100 %).</source>
+        <translation>Мотори мають 5 рівнів (0, 25, 50, 75, 100 %).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Test rumble</source>
+        <translation>Перевірити вібрацію</translation>
+    </message>
+    <message>
+        <location filename="../i18n.py" line="+1"/>
         <source>Profile</source>
         <translation>Профіль</translation>
     </message>
@@ -2749,12 +2800,223 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <translation>Натискання для перемикання</translation>
     </message>
     <message>
+        <location line="+19"/>
+        <source>Solid</source>
+        <translation>Статичний</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Phantom</source>
+        <translation>Фантом</translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Streamer</source>
+        <translation>Шлейф</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Radar</source>
+        <translation>Радар</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A / B / X / Y</source>
+        <translation>A / B / X / Y</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bar</source>
+        <translation>Смуга</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Switch layout (BAYX)</source>
+        <translation>Розкладка Switch (BAYX)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lights saved</source>
+        <translation>Підсвічування збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Colour saved</source>
+        <translation>Колір збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Button layout saved</source>
+        <translation>Розкладку кнопок збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Button saved</source>
+        <translation>Кнопку збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro saved</source>
+        <translation>Макрос збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro cleared</source>
+        <translation>Макрос видалено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gyro settings saved</source>
+        <translation>Налаштування гіроскопа збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vibration level saved</source>
+        <translation>Рівень вібрації збережено</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different light settings</source>
+        <translation>Контролер зберіг інші налаштування підсвічування</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad stored a different colour</source>
+        <translation>Контролер зберіг інший колір</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different vibration level</source>
+        <translation>Контролер зберіг інший рівень вібрації</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different button layout</source>
+        <translation>Контролер зберіг іншу розкладку кнопок</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different mapping</source>
+        <translation>Контролер зберіг інше призначення</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different gyro settings</source>
+        <translation>Контролер зберіг інші налаштування гіроскопа</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro read back with a different number of steps</source>
+        <translation>Макрос зчитано з іншою кількістю кроків</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3MotionPage.qml" line="-36"/>
+        <source>While holding a button</source>
+        <translation>Поки утримується кнопка</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../i18n.py" line="-40"/>
         <source>Always on</source>
         <translation>Завжди ввімкнено</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>On/off with a button</source>
+        <translation>Увімк/вимк кнопкою</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>The gyro works only while the activation button is held.</source>
+        <translation>Гіроскоп працює, лише поки утримується кнопка активації.</translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Each press of the activation button turns the gyro on or off.</source>
+        <translation>Кожне натискання кнопки активації вмикає або вимикає гіроскоп.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The gyro is always active.</source>
+        <translation>Гіроскоп завжди активний.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The controller does not use the gyro by itself.</source>
+        <translation>Контролер сам не використовує гіроскоп.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Activation button: &lt;b&gt;%1&lt;/b&gt; — click a button on the drawing</source>
+        <translation>Кнопка активації: &lt;b&gt;%1&lt;/b&gt; — натисніть кнопку на малюнку</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Mode</source>
+        <translation>Режим</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Aim (turn the controller)</source>
+        <translation>Прицілювання (поворот контролера)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tilt (steering)</source>
+        <translation>Нахил (кермування)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Axes</source>
+        <translation>Осі</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Combined</source>
+        <translation>Поєднаний</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response</source>
+        <translation>Відгук</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Horizontal sensitivity</source>
+        <translation>Чутливість по горизонталі</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Vertical sensitivity</source>
+        <translation>Чутливість по вертикалі</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Tilt range</source>
+        <translation>Діапазон нахилу</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Invert horizontal</source>
+        <translation>Інвертувати по горизонталі</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Invert vertical</source>
+        <translation>Інвертувати по вертикалі</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Save gyro settings</source>
+        <translation>Зберегти налаштування гіроскопа</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Discard changes</source>
+        <translation>Скасувати зміни</translation>
+    </message>
+    <message>
+        <location filename="../i18n.py" line="+1"/>
         <source>Both</source>
         <translation>Обидві</translation>
     </message>
@@ -2929,7 +3191,7 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <translation>Хвилясті смуги</translation>
     </message>
     <message>
-        <location filename="../qml/App/ControllerPicker.qml" line="+151"/>
+        <location filename="../qml/App/ControllerPicker.qml" line="+163"/>
         <location filename="../qml/Main.qml" line="-117"/>
         <source>not supported yet</source>
         <translation>поки не підтримується</translation>
@@ -2946,6 +3208,7 @@ Deadband спробує знову, коли ви виберете «Налаш�
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../i18n.py" line="+3"/>
         <source>Breathing</source>
         <translation>Дихання</translation>
     </message>
@@ -2986,12 +3249,14 @@ Deadband спробує знову, коли ви виберете «Налаш�
     </message>
     <message>
         <location line="+6"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+31"/>
         <source>Effect</source>
         <translation>Ефект</translation>
     </message>
     <message>
         <location line="+18"/>
         <location line="+4"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+89"/>
         <source>Colour</source>
         <translation>Колір</translation>
     </message>
@@ -2999,6 +3264,325 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <location line="+7"/>
         <source>Second colour</source>
         <translation>Другий колір</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3ControllerView.qml" line="+155"/>
+        <source>L4 / R4, C1–C4 and T1–T3 are on the back of the controller</source>
+        <translation>L4 / R4, C1–C4 і T1–T3 розташовані на задній стороні контролера</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3DevicePage.qml" line="-12"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-119"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-111"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+10"/>
+        <location filename="../qml/App/T3VibrationPage.qml" line="-36"/>
+        <source>Tarantula Pro not found. Plug its dongle in (XInput mode).</source>
+        <translation>Tarantula Pro не знайдено. Підключіть його донгл (режим XInput).</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Model</source>
+        <translation>Модель</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Firmware</source>
+        <translation>Прошивка</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Battery</source>
+        <translation>Батарея</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Address</source>
+        <translation>Адреса</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Read again from the controller</source>
+        <translation>Прочитати з контролера ще раз</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3LightsPage.qml" line="-144"/>
+        <source>Tarantula Pro not found. Plug its 2.4 GHz dongle in and switch the pad to XInput mode.</source>
+        <translation>Tarantula Pro не знайдено. Підключіть його донгл 2,4 ГГц і перемкніть контролер у режим XInput.</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Click A, B, X, Y, HOME or the light bar to change its colour.</source>
+        <translation>Натисніть A, B, X, Y, HOME або світлову смугу, щоб змінити її колір.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Button layout</source>
+        <translation>Розкладка кнопок</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Each layout keeps its own A/B/X/Y colours: Xbox uses the ABXY zone, Switch uses the BAYX zone. The same layout switch is on the controller (hold the gear button).</source>
+        <translation>Кожна розкладка має власні кольори A/B/X/Y: Xbox використовує зону ABXY, Switch — зону BAYX. Таке саме перемикання розкладки є на контролері (утримуйте кнопку з шестернею).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>The bar shows its own colour only in Solid mode; animated effects draw their own colours there.</source>
+        <translation>Смуга показує власний колір лише в режимі «Статичний»; анімовані ефекти малюють там свої кольори.</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Zones</source>
+        <translation>Зони</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>all LEDs</source>
+        <translation>усі світлодіоди</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>LED %1</source>
+        <translation>Світлодіод %1</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Click a zone to colour all its LEDs, or a single dot to colour just that one.</source>
+        <translation>Натисніть зону, щоб пофарбувати всі її світлодіоди, або одну точку, щоб пофарбувати лише її.</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-44"/>
+        <source>(choose)</source>
+        <translation>(вибрати)</translation>
+    </message>
+    <message>
+        <location line="+63"/>
+        <source>Macro button</source>
+        <translation>Кнопка макросу</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Only the back buttons (L4, R4, C1–C4, T1–T3) can hold a macro. Green dot = macro saved.</source>
+        <translation>Макрос можна зберегти лише на задніх кнопках (L4, R4, C1–C4, T1–T3). Зелена точка = макрос збережено.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Macro on %1 (stored in the controller)</source>
+        <translation>Макрос на %1 (зберігається в контролері)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Stop recording</source>
+        <translation>Зупинити запис</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>● Record on the controller</source>
+        <translation>● Записати на контролері</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Recording… press the sequence on the controller (real timings are kept). Press HOME or Stop to finish. Nothing is saved until you press Save.</source>
+        <translation>Запис… натисніть послідовність на контролері (реальні інтервали зберігаються). Натисніть HOME або «Стоп», щоб завершити. Нічого не зберігається, доки ви не натиснете «Зберегти».</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>hold</source>
+        <translation>утримувати</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>wait</source>
+        <translation>чекати</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>+ Step</source>
+        <translation>+ Крок</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Step %1 sends:</source>
+        <translation>Крок %1 надсилає:</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>How it plays</source>
+        <translation>Як відтворюється</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Once per press</source>
+        <translation>Один раз за натискання</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Repeat, cycle every</source>
+        <translation>Повторювати, цикл кожні</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Save to %1</source>
+        <translation>Зберегти на %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Clear %1</source>
+        <translation>Очистити %1</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Saving a macro replaces the button&apos;s own mapping. Clearing it maps the button back to itself.</source>
+        <translation>Збереження макросу замінює власне призначення кнопки. Очищення повертає кнопці її власне призначення.</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+6"/>
+        <source>Right Ctrl</source>
+        <translation>Правий Ctrl</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right Shift</source>
+        <translation>Правий Shift</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right Win</source>
+        <translation>Правий Win</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left click</source>
+        <translation>Лівий клік</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right click</source>
+        <translation>Правий клік</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Middle click</source>
+        <translation>Середній клік</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wheel up</source>
+        <translation>Коліщатко вгору</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wheel down</source>
+        <translation>Коліщатко вниз</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Mute</source>
+        <translation>Без звуку</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Volume −</source>
+        <translation>Гучність −</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Volume +</source>
+        <translation>Гучність +</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mic mute</source>
+        <translation>Вимкнути мікрофон</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Play/Pause</source>
+        <translation>Відтворення/пауза</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Previous</source>
+        <translation>Попередній</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Next</source>
+        <translation>Наступний</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Capture</source>
+        <translation>Знімок</translation>
+    </message>
+    <message>
+        <location line="+38"/>
+        <source>Pick up to %1 buttons pressed together.</source>
+        <translation>Виберіть до %1 кнопок, що натискаються разом.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pick modifiers (Ctrl, Shift, Alt, Win) plus up to 3 keys.</source>
+        <translation>Виберіть модифікатори (Ctrl, Shift, Alt, Win) і до 3 клавіш.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mouse buttons and/or the wheel.</source>
+        <translation>Кнопки миші та/або коліщатко.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Media keys.</source>
+        <translation>Мультимедійні клавіші.</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3RemapPage.qml" line="-13"/>
+        <source>Nothing</source>
+        <translation>Нічого</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>toggle</source>
+        <translation>перемикання</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Pick a button</source>
+        <translation>Виберіть кнопку</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Green dot = button with a custom setting. HOME and M are reserved by the controller.</source>
+        <translation>Зелена точка = кнопка з власним налаштуванням. HOME і M зайняті контролером.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Button %1</source>
+        <translation>Кнопка %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Sends</source>
+        <translation>Надсилає</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Toggle: one press holds it down, the next releases it</source>
+        <translation>Перемикання: одне натискання утримує кнопку, наступне відпускає її</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Turbo</source>
+        <translation>Turbo</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Remove remap</source>
+        <translation>Прибрати призначення</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Saving a remap on this button removes its macro.</source>
+        <translation>Збереження призначення на цій кнопці видаляє її макрос.</translation>
     </message>
 </context>
 </TS>

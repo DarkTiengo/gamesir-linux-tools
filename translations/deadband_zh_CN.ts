@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+100"/>
+        <location filename="../i18n.py" line="+124"/>
         <source>System language</source>
         <translation>系统语言</translation>
     </message>
@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+893"/>
+        <location filename="../qml/Main.qml" line="+946"/>
         <source>Left Stick</source>
         <translation>左摇杆</translation>
     </message>
@@ -43,6 +43,7 @@
     <message>
         <location filename="../qml/App/AxisSide.qml" line="+188"/>
         <location filename="../qml/App/MotionPage.qml" line="+371"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+148"/>
         <source>Deadzone</source>
         <translation>死区</translation>
     </message>
@@ -129,6 +130,7 @@
     <message>
         <location line="+8"/>
         <location filename="../qml/App/MotionPage.qml" line="-164"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-30"/>
         <source>Output</source>
         <translation>输出</translation>
     </message>
@@ -189,7 +191,7 @@
         <location line="+9"/>
         <location filename="../qml/App/MouseBackupPanel.qml" line="+17"/>
         <location line="+9"/>
-        <location filename="../qml/Main.qml" line="-606"/>
+        <location filename="../qml/Main.qml" line="-642"/>
         <location line="+14"/>
         <source>JSON files (*.json)</source>
         <translation>JSON 文件 (*.json)</translation>
@@ -459,6 +461,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <location line="+193"/>
         <location filename="../qml/App/LightsPage.qml" line="+203"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="+142"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+146"/>
         <source>Brightness</source>
         <translation>亮度</translation>
     </message>
@@ -554,13 +557,15 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../qml/Main.qml" line="+1016"/>
+        <location filename="../qml/Main.qml" line="+1063"/>
         <source>Presets</source>
         <translation>预设</translation>
     </message>
     <message>
         <location line="+12"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="-127"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-32"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+128"/>
         <source>Off</source>
         <translation>关闭</translation>
     </message>
@@ -577,6 +582,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="+16"/>
         <location filename="../qml/App/MouseLightsPage.qml" line="+107"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+10"/>
         <source>Speed</source>
         <translation>速度</translation>
     </message>
@@ -637,6 +643,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/MacroPage.qml" line="+148"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-78"/>
         <source>Macro</source>
         <translation>宏</translation>
     </message>
@@ -764,6 +771,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+13"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-5"/>
         <source>Activation</source>
         <translation>激活</translation>
     </message>
@@ -871,6 +879,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+21"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+69"/>
         <source>Anti-deadzone</source>
         <translation>反死区</translation>
     </message>
@@ -986,7 +995,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../qml/Main.qml" line="-305"/>
+        <location filename="../qml/Main.qml" line="-316"/>
         <source>Retry</source>
         <translation>重试</translation>
     </message>
@@ -1102,12 +1111,14 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="-488"/>
         <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+26"/>
         <source>Back</source>
         <translation>后退</translation>
     </message>
     <message>
         <location line="-488"/>
         <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+1"/>
         <source>Forward</source>
         <translation>前进</translation>
     </message>
@@ -1124,6 +1135,8 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="+1"/>
         <location line="+357"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-10"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+4"/>
         <source>Media</source>
         <translation>媒体</translation>
     </message>
@@ -1179,6 +1192,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="+217"/>
         <source>While held</source>
         <translation>按住时</translation>
     </message>
@@ -1356,6 +1370,9 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location line="-45"/>
         <location line="+55"/>
+        <location filename="../qml/App/T3DevicePage.qml" line="+24"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="-62"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-1"/>
         <source>Controller</source>
         <translation>手柄</translation>
     </message>
@@ -1418,7 +1435,7 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-926"/>
+        <location filename="../qml/Main.qml" line="-977"/>
         <source>Buttons</source>
         <translation>按键</translation>
     </message>
@@ -1479,6 +1496,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+15"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+0"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-2"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Keyboard</source>
         <translation>键盘</translation>
@@ -1521,6 +1540,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+87"/>
         <source>Save</source>
         <translation>保存</translation>
     </message>
@@ -1563,8 +1583,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+385"/>
-        <location line="+541"/>
+        <location filename="../qml/Main.qml" line="+403"/>
+        <location line="+574"/>
         <source>Configure controller</source>
         <translation>配置手柄</translation>
     </message>
@@ -1575,6 +1595,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+5"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+15"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
@@ -1625,7 +1646,8 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location filename="../qml/App/StatusPill.qml" line="+20"/>
-        <location filename="../qml/Main.qml" line="-408"/>
+        <location filename="../qml/Main.qml" line="-441"/>
+        <location line="+32"/>
         <source>Connected</source>
         <translation>已连接</translation>
     </message>
@@ -1692,11 +1714,13 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+8"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-28"/>
         <source>Left stick</source>
         <translation>左摇杆</translation>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+1"/>
         <source>Right stick</source>
         <translation>右摇杆</translation>
     </message>
@@ -1764,6 +1788,9 @@ Use Configure controller above to edit or refresh settings.</source>
     <message>
         <location filename="../qml/App/GameProfilesSection.qml" line="+89"/>
         <location line="+55"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+0"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-14"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-86"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Mouse</source>
         <translation>鼠标</translation>
@@ -1780,7 +1807,7 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/Main.qml" line="+760"/>
+        <location filename="../qml/Main.qml" line="+772"/>
         <source>Background</source>
         <translation>背景</translation>
     </message>
@@ -1933,12 +1960,12 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>测试中…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1311"/>
+        <location filename="../qml/Main.qml" line="-1375"/>
         <source>this profile</source>
         <translation>此配置文件</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+27"/>
         <source>Rebinds</source>
         <translation>按键映射</translation>
     </message>
@@ -1959,12 +1986,12 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+887"/>
+        <location line="+938"/>
         <source>Motion</source>
         <translation>体感</translation>
     </message>
     <message>
-        <location line="-886"/>
+        <location line="-937"/>
         <source>Device</source>
         <translation>设备</translation>
     </message>
@@ -1975,17 +2002,17 @@ Use Configure controller above to edit or refresh settings.</source>
     </message>
     <message>
         <location line="+1"/>
-        <location line="+860"/>
+        <location line="+911"/>
         <source>Macros</source>
         <translation>宏</translation>
     </message>
     <message>
-        <location line="-858"/>
+        <location line="-909"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+148"/>
+        <location line="+163"/>
         <source>Theme imported</source>
         <translation>主题已导入</translation>
     </message>
@@ -2072,7 +2099,7 @@ Use Configure controller above to edit or refresh settings.</source>
         <translation>导入主题</translation>
     </message>
     <message>
-        <location line="+171"/>
+        <location line="+174"/>
         <source>Release to games</source>
         <translation>交给游戏使用</translation>
     </message>
@@ -2152,11 +2179,12 @@ Same setting as System Settings → Game Controller; applied live and remembered
     </message>
     <message>
         <location line="+31"/>
+        <location line="+33"/>
         <source>Not connected</source>
         <translation>未连接</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="-18"/>
         <source>Wireless</source>
         <translation>无线</translation>
     </message>
@@ -2166,7 +2194,12 @@ Same setting as System Settings → Game Controller; applied live and remembered
         <translation>有线</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+17"/>
+        <source>Saving…</source>
+        <translation>正在保存…</translation>
+    </message>
+    <message>
+        <location line="+101"/>
         <source>Poll rate</source>
         <translation>回报率</translation>
     </message>
@@ -2315,7 +2348,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>配置需要暂时独占手柄或接收器。释放设备时，Deadband 会恢复 xpad。</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+125"/>
         <source>Settings</source>
         <translation>设置</translation>
     </message>
@@ -2484,6 +2517,7 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location line="+4"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-1"/>
         <source>None</source>
         <translation>无</translation>
     </message>
@@ -2639,7 +2673,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>🩺 诊断…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-81"/>
+        <location filename="../i18n.py" line="-105"/>
         <source>Linear</source>
         <translation>线性</translation>
     </message>
@@ -2659,17 +2693,34 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>偏航</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../qml/App/T3VibrationPage.qml" line="+34"/>
+        <source>Motor level (stored in the pad)</source>
+        <translation>马达强度（保存在手柄中）</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <location filename="../i18n.py" line="+1"/>
         <source>Left grip</source>
         <translation>左握把</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+9"/>
+        <location filename="../i18n.py" line="+1"/>
         <source>Right grip</source>
         <translation>右握把</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+9"/>
+        <source>The motors have 5 levels (0, 25, 50, 75, 100 %).</source>
+        <translation>马达有 5 档（0、25、50、75、100 %）。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Test rumble</source>
+        <translation>测试振动</translation>
+    </message>
+    <message>
+        <location filename="../i18n.py" line="+1"/>
         <source>Profile</source>
         <translation>配置文件</translation>
     </message>
@@ -2749,12 +2800,223 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>按下切换</translation>
     </message>
     <message>
+        <location line="+19"/>
+        <source>Solid</source>
+        <translation>常亮</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Phantom</source>
+        <translation>幻影</translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Streamer</source>
+        <translation>流光</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Radar</source>
+        <translation>雷达</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A / B / X / Y</source>
+        <translation>A / B / X / Y</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bar</source>
+        <translation>灯条</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Switch layout (BAYX)</source>
+        <translation>Switch 布局（BAYX）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Lights saved</source>
+        <translation>灯光已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Colour saved</source>
+        <translation>颜色已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Button layout saved</source>
+        <translation>按键布局已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Button saved</source>
+        <translation>按键已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro saved</source>
+        <translation>宏已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro cleared</source>
+        <translation>宏已清除</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Gyro settings saved</source>
+        <translation>陀螺仪设置已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Vibration level saved</source>
+        <translation>振动强度已保存</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different light settings</source>
+        <translation>手柄保留了不同的灯光设置</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad stored a different colour</source>
+        <translation>手柄保存了不同的颜色</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different vibration level</source>
+        <translation>手柄保留了不同的振动强度</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different button layout</source>
+        <translation>手柄保留了不同的按键布局</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different mapping</source>
+        <translation>手柄保留了不同的映射</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different gyro settings</source>
+        <translation>手柄保留了不同的陀螺仪设置</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Macro read back with a different number of steps</source>
+        <translation>读回的宏步骤数不同</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3MotionPage.qml" line="-36"/>
+        <source>While holding a button</source>
+        <translation>按住按键时</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../i18n.py" line="-40"/>
         <source>Always on</source>
         <translation>始终启用</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>On/off with a button</source>
+        <translation>用按键开/关</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>The gyro works only while the activation button is held.</source>
+        <translation>仅在按住激活键时陀螺仪才工作。</translation>
+    </message>
+    <message>
         <location line="+1"/>
+        <source>Each press of the activation button turns the gyro on or off.</source>
+        <translation>每按一次激活键即开启或关闭陀螺仪。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The gyro is always active.</source>
+        <translation>陀螺仪始终启用。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The controller does not use the gyro by itself.</source>
+        <translation>手柄自身不使用陀螺仪。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Activation button: &lt;b&gt;%1&lt;/b&gt; — click a button on the drawing</source>
+        <translation>激活键：&lt;b&gt;%1&lt;/b&gt; — 点击图中的按键</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Mode</source>
+        <translation>模式</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Aim (turn the controller)</source>
+        <translation>瞄准（转动手柄）</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tilt (steering)</source>
+        <translation>倾斜（转向）</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Axes</source>
+        <translation>轴</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Combined</source>
+        <translation>组合</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response</source>
+        <translation>响应</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Horizontal sensitivity</source>
+        <translation>水平灵敏度</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Vertical sensitivity</source>
+        <translation>垂直灵敏度</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Tilt range</source>
+        <translation>倾斜范围</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Invert horizontal</source>
+        <translation>反转水平</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Invert vertical</source>
+        <translation>反转垂直</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Save gyro settings</source>
+        <translation>保存陀螺仪设置</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Discard changes</source>
+        <translation>放弃更改</translation>
+    </message>
+    <message>
+        <location filename="../i18n.py" line="+1"/>
         <source>Both</source>
         <translation>两者</translation>
     </message>
@@ -2929,7 +3191,7 @@ Deadband will retry when you choose Configure controller.</source>
         <translation>复古波浪</translation>
     </message>
     <message>
-        <location filename="../qml/App/ControllerPicker.qml" line="+151"/>
+        <location filename="../qml/App/ControllerPicker.qml" line="+163"/>
         <location filename="../qml/Main.qml" line="-117"/>
         <source>not supported yet</source>
         <translation>暂不支持</translation>
@@ -2946,6 +3208,7 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../i18n.py" line="+3"/>
         <source>Breathing</source>
         <translation>呼吸</translation>
     </message>
@@ -2986,12 +3249,14 @@ Deadband will retry when you choose Configure controller.</source>
     </message>
     <message>
         <location line="+6"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+31"/>
         <source>Effect</source>
         <translation>效果</translation>
     </message>
     <message>
         <location line="+18"/>
         <location line="+4"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+89"/>
         <source>Colour</source>
         <translation>颜色</translation>
     </message>
@@ -2999,6 +3264,325 @@ Deadband will retry when you choose Configure controller.</source>
         <location line="+7"/>
         <source>Second colour</source>
         <translation>第二种颜色</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3ControllerView.qml" line="+155"/>
+        <source>L4 / R4, C1–C4 and T1–T3 are on the back of the controller</source>
+        <translation>L4 / R4、C1–C4 和 T1–T3 位于手柄背面</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3DevicePage.qml" line="-12"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-119"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-111"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+10"/>
+        <location filename="../qml/App/T3VibrationPage.qml" line="-36"/>
+        <source>Tarantula Pro not found. Plug its dongle in (XInput mode).</source>
+        <translation>未找到 Tarantula Pro。请插入其接收器（XInput 模式）。</translation>
+    </message>
+    <message>
+        <location line="+14"/>
+        <source>Model</source>
+        <translation>型号</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Firmware</source>
+        <translation>固件</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Battery</source>
+        <translation>电池</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Address</source>
+        <translation>地址</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Read again from the controller</source>
+        <translation>从手柄重新读取</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3LightsPage.qml" line="-144"/>
+        <source>Tarantula Pro not found. Plug its 2.4 GHz dongle in and switch the pad to XInput mode.</source>
+        <translation>未找到 Tarantula Pro。请插入其 2.4 GHz 接收器并将手柄切换到 XInput 模式。</translation>
+    </message>
+    <message>
+        <location line="+34"/>
+        <source>Click A, B, X, Y, HOME or the light bar to change its colour.</source>
+        <translation>点击 A、B、X、Y、HOME 或灯条以更改其颜色。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Button layout</source>
+        <translation>按键布局</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Each layout keeps its own A/B/X/Y colours: Xbox uses the ABXY zone, Switch uses the BAYX zone. The same layout switch is on the controller (hold the gear button).</source>
+        <translation>每种布局都有各自的 A/B/X/Y 颜色：Xbox 使用 ABXY 区域，Switch 使用 BAYX 区域。也可以在手柄上切换布局（按住齿轮键）。</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>The bar shows its own colour only in Solid mode; animated effects draw their own colours there.</source>
+        <translation>灯条仅在常亮模式下显示自己的颜色；动画效果会在那里绘制各自的颜色。</translation>
+    </message>
+    <message>
+        <location line="+26"/>
+        <source>Zones</source>
+        <translation>区域</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>all LEDs</source>
+        <translation>所有 LED</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>LED %1</source>
+        <translation>LED %1</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Click a zone to colour all its LEDs, or a single dot to colour just that one.</source>
+        <translation>点击区域可为其所有 LED 着色，点击单个圆点则只为该 LED 着色。</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-44"/>
+        <source>(choose)</source>
+        <translation>（选择）</translation>
+    </message>
+    <message>
+        <location line="+63"/>
+        <source>Macro button</source>
+        <translation>宏按键</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Only the back buttons (L4, R4, C1–C4, T1–T3) can hold a macro. Green dot = macro saved.</source>
+        <translation>只有背键（L4、R4、C1–C4、T1–T3）可以保存宏。绿点 = 已保存宏。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Macro on %1 (stored in the controller)</source>
+        <translation>%1 上的宏（保存在手柄中）</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Stop recording</source>
+        <translation>停止录制</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>● Record on the controller</source>
+        <translation>● 在手柄上录制</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Recording… press the sequence on the controller (real timings are kept). Press HOME or Stop to finish. Nothing is saved until you press Save.</source>
+        <translation>正在录制… 在手柄上按下按键序列（保留真实时间）。按 HOME 或停止以结束。按下保存之前不会保存任何内容。</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <source>hold</source>
+        <translation>按住</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>wait</source>
+        <translation>等待</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>+ Step</source>
+        <translation>+ 步骤</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Step %1 sends:</source>
+        <translation>步骤 %1 发送：</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>How it plays</source>
+        <translation>播放方式</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Once per press</source>
+        <translation>每按一次播放一次</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Repeat, cycle every</source>
+        <translation>重复，周期每</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Save to %1</source>
+        <translation>保存到 %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Clear %1</source>
+        <translation>清除 %1</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Saving a macro replaces the button&apos;s own mapping. Clearing it maps the button back to itself.</source>
+        <translation>保存宏会替换按键本身的映射。清除后按键会映射回其自身。</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+6"/>
+        <source>Right Ctrl</source>
+        <translation>右 Ctrl</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right Shift</source>
+        <translation>右 Shift</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right Win</source>
+        <translation>右 Win</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left click</source>
+        <translation>左键单击</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right click</source>
+        <translation>右键单击</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Middle click</source>
+        <translation>中键单击</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wheel up</source>
+        <translation>滚轮向上</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Wheel down</source>
+        <translation>滚轮向下</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Mute</source>
+        <translation>静音</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Volume −</source>
+        <translation>音量 −</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Volume +</source>
+        <translation>音量 +</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mic mute</source>
+        <translation>麦克风静音</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Play/Pause</source>
+        <translation>播放/暂停</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Previous</source>
+        <translation>上一首</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Next</source>
+        <translation>下一首</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Capture</source>
+        <translation>截图</translation>
+    </message>
+    <message>
+        <location line="+38"/>
+        <source>Pick up to %1 buttons pressed together.</source>
+        <translation>最多选择 %1 个同时按下的按键。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Pick modifiers (Ctrl, Shift, Alt, Win) plus up to 3 keys.</source>
+        <translation>选择修饰键（Ctrl、Shift、Alt、Win）以及最多 3 个按键。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mouse buttons and/or the wheel.</source>
+        <translation>鼠标按键和/或滚轮。</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Media keys.</source>
+        <translation>媒体键。</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3RemapPage.qml" line="-13"/>
+        <source>Nothing</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>toggle</source>
+        <translation>切换</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Pick a button</source>
+        <translation>选择按键</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Green dot = button with a custom setting. HOME and M are reserved by the controller.</source>
+        <translation>绿点 = 有自定义设置的按键。HOME 和 M 由手柄保留。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Button %1</source>
+        <translation>按键 %1</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Sends</source>
+        <translation>发送</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Toggle: one press holds it down, the next releases it</source>
+        <translation>切换：按一次保持按下，再按一次松开</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Turbo</source>
+        <translation>Turbo</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Remove remap</source>
+        <translation>移除映射</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Saving a remap on this button removes its macro.</source>
+        <translation>在此按键上保存映射会移除其宏。</translation>
     </message>
 </context>
 </TS>

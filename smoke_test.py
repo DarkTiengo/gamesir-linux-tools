@@ -44,7 +44,7 @@ def _slot_signature_mismatches():
     nothing (issue #6). Static, no device or GUI needed."""
     import ast
     out = []
-    for path in ('bridge.py', 'mouse_bridge.py', 'glorious_bridge.py', 'mouse_hub.py'):
+    for path in ('bridge.py', 'mouse_bridge.py', 'glorious_bridge.py', 'mouse_hub.py', 't3pro_gui.py'):
         full = os.path.join(HERE, path)
         if not os.path.exists(full):
             continue
@@ -219,10 +219,11 @@ def _qml_missing_bridge_members():
     from mouse_bridge import MouseBridge
     from glorious_bridge import GloriousBridge
     from mouse_hub import MouseHub
+    from t3pro_gui import T3ProBridge
     # `mouse` is whichever mouse is shown, so every mouse backend must have it.
     classes = {'bridge': [GamesirBridge], 'mouse': [MouseBridge, GloriousBridge],
-               'mouseHub': [MouseHub]}
-    pat = re.compile(r'\b(bridge|mouseHub|mouse)\.([A-Za-z_]\w*)')
+               'mouseHub': [MouseHub], 't3': [T3ProBridge]}
+    pat = re.compile(r'\b(bridge|mouseHub|mouse|t3)\.([A-Za-z_]\w*)')
     missing = {}
     for root, _dirs, files in os.walk(os.path.join(HERE, 'qml')):
         for name in files:
@@ -266,6 +267,9 @@ def main():
     engine.addImportPath(qml_dir)
     bridge = GamesirBridge()
     engine.rootContext().setContextProperty('bridge', bridge)
+    from t3pro_gui import T3ProBridge
+    t3 = T3ProBridge()
+    engine.rootContext().setContextProperty('t3', t3)
     from background import InertBackground
     _inert_background = InertBackground()   # no real tray / autostart file
     engine.rootContext().setContextProperty('background', _inert_background)
