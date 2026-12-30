@@ -18,7 +18,6 @@ import os
 import re
 import threading
 import time
-from datetime import datetime
 
 from PySide6.QtCore import QObject, Signal, Property, Slot, QTimer, QSettings
 
@@ -30,6 +29,7 @@ import vendors.gamesir.motion as motion
 import vendors.gamesir.macro as macro
 import vendors.gamesir.config as cfg
 from vendors.gamesir.models.g7pro import protocol as g7pro
+from vendors.gamesir.models.g7pro import handoff as g7handoff
 from vendors.gamesir.models.g7se import protocol as g7se
 from vendors.gamesir.models.supernova import editor as sn_editor
 from vendors.gamesir.models.supernova import protocol as supernova
@@ -41,6 +41,7 @@ import backup
 import register_transaction
 import button_capture
 import report_timing
+import save_names
 
 from PySide6.QtCore import QUrl
 
@@ -222,6 +223,8 @@ class GamesirBridge(QObject):
         self._diag_busy = False
         self._diagDone.connect(self._on_diag_done)
         self._backup_busy = False
+        self._walking = False           # a backup/restore/reset is switching profiles
+        self._walk_began = None         # the session generation it began in
         self._trigger_rumble_session = None
         self._report_timing = report_timing.TimingTest()
         self.pendingChanged.connect(self._on_pending_changed)
@@ -231,6 +234,7 @@ class GamesirBridge(QObject):
         self._l8 = {}
         self._l8_loaded = False
         self._l8_loading = False
+        self._l8_prof = None        # the profile whose ring record the page shows
 
         # 8K motion (gyro Aim/Tilt), per-profile bank. Loaded once per profile.
         # Edits are STAGED like every other config page (Save / Discard): the
@@ -290,12 +294,7 @@ class GamesirBridge(QObject):
         self._light_timer = QTimer(self)
         self._light_timer.setInterval(120)       # gather record/config read chunks
         self._light_timer.timeout.connect(self._poll_status)
-        self._light_timer.timeout.connect(self._poll_lighting)
-        self._light_timer.timeout.connect(self._poll_lighting_8k)
-        self._light_timer.timeout.connect(self._poll_motion)
-        self._light_timer.timeout.connect(self._poll_macro)
-        self._light_timer.timeout.connect(self._poll_config)
-        self._light_timer.timeout.connect(self._poll_se_rates)
+        self._light_timer.timeout.connect(self._poll_registers)
         self._light_timer.start()
 
     def _apply_profile(self, prof):
@@ -345,7 +344,11 @@ class GamesirBridge(QObject):
         # SE configuration capabilities can change between two units of the
         # same model, so firmware changes must refresh controller bindings too.
         bcd = state.get('usb_bcd') if profiles.active() is profiles.G7_SE else None
-        if state['controller'] != self._controller or bcd != self._controller_bcd:
+        # A walk (export, restore, reset) keeps the pages as they are: on the 8K
+        # the pad leaves USB for a second between profiles (control.PadWalk). On
+        # every model, _backup_done settles what a reconnect meanwhile means.
+        if ((state['controller'] != self._controller or bcd != self._controller_bcd)
+                and not self._walking):
             self._controller = state['controller']
             self._controller_bcd = bcd
             self._apply_profile(profiles.active())
@@ -361,7 +364,7 @@ class GamesirBridge(QObject):
         # reader) rather than `selected` (the DESIRED unit) so the reset lands
         # when the reader actually rebinds -- keying on `selected` reset ~1s too
         # early, racing the still-open previous unit's session.
-        if state['driving'] != self._driving:
+        if state['driving'] != self._driving and not self._walking:
             self._driving = state['driving']
             self._reset_device_caches()
 
@@ -469,6 +472,7 @@ class GamesirBridge(QObject):
         self._l8 = {}
         self._l8_loaded = False
         self._l8_loading = False
+        self._l8_prof = None
         self.light8kLoaded.emit()
         # 8K motion: force a reload for the newly-bound unit / profile
         self._m = {}
@@ -496,6 +500,20 @@ class GamesirBridge(QObject):
         self._sleep_label = '10 min'
         self.lightsChanged.emit()
         self.lightingLoaded.emit()
+
+    def _poll_registers(self):
+        """Load whatever page data the active profile/slot still needs. Paused while
+        a backup, restore or reset walks the pad through its profiles: each switch
+        would queue this profile's reads, wiping values the walk already has, and
+        any left when it moves on are never answered and block the queue (#99)."""
+        if self._walking:
+            return
+        self._poll_lighting()
+        self._poll_lighting_8k()
+        self._poll_motion()
+        self._poll_macro()
+        self._poll_config()
+        self._poll_se_rates()
 
     def _poll_lighting(self):
         """Read the active lighting slot's real state once, whenever the active
@@ -563,9 +581,10 @@ class GamesirBridge(QObject):
     def _lighting_ui_from_staged(self):
         """Rebuild the lighting page's state from the staged bytes and tell QML."""
         if self._is_8k_lighting():
-            vals = {a: self._staged_light(a) for _b, a, _ln in led8k.read_fields()}
+            prof = self._l8_prof or 1
+            vals = {a: self._staged_light(a) for _b, a, _ln in led8k.read_fields(prof)}
             if all(v is not None for v in vals.values()):
-                self._l8 = self._decode_l8(vals)
+                self._l8 = self._decode_l8(vals, prof)
                 self.light8kLoaded.emit()
             return
         slot = self._led_rec_slot
@@ -602,8 +621,17 @@ class GamesirBridge(QObject):
 
     def _drop_profile_pending(self):
         """Discard staged PROFILE edits (a profile switch, reload or reset), but
-        keep staged lighting: it's global, not part of any profile."""
-        keep = {k: r for k, r in self._pending.items() if r.get('kind') == 'lighting'}
+        keep staged lighting: it's global, not part of any profile -- except the
+        8K's ring records, one per profile (P1..P4 below 0x80): only the record
+        of the profile now edited stays (a reload of the same profile keeps its
+        ring edits; a switch drops the old profile's)."""
+        ring_end, mine = 0, range(0)
+        if self._is_8k_lighting():
+            ring_end = led8k.RECORD_LEN * len(led8k.PROFILES)
+            base = led8k.record_base(state.get('edit_profile') or state.get('profile'))
+            mine = range(base, base + led8k.RECORD_LEN)
+        keep = {k: r for k, r in self._pending.items()
+                if r.get('kind') == 'lighting' and (r['addr'] >= ring_end or r['addr'] in mine)}
         if len(keep) != len(self._pending):
             self._pending = keep
             self.pendingChanged.emit()
@@ -639,12 +667,19 @@ class GamesirBridge(QObject):
         the read-back, so a re-read never clobbers one."""
         if not self._is_8k_lighting() or state['driving'] != state['selected']:
             return
+        # Each profile has its own ring record: re-read when the edited profile
+        # changes, so the page always shows (and edits) the selected profile's.
+        prof = state.get('edit_profile') or state.get('profile')
+        prof = prof if prof in led8k.PROFILES else 1
+        if self._l8_loaded and not self._l8_loading and prof != self._l8_prof:
+            self._l8_loaded = False
         if not self._l8_loaded and not self._l8_loading:
-            control.request_regs(led8k.read_fields())
+            self._l8_prof = prof
+            control.request_regs(led8k.read_fields(prof))
             self._l8_loading = True
         if not self._l8_loading:
             return
-        vals = {a: control.reg_result(b, a) for b, a, _ln in led8k.read_fields()}
+        vals = {a: control.reg_result(b, a) for b, a, _ln in led8k.read_fields(self._l8_prof)}
         if any(v is None for v in vals.values()):
             return                                  # still waiting on replies
         self._l8_loading = False
@@ -654,13 +689,13 @@ class GamesirBridge(QObject):
         self._lighting_ui_from_staged()
 
     @staticmethod
-    def _decode_l8(vals):
-        """The 8K lighting page's state from its bank-0x20 bytes."""
+    def _decode_l8(vals, prof=1):
+        """The 8K lighting page's state from its bank-0x20 bytes (prof's ring record)."""
         return {
-            'mode':        led8k.mode_index(vals[led8k.MODE][0]),
-            'bright':      vals[led8k.BRIGHT][0],
+            'mode':        led8k.mode_index(vals[led8k.mode_addr(prof)][0]),
+            'bright':      vals[led8k.bright_addr(prof)][0],
             # [hue degrees 0..359, saturation 0..100] per quadrant (hue is 16-bit BE)
-            'quads':       [[led8k.quad_hue(vals[a]), vals[a][2]] for a in led8k.HOME_Q],
+            'quads':       [[led8k.quad_hue(vals[a]), vals[a][2]] for a in led8k.home_q(prof)],
             'auto':        bool(vals[led8k.AUTO_ONOFF][0]),
             'sleep':       led8k.sleep_index(vals[led8k.SLEEP_TIMER][0]),
             'dock_mode':   min(vals[led8k.DOCK_MODE][0], 1),
@@ -713,7 +748,31 @@ class GamesirBridge(QObject):
             self._m_dirty = True
             return
         self._queue(addr, list(data), label, display, kind='motion')
+        self._ensure_motion_switch(addr)
         self._m_dirty = True
+
+    _MOTION_SWITCH_LABELS = {'dz_en': 'Deadzone', 'curve_en': 'Response curve',
+                             'map_en': 'Output'}
+
+    def _ensure_motion_switch(self, addr):
+        """Turn on the switch of the group `addr` belongs to, if the pad has it
+        off: the pad ignores a group whose switch is 0 (#78), and GameSir's app
+        sets it whenever it saves the group. Staged with the edit, so it goes out
+        in the same Save and is read back like any other field."""
+        mp = self._mp()
+        if not mp.get('switches'):
+            return
+        for name, off in motion.sections(mp):
+            hit = motion.switch_for(mp, addr - off)
+            if hit is None:
+                continue
+            key, rel = hit
+            if ((self._m_loaded.get(name) or {}).get('switches') or {}).get(key) == 1:
+                return
+            self._queue(rel + off, [1],
+                        'Gyro %s · %s switch' % (name, self._MOTION_SWITCH_LABELS[key]),
+                        'On', kind='motion')
+            return
 
     def _stage_into_block(self, addr, data):
         """Blank-block repair (G7 Pro). If the section containing `addr` is blank
@@ -1042,6 +1101,20 @@ class GamesirBridge(QObject):
         return any(c.get(k) == 0 for k in
                    ('st_dz_max', 'rs_dz_max', 'lt_dz_max', 'rt_dz_max'))
 
+    def _decode_curve(self, key, blk):
+        """A stored curve block -> {'type', 'intensity', 'points'} (config load
+        and the post-Save fold share this, so both read the 8K's 5-point form)."""
+        p = self._prof
+        npts = p.curve_npts(key)
+        if p.curve_padded(key):          # [type,int,0,0, pts] (3-point)
+            pts = cfg.curve_points(blk)
+        else:                            # [type,int, pts] (5-point, no padding)
+            pts = ([(blk[2 + 2 * i], blk[3 + 2 * i]) for i in range(npts)]
+                   if len(blk) >= 2 + 2 * npts else cfg.curve_points(blk))
+        return {'type': cfg.curve_index(blk[0]),
+                'intensity': blk[1] if len(blk) > 1 else 100,
+                'points': [list(pt) for pt in pts]}
+
     def _build_config(self, vals):
         # Only emit fields the model actually has. A field the profile lacks has
         # a None address (so it's absent from `vals` / read_fields), and a model
@@ -1051,16 +1124,7 @@ class GamesirBridge(QObject):
         p = self._prof
         g = lambda a: vals[a][0]
         def curve(key, addr):
-            blk = vals[addr]
-            npts = p.curve_npts(key)
-            if p.curve_padded(key):          # [type,int,0,0, pts] (3-point)
-                pts = cfg.curve_points(blk)
-            else:                            # [type,int, pts] (5-point, no padding)
-                pts = ([(blk[2 + 2 * i], blk[3 + 2 * i]) for i in range(npts)]
-                       if len(blk) >= 2 + 2 * npts else cfg.curve_points(blk))
-            return {'type': cfg.curve_index(blk[0]),
-                    'intensity': blk[1] if len(blk) > 1 else 100,
-                    'points': [list(pt) for pt in pts]}
+            return self._decode_curve(key, vals[addr])
         out = {}
         resolution = vals.get(p.SHARED_STICK_RESOLUTION)
         if resolution and resolution[0] in range(5):
@@ -1083,7 +1147,8 @@ class GamesirBridge(QObject):
                 rates = set(self._se_rates.values())
                 out['poll'] = next(iter(rates)) if len(rates) == 1 else -1
         elif p.POLL_RATE is not None:
-            out['poll'] = min(g(p.POLL_RATE), len(p.POLL_RATES) - 1)
+            raw = g(p.POLL_RATE)        # a code this profile doesn't list is unknown, not the top rate
+            out['poll'] = raw if raw < len(p.POLL_RATES) else -1
         for key, (addr, _lbl) in self._scalars.items():
             b = vals[addr]
             if p.dz_wide and key in _WIDE_SCALAR_KEYS and len(b) >= 2:
@@ -1187,6 +1252,12 @@ class GamesirBridge(QObject):
     @Property(int, notify=statusChanged)
     def activeProfile(self):
         return int(state['profile']) if state.get('profile') else 0
+
+    @Property(bool, notify=controllerChanged)
+    def profileResetIncludesLighting(self):
+        """Resetting a profile also restores the lighting, which on these models
+        is one record shared by every profile (the captured factory image)."""
+        return profiles.is_recognized() and self._prof.factory_reset
 
     @Property(bool, notify=controllerChanged)
     def profileResetSupported(self):
@@ -1386,6 +1457,23 @@ class GamesirBridge(QObject):
         self._diag_report = text
         self._diag_busy = False
         self.diagChanged.emit()
+
+    @Slot(result=bool)
+    def g7HandoffInstalled(self):
+        """Is the G7 Pro xpad hand-off (#88) installed? A call, not a property:
+        the user installs it from a terminal, so re-ask when showing it."""
+        return g7handoff.installed()
+
+    @Slot(bool, result=str)
+    def g7HandoffCommands(self, install):
+        """The commands that install (writing the files they copy first) or
+        remove the G7 Pro xpad hand-off. Deadband never runs them itself."""
+        if not install:
+            return g7handoff.remove_commands()
+        try:
+            return g7handoff.install_commands(g7handoff.write_files())
+        except OSError as exc:
+            return f'# Could not write the files: {exc}'
 
     @Slot(str)
     def copyText(self, text):
@@ -1600,6 +1688,10 @@ class GamesirBridge(QObject):
             out.append({'id': c['id'], 'name': c['name'],
                         'port': c['port'], 'label': label,
                         'live': live, 'wired': c.get('wired'),
+                        # False for a model named but not configurable (known_ids)
+                        'supported': c.get('supported', True),
+                        # offer the opt-in xpad hand-off (#88) for this one
+                        'g7Handoff': g7handoff.applies(c.get('pid')),
                         'status': 'Connected' if live else 'No controller'})
         return out
 
@@ -1957,13 +2049,14 @@ class GamesirBridge(QObject):
     def setLight8kMode(self, idx):
         if 0 <= idx < len(led8k.MODES):
             self._l8['mode'] = idx
-            self._stage8k(led8k.MODE, [led8k.MODES[idx][1]], 'Ring effect', led8k.MODES[idx][0])
+            self._stage8k(led8k.mode_addr(self._l8_prof), [led8k.MODES[idx][1]], 'Ring effect',
+                          led8k.MODES[idx][0])
 
     @Slot(int)
     def setLight8kBrightness(self, v):
         v = max(0, min(100, int(v)))
         self._l8['bright'] = v
-        self._stage8k(led8k.BRIGHT, [v], 'Ring brightness', f'{v}%')
+        self._stage8k(led8k.bright_addr(self._l8_prof), [v], 'Ring brightness', f'{v}%')
 
     @Slot(int, int, int)
     def setLight8kQuadColor(self, i, hue, sat):
@@ -1989,7 +2082,7 @@ class GamesirBridge(QObject):
         self._l8['quads'] = q
         block = led8k.quad_block(hue, sat)
         for i in idxs:
-            self._stage8k(led8k.HOME_Q[i], block, f'Home ring quadrant {i + 1}',
+            self._stage8k(led8k.home_q(self._l8_prof)[i], block, f'Home ring quadrant {i + 1}',
                           f'hue {hue}°, saturation {sat}%')
 
     @Slot(bool)
@@ -2466,9 +2559,17 @@ class GamesirBridge(QObject):
         if not self._is_8k_lighting() and not self._prof.factory_reset:
             return              # no captured baseline for this model; the
                                 # Cyclone's bytes are a different unit's state
+        if self._backup_busy:
+            return              # a Save, restore or reset-all walk owns the pad
         # A confirmed, immediate action (like Reset profile): staged lighting
         # edits would be written over the defaults on the next Save, so drop them.
+        # On the 8K only the restored record's: the global settings and the other
+        # profiles' rings aren't touched by the restore.
         light = [k for k in self._pending if isinstance(k, tuple) and k[:1] == ('light',)]
+        if self._is_8k_lighting():
+            lo = led8k.record_base(self._l8_prof or 1) + led8k.FACTORY_START
+            hi = lo + len(led8k.FACTORY_DATA)       # what the restore writes (not mode/brightness)
+            light = [k for k in light if lo <= self._pending[k]['addr'] < hi]
         if light:
             for k in light:
                 del self._pending[k]
@@ -2476,10 +2577,13 @@ class GamesirBridge(QObject):
         if self._is_8k_lighting():
             style = self._prof.write_style
             gen = control.generation()
+            prof = self._l8_prof or 1       # the record the page shows
             def run():
-                control.write_reg(led8k.BANK, led8k.FACTORY_START,
-                                  list(led8k.FACTORY_DATA),
-                                  write_style=style, gen=gen)
+                if not control.write_reg(led8k.BANK, led8k.record_base(prof) + led8k.FACTORY_START,
+                                         list(led8k.FACTORY_DATA),
+                                         write_style=style, gen=gen):
+                    self._set_apply_status('⚠ Restore lighting wasn\'t written — the controller '
+                                           'is docked, asleep or was switched; try again')
                 self._l8_loaded = False     # re-read so the page shows the defaults
             threading.Thread(target=run, daemon=True).start()
             return
@@ -2514,14 +2618,17 @@ class GamesirBridge(QObject):
         u = QUrl(url_or_path)
         return u.toLocalFile() if u.isLocalFile() else url_or_path
 
-    @Slot(str, str, result=str)
-    def exportTheme(self, url, colors_json):
+    @Slot(str, str, str, result=str)
+    def exportTheme(self, url, colors_json, pattern_json):
         """Save a user theme as a portable, versioned JSON file."""
         try:
             colors = json.loads(colors_json)
             if not isinstance(colors, dict):
                 raise ValueError('Theme colors must be a JSON object')
             data = {'format': 'deadband-theme', 'version': 1, 'colors': colors}
+            pattern = self._theme_pattern(json.loads(pattern_json))
+            if pattern:                       # versions before 0.10 ignore this key
+                data['pattern'] = pattern
             with open(self._to_path(url), 'w', encoding='utf-8') as f:
                 json.dump(data, f, indent=2, ensure_ascii=False)
                 f.write('\n')
@@ -2529,9 +2636,24 @@ class GamesirBridge(QObject):
         except (OSError, ValueError, TypeError) as e:
             return str(e)
 
+    @staticmethod
+    def _theme_pattern(p):
+        """The checked background pattern of a theme file, or None without one."""
+        if p is None:
+            return None
+        num = (int, float)
+        if not (isinstance(p, dict) and isinstance(p.get('id'), str)
+                and isinstance(p.get('colors'), list) and len(p['colors']) == 4
+                and all(isinstance(c, str) and re.fullmatch(r'#[0-9a-fA-F]{6}', c) for c in p['colors'])
+                and isinstance(p.get('size'), num) and 0.4 <= p['size'] <= 2.5
+                and isinstance(p.get('seed'), num) and 1 <= p['seed'] <= 9999
+                and isinstance(p.get('dim'), num) and 0 <= p['dim'] <= 1):
+            raise ValueError('Theme contains an invalid background pattern')
+        return {k: p[k] for k in ('id', 'colors', 'size', 'seed', 'dim')}
+
     @Slot(str, result=str)
     def importTheme(self, url):
-        """Read and validate theme JSON; return normalized colors JSON or error."""
+        """Read and validate a theme file; return {colors, pattern} JSON or an error."""
         try:
             with open(self._to_path(url), 'r', encoding='utf-8') as f:
                 data = json.load(f)
@@ -2547,42 +2669,66 @@ class GamesirBridge(QObject):
                                  or not re.fullmatch(r'#[0-9a-fA-F]{6}', v)
                                  for k, v in colors.items()):
                 raise ValueError('Theme contains invalid color values')
-            return json.dumps(colors)
+            return json.dumps({'colors': colors, 'pattern': self._theme_pattern(data.get('pattern'))})
         except (OSError, ValueError, TypeError) as e:
             return 'ERROR:' + str(e)
 
     @Property(str, constant=True)
-    def defaultBackupName(self):
-        # Model-aware, Deadband-branded name so backups from 2-3 controllers don't
-        # collide or look interchangeable. Slug the active profile's short name
-        # ("G7 Pro 8K" -> "g7-pro-8k") from the SAME source backup.py stamps into the
-        # file's `device` field (profiles.active()), so the name always matches what
-        # import validates against. active() defaults to the Cyclone and is never
-        # None. The timestamp carries H:M:S so two same-day backups of one controller
-        # don't propose the same name (the Save dialog would offer to overwrite).
-        # Read imperatively on each button click (not bound), so constant=True holds.
-        short = profiles.active().short or 'controller'
-        slug = '-'.join(filter(None,
-            ''.join(c if c.isalnum() else '-' for c in short.lower()).split('-')))
-        return f'deadband_{slug or "controller"}_{datetime.now():%Y%m%d-%H%M%S}.json'
+    def backupDevice(self):
+        """Device part of a backup's suggested name, from the SAME source backup.py
+        stamps into the file's `device` field, so it matches what import validates.
+        Read on each click (not bound), so constant=True holds."""
+        return profiles.active().short or 'Controller'
 
-    def _backup_done(self, ok, msg):
+    @Slot(str, str, str, result=str)
+    def suggestFileName(self, folder, what, suffix):
+        return save_names.suggest(self._to_path(folder), what, suffix)
+
+    @Slot(str)
+    def showFileName(self, name):
+        save_names.show(name)
+
+    def _backup_done(self, ok, msg, changed=True):
+        # A restore or reset changes the device underneath us: re-read everything.
+        # An export changes nothing, so it only restarts the loads it interrupted
+        # and leaves unsaved edits alone. Set before the pollers resume.
+        if changed or self._config_loading is not None:
+            self._loaded_profile = None
+            self._config_loading = None
+            self._g7_dock_loading = False
+        if changed or self._led_loading is not None:
+            self._loaded_led_slot = None
+            self._led_loading = None
+        if changed or self._m_loading:
+            self._m_profile = None
+            self._m_loading = False
+        if changed or self._macro_loading:
+            self._macro_profile = None
+            self._macro_loading = False
+        if changed or self._l8_loading:
+            self._l8_loaded = False
+            self._l8_loading = False
+        if self._walk_began != control.generation():
+            if not ok:
+                self._driving = ''      # maybe another pad: _poll_status drops every cache
+            elif self._config_generation == self._walk_began:
+                # the same pad in a new session: the pages still show its values
+                self._config_generation = control.generation()
+        self._walking = False
         self._backup_busy = False
         self.backupBusyChanged.emit()
         self.backupStatus.emit(ok, msg)
-        # A restore changes the device underneath us — re-read everything.
-        self._loaded_profile = None
-        self._loaded_led_slot = None
 
     @Slot(str)
     def exportBackup(self, url):
         if self._backup_busy or (self._prof is profiles.G7_SE and not self._se_full_view()):
             return
-        self._backup_busy = True
+        self._backup_busy = self._walking = True
+        self._walk_began = control.generation()
         self.backupBusyChanged.emit()
         backup.export_async(self._to_path(url),
                             on_progress=lambda d, t: self.backupProgress.emit(d, t),
-                            on_done=self._backup_done)
+                            on_done=lambda ok, msg: self._backup_done(ok, msg, changed=False))
 
     @Slot(str)
     def importBackup(self, url):
@@ -2593,7 +2739,8 @@ class GamesirBridge(QObject):
         except (OSError, ValueError) as e:
             self.backupStatus.emit(False, str(e))
             return
-        self._backup_busy = True
+        self._backup_busy = self._walking = True
+        self._walk_began = control.generation()
         self.backupBusyChanged.emit()
         # apply_backup validates + flattens the restore plan SYNCHRONOUSLY (and
         # raises on a malformed-but-schema-valid file, or one whose writes escape
@@ -2605,7 +2752,7 @@ class GamesirBridge(QObject):
                                 on_progress=lambda d, t: self.backupProgress.emit(d, t),
                                 on_done=self._backup_done)
         except Exception as e:
-            self._backup_busy = False
+            self._backup_busy = self._walking = False
             self.backupBusyChanged.emit()
             self.backupStatus.emit(False, f'Backup is not restorable: {e}')
 
@@ -2785,6 +2932,13 @@ class GamesirBridge(QObject):
         name, data = cfg.HAIR_MODES[index]
         if self._prof in (profiles.G7_PRO, profiles.G7_SE):
             data = [data[0]]                 # mode byte only on the G7 family
+        if len(data) >= 3:
+            # the preset block sets both thresholds: threshold edits staged before
+            # it would otherwise be written after it (their dict slot is older)
+            a = self._hair_addr[side]
+            for k in [k for k, r in self._pending.items() if r.get('addr') in (a + 1, a + 2)
+                      and not (isinstance(k, tuple) and k[:1] == ('light',))]:
+                del self._pending[k]
         self._queue(self._hair_addr[side], list(data), side.upper() + ' hair-trigger', name)
 
     @Slot(str, int)
@@ -2853,6 +3007,13 @@ class GamesirBridge(QObject):
                         'Poll rate' if g7se.RATE_PER_PROFILE else 'Poll rate (all profiles)',
                         g7se.POLL_RATES[index], key=key, kind='se_rate')
             self._pending[key]['generation'] = control.generation()
+            return
+        if index == self._config.get('poll'):
+            # the pad's own rate: nothing to write (on the 8K / Tarantula a
+            # poll-rate write re-enumerates the pad), and it cancels an edit
+            bank = self._prof.profile_bank(state.get('edit_profile') or state.get('profile'))
+            if self._pending.pop((bank, self._prof.POLL_RATE), None) is not None:
+                self.pendingChanged.emit()
             return
         self._queue(self._prof.POLL_RATE, [index], 'Poll rate', self._prof.POLL_RATES[index])
 
@@ -3093,11 +3254,14 @@ class GamesirBridge(QObject):
         editor doesn't re-seed a stale value after Save (the 'second edit reverts
         the first' bug: the device was correct, but our cache wasn't)."""
         if addr in self._addr_to_scalar:
-            self._config[self._addr_to_scalar[addr]] = data[0]
+            key = self._addr_to_scalar[addr]
+            if self._prof.dz_wide and key in _WIDE_SCALAR_KEYS and len(data) >= 2:
+                self._config[key] = round(((data[0] << 8) | data[1]) / 10.0, 1)   # as on load
+            else:
+                self._config[key] = data[0]
         elif addr in self._addr_to_curve:
-            self._config[self._addr_to_curve[addr] + '_curve'] = {
-                'type': cfg.curve_index(data[0]),
-                'points': [list(p) for p in cfg.curve_points(data)]}
+            key = self._addr_to_curve[addr]
+            self._config[key + '_curve'] = self._decode_curve(key, data)
         elif addr in self._addr_to_traj:
             self._config[self._addr_to_traj[addr] + '_traj'] = cfg.enum_index(data[0], cfg.TRAJ)
         elif addr in self._addr_to_hair:
@@ -3176,6 +3340,32 @@ class GamesirBridge(QObject):
         snapshot_motion = copy.deepcopy(self._m) if self._m_dirty else None
         jobs = [(key, r, r.get('bank', default_bank), r['addr'], list(r['data']))
                 for key, r in snapshot_pending.items()]
+        kb_keys = set()
+        if self._prof is profiles.G7_PRO and g7pro.keyboard_binds_limited(state.get('firmware')):
+            # Keyboard/mouse binds on firmware 2.55 (#88; see protocol.py): never
+            # wired, never on the running profile, one per session, after the
+            # other edits.
+            kb = [(key, bank, g7pro.keyboard_bind_name(addr, data))
+                  for key, _r, bank, addr, data in jobs]
+            kb = [(key, bank, name) for key, bank, name in kb if name]
+            if kb:
+                names = ', '.join(name for _key, _bank, name in kb)
+                if state.get('wired'):
+                    self._set_apply_status(
+                        f'Apply refused: on this firmware, keyboard and mouse binds ({names}) '
+                        'can only be saved through the wireless dongle. Connect the '
+                        'controller by its dongle and Save again. Your edits are kept.')
+                    return
+                if any(bank == self._prof.profile_bank(state.get('profile'))
+                       for _key, bank, _name in kb):
+                    self._set_apply_status(
+                        f'Apply refused: on this firmware, keyboard and mouse binds ({names}) '
+                        "can't be saved to the profile the controller is using. Edit "
+                        'another profile, Save, then switch the controller to it. Your '
+                        'edits are kept.')
+                    return
+                kb_keys = {key for key, _bank, _name in kb}
+                jobs.sort(key=lambda job: job[0] in kb_keys)    # stable: kb binds last
 
         prof = self._prof
         style = prof.write_style           # capture: don't reframe if we switch
@@ -3185,12 +3375,30 @@ class GamesirBridge(QObject):
         self._set_apply_status('Applying…')
         def run():
             written, failed_at = [], None
+            kb_written = []
+            session = gen
+            verified = False
             try:
+                if kb_keys:
+                    state['g7_kb_writing'] = True
                 for key, r, bank, addr, data in jobs:
+                    if key in kb_keys:
+                        if not kb_written:
+                            # confirm the other edits while the pad still answers
+                            self._verify_applied(written, session)
+                            verified = True
+                        else:
+                            # the pad refuses everything after a keyboard bind
+                            # until a new session: reopen it before the next one
+                            session = self._g7_new_session(session)
+                            if session is None:
+                                failed_at = addr
+                                break
                     # write_reg refuses once the handle is rebound, so a controller
                     # switch mid-Apply drops the remaining edits rather than writing
                     # them to the newly-selected unit.
-                    if not control.write_reg(bank, addr, list(data), write_style=style, gen=gen):
+                    if not control.write_reg(bank, addr, list(data), write_style=style,
+                                             gen=session):
                         failed_at = addr
                         break
                     # landed: it's the new baseline; unstage it unless the user
@@ -3207,7 +3415,7 @@ class GamesirBridge(QObject):
                           and addr in {a for _n, a in g7pro.REMAP_SLOTS}
                           and expected[:2] == [0, 0]):
                         expected = [0]
-                    written.append((bank, addr, expected))
+                    (kb_written if key in kb_keys else written).append((bank, addr, expected))
                     time.sleep(0.03)   # these controllers DROP back-to-back vendor
                                        # commands (a multi-byte curve block right after
                                        # another edit is the classic casualty); pace
@@ -3217,7 +3425,17 @@ class GamesirBridge(QObject):
                         self._m_loaded = snapshot_motion
                         self._m_dirty = self._m != snapshot_motion
                     self._m_init = {}                  # the staged full blocks went out
-                self._verify_applied(written, gen)
+                if kb_written:
+                    # read the keyboard binds back in a fresh session too
+                    fresh = self._g7_new_session(session) if session is not None else None
+                    if fresh is not None:
+                        self._verify_applied(written + kb_written, fresh)
+                    else:
+                        self._set_apply_status('⚠ Keyboard binds sent, but the controller '
+                                               "didn't reconnect to confirm them.")
+                elif not verified:
+                    self._verify_applied(written, gen)
+                written = written + kb_written
                 if failed_at is not None:
                     self._set_apply_status(
                         f'⚠ Save stopped at {self._addr_name(failed_at)}: '
@@ -3233,10 +3451,28 @@ class GamesirBridge(QObject):
             except Exception as e:
                 self._set_apply_status(f'Apply failed: {e}. Unsaved edits are kept.')
             finally:
+                state['g7_kb_writing'] = False
                 self._backup_busy = False
                 self.backupBusyChanged.emit()
                 self.pendingChanged.emit()
         threading.Thread(target=run, daemon=True).start()
+
+    def _g7_new_session(self, gen, timeout=10.0):
+        """Have the reader close the G7 session and open a new one (firmware
+        2.55 refuses everything after a keyboard bind until then, #88), and
+        wait for it. Returns the new session's generation, or None."""
+        state['g7_restart'] = True
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            new = control.generation()
+            if (new != gen and state.get('config_claimed')
+                    and state.get('driving') is not None
+                    and state.get('driving') == state.get('selected')):
+                time.sleep(0.5)            # a few heartbeats before writing
+                return new if control.generation() == new else None
+            time.sleep(0.05)
+        state.pop('g7_restart', None)
+        return None
 
     def _apply_transactional(self):
         if self._backup_busy or not self._pending:
@@ -3336,7 +3572,9 @@ class GamesirBridge(QObject):
                             out[a] = list(raw)
                 time.sleep(0.04)
             if len(out) < len(parts):
-                raise OSError(f'no register reply at 0x{addr:04x}')
+                # nothing is written; a docked or sleeping pad answers no reads
+                raise OSError(f'no register reply at 0x{addr:04x} -- is the controller in its '
+                              'dock or asleep? Take it out, wake it and Save again')
             raw = [b for _b, a, ln in parts for b in out[a][:ln]]
             if prof is profiles.G7_SE:
                 g7se.settings_write(1, bank, addr, raw)   # refuses a record it can't decode
@@ -3503,6 +3741,10 @@ class GamesirBridge(QObject):
 
         if ok == total:
             self._set_apply_status('Applied ✓  %d/%d confirmed' % (ok, total))
+        elif ok == 0 and unknown == total and state.get('g7_rejecting'):
+            self._set_apply_status('⚠ The controller refused this setting and stopped '
+                                   'answering. Unplug and replug it; the setting was '
+                                   'not saved.')
         elif ok == 0 and unknown == total:
             self._set_apply_status('⚠ Could not confirm — no read-back '
                                    '(is the controller in Xbox mode?)')
@@ -3566,10 +3808,15 @@ class GamesirBridge(QObject):
                 ok[0] = control.write_reg(bank, addr, data, write_style=style, gen=gen)
                 time.sleep(0.03)
         for attr, val in self._DEFAULT_SCALARS.items():
-            w(getattr(p, attr, None), self._default_scalar_bytes(p, attr, val))
+            if attr != 'POLL_RATE':
+                w(getattr(p, attr, None), self._default_scalar_bytes(p, attr, val))
         for key, attr in (('st', 'ST_CURVE'), ('rs', 'RS_CURVE'),
                           ('lt', 'LT_CURVE'), ('rt', 'RT_CURVE')):
             w(getattr(p, attr, None), self._default_curve_bytes(p, key))
+        # last: the 8K / Tarantula re-enumerate on a poll-rate change, and every
+        # write after it would be refused (the Save path orders it the same way)
+        w(getattr(p, 'POLL_RATE', None),
+          self._default_scalar_bytes(p, 'POLL_RATE', self._DEFAULT_SCALARS['POLL_RATE']))
         return ok[0]        # False once a write is refused (and the rest skipped)
 
     @Slot()
@@ -3587,14 +3834,76 @@ class GamesirBridge(QObject):
         prof = self._prof
         style = prof.write_style            # capture: pin framing + session, so a
         gen = control.generation()          # mid-reset switch can't misroute writes
+        n = state['profile']
+        self._set_apply_status('Resetting profile %d…' % n)
         def run():
+            # Report the outcome: this used to say nothing either way, so a reset
+            # that stopped partway (a refused write) looked like a button that
+            # does nothing.
             if prof.factory_reset:
-                factory.restore_default_profile(bank, write_style=style, gen=gen)
+                done = factory.restore_default_profile(bank, write_style=style, gen=gen)
+                blocks = ([(bank, a, d) for a, d in factory.DEFAULT_PROFILE]
+                          + [(0x20, a, d) for a, d in factory.DEFAULT_LIGHTING])
             else:
-                self._write_generic_defaults(bank, style, gen)
-            self._loaded_profile = None     # force config re-read after writes land
-            self._loaded_led_slot = None    # and lighting re-read
+                done = self._write_generic_defaults(bank, style, gen)
+                blocks = []
+            def reread():
+                self._loaded_profile = None     # force config re-read after writes land
+                self._loaded_led_slot = None    # and lighting re-read
+            if not done:
+                reread()
+                self._set_apply_status(
+                    '⚠ Profile %d was only partly reset: the controller stopped taking '
+                    'writes (asleep, docked or switched?). Wake it and reset again.' % n)
+                return
+            # The pad sometimes drops one piece of a multi-piece write (the
+            # Cyclone 2 dropped part of the lighting record on our unit); the
+            # restore path re-sends what didn't land, so this does too.
+            bad = self._readback_mismatches(blocks, gen, prof.read_chunk) if blocks else []
+            for _again in range(2):
+                if not bad:
+                    break
+                for b_, a_, d_ in bad:
+                    control.write_reg(b_, a_, d_, write_style=style, gen=gen)
+                bad = self._readback_mismatches(bad, gen, prof.read_chunk)
+            # only now: the page's own re-read shares these addresses (shorter
+            # reads of single fields), and would overwrite the check's replies
+            reread()
+            if bad:
+                self._set_apply_status(
+                    '⚠ Profile %d was reset, but %d part(s) read back differently. '
+                    'Reset it again.' % (n, len(bad)))
+            elif prof.factory_reset:
+                self._set_apply_status('✓ Profile %d reset to factory defaults, and the '
+                                       'lighting (shared by every profile) too' % n)
+            else:
+                self._set_apply_status('✓ Profile %d reset to defaults' % n)
         threading.Thread(target=run, daemon=True).start()
+
+    def _readback_mismatches(self, blocks, gen, chunk):
+        """Read (bank, addr, bytes) blocks back in reply-sized pieces; return the
+        pieces, as (bank, addr, bytes), that differ or don't answer in time."""
+        pieces = []
+        for bank, addr, data in blocks:
+            for i in range(0, len(data), chunk):
+                pieces.append((bank, addr + i, list(data[i:i + chunk])))
+        control.request_regs([(b, a, len(d)) for b, a, d in pieces])
+        deadline = time.time() + 3.0 + 0.4 * len(pieces)   # returns as soon as all answer
+        while time.time() < deadline and gen == control.generation():
+            if all(control.reg_result(b, a) is not None for b, a, _d in pieces):
+                break
+            time.sleep(0.05)
+        import sys
+        bad = []
+        for b, a, d in pieces:
+            got = control.reg_result(b, a)
+            if got is None or list(got[:len(d)]) != d:
+                bad.append((b, a, d))
+                print('[reset] MISMATCH bank%d 0x%04x: wrote %s, read %s'
+                      % (b, a, ' '.join('%02x' % v for v in d),
+                         'no reply' if got is None
+                         else ' '.join('%02x' % v for v in got[:len(d)])), file=sys.stderr)
+        return bad
 
     @Slot()
     def resetAllProfiles(self):
@@ -3609,32 +3918,33 @@ class GamesirBridge(QObject):
         if not banks:
             return
         self._drop_profile_pending()
-        self._backup_busy = True
+        self._backup_busy = self._walking = True
+        self._walk_began = control.generation()
         self.backupBusyChanged.emit()
         style = prof.write_style
-        gen = control.generation()
+        walk = control.PadWalk()
         original = control.expected_profile() or banks[0]
         def run():
             try:
                 def stop(why, n):
                     left = (f"profile {n} wasn't" if n == banks[-1]
                             else f"profiles {n}–{banks[-1]} weren't")
-                    if gen != control.generation():
+                    if walk.lost():
                         why = 'The controller disconnected, or another one was selected'
                     else:
-                        control.switch_profile(original, gen=gen)
+                        walk.switch(original)
                     self._backup_done(False, f'{why}, so {left} reset. Try again.')
                 for i, n in enumerate(banks):
                     # confirmed: an unconfirmed switch would write profile n's
                     # defaults into whichever profile is still active
-                    if not control.switch_profile(n, gen=gen):
+                    if not walk.switch(n):
                         return stop(f"The controller didn't switch to profile {n}", n)
                     # the lighting record is shared by every profile: write it once
                     if prof.factory_reset:
                         done = factory.restore_default_profile(n, lighting=(i == 0),
-                                                               write_style=style, gen=gen)
+                                                               write_style=style, gen=walk.gen)
                     else:
-                        done = self._write_generic_defaults(n, style, gen)
+                        done = self._write_generic_defaults(n, style, walk.gen)
                     if not done:
                         return stop(f"Profile {n}'s defaults couldn't all be written", n)
                     # still on n? an on-pad switch mid-write lands elsewhere
@@ -3642,7 +3952,7 @@ class GamesirBridge(QObject):
                         return stop(f'The controller changed profile while profile {n} '
                                     'was being reset', n)
                     self.backupProgress.emit(i + 1, len(banks))
-                back = control.switch_profile(original, gen=gen)
+                back = walk.switch(original)
                 self._backup_done(True, 'Reset all %d profiles to defaults.' % len(banks)
                                   + ('' if back else ' The controller may still be on another '
                                      f'profile; switch it back to profile {original}.'))

@@ -66,6 +66,7 @@ Item {
 
     QQC.ScrollView {
         id: scroll
+        FastWheel { flick: scroll.contentItem }
         visible: t3.present
         anchors.fill: parent; anchors.margins: 20
         clip: true; contentWidth: availableWidth

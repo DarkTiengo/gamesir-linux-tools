@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/banner.png" width="900" alt="Deadband — controllers and mice, configured on Linux">
+  <img src="docs/screenshots/header.png" width="900" alt="Deadband — controllers and mice, configured on Linux">
 </p>
 
 # Deadband — a Linux configuration app for controllers and mice
@@ -57,19 +57,30 @@ The configurable models offer:
   in one verified write.
 - **Mouse profiles** — all five onboard profiles: pick which one you're editing,
   name them, switch which one the mouse runs, and restore any of them to the
-  mouse's own factory copy.
+  mouse's own factory copy. A mouse set up by Deadband starts with two (the
+  factory ones); **+** adds the rest as copies. **Back up** the whole mouse to one
+  file and restore it.
+- **Glorious Model D Wireless** (cable or receiver) — button remaps, onboard
+  macros (once, while held, or on/off), 1–6 DPI stages, report rate, lift-off,
+  debounce, sleep timer, and lighting, on all three onboard profiles, plus
+  whole-mouse backup and restore.
+- **Game profiles** (Linux) — pick a controller and mouse profile per game;
+  Deadband switches to them while the game runs (Steam or any program) and back
+  when it closes.
 - **Demo mode** — preview one of each supported controller in software, no
   hardware connected.
 - **Languages** — English plus Traditional and Simplified Chinese, Vietnamese,
-  Russian, Spanish, Brazilian Portuguese, German, French and Japanese.
-  Choose **Settings → Language**; see [translation contributions](translations/README.md).
+  Russian, Ukrainian, Spanish, Brazilian Portuguese, German, French and
+  Japanese. Choose **Settings → General → Language**; see
+  [translation contributions](translations/README.md).
 - **Diagnostics** — a built-in doctor that pinpoints permission, udev, and
   hidapi-backend problems, and shows each controller's USB link speed and
   vendor channel, with a copy-paste report for bug reports (see
   [Something not working?](#something-not-working)).
 
 Every page wears your palette — six built-in theme presets (and full custom
-colors). The gallery below rotates through five pages, each in a different
+colors), over 13 background patterns you can recolor or an image of your own. The
+gallery below rotates through five pages, each in a different
 theme; click it (or the caption link) to step through them one at a time:
 
 <p align="center">
@@ -80,13 +91,13 @@ theme; click it (or the caption link) to step through them one at a time:
   <em><a href="docs/screenshots/README.md">Browse the screenshot tour ▶</a></em>
 </p>
 
-**Version:** `0.9.0-dev` — Deadband: multi-device (Cyclone 2 + G7 Pro + G7 SE +
+**Version:** `0.10.0-dev` — Deadband: multi-device (Cyclone 2 + G7 Pro + G7 SE +
 G7 Pro 8K PC + Tarantula Pro 8K + Nova 2 Lite + Super Nova + Kaleid controllers, G502 X mouse), the full Qt/QML app (lighting + keyframe editor,
 config editor, remaps, macros, backup/restore), built-in diagnostics,
 one-command install, an [AUR package](https://aur.archlinux.org/packages/deadband-git),
 and a [community NixOS flake](https://codeberg.org/Epaphroditus/gamesir-linux-tools-nix).
 Tracks `main` (the AUR `-git` package builds from the latest commit); last tagged
-snapshot is `v0.8.0`.
+snapshot is `v0.9.1`.
 **Going deeper?** The **[Manual](MANUAL.md)** is the user guide — how to use each
 feature, troubleshooting & recovery, and an FAQ. **[RESEARCH.md](docs/RESEARCH.md)** is the
 developer side — protocol, architecture, the diagnostic tools, and per-controller
@@ -101,7 +112,8 @@ can't positively identify. Fork it and customize it however you like.
 > ### ⚠️ Tested hardware
 > Everything here has been developed and verified on a **GameSir Cyclone 2**, a
 > **GameSir G7 Pro** (Amazon edition), a **GameSir G7 Pro 8K PC**, a **GameSir
-> Tarantula Pro 8K**, and a **Logitech G502 X LIGHTSPEED** mouse. Other editions
+> Tarantula Pro 8K**, a **Logitech G502 X LIGHTSPEED** mouse and a **Glorious Model
+> D Wireless** mouse. Other editions
 > listed below were verified by their owners.
 >
 > The **G7 Pro 8K PC** comes in several editions that are the same controller under
@@ -123,8 +135,8 @@ can't positively identify. Fork it and customize it however you like.
 > poll rate. Lighting isn't supported yet. If it shows up as `3537:103c` instead, it
 > has auto-detected a different platform; GameSir's manual switches it to PC mode
 > with **Home + X held for 2 seconds**. Newer units, the green MenaRD edition among
-> them, use `3537:10ff` in PC mode. They answer exactly like `103d` and are
-> recognised from owners' reports, so tell us how it goes on #73.
+> them, use `3537:10ff` in PC mode. They answer exactly like `103d`, and
+> several owners have confirmed they work (#73).
 >
 > The **original Tarantula Pro** (2024, not the 8K) speaks a different protocol
 > and gets its own device tab: lights with a live drawing, rebinds to buttons /
@@ -229,7 +241,7 @@ can't positively identify. Fork it and customize it however you like.
 > the T4 Kaleid's ID in the Linux kernel's `xpad` driver, so the kernel names the
 > pad "GameSir T4 Kaleid" and talks to it with the wrong protocol, and games get
 > no input from it in that mode
-> ([#14](https://github.com/broroeror/gamesir-linux-tools/issues/14)). Nothing
+> ([#14](https://github.com/broroeror/deadband/issues/14)). Nothing
 > about the pad itself has changed. On the **cable** (`3537:1003`) it should
 > work normally, since the kernel only mislabels `1004`. Deadband only treats `1004` as a G7 Pro when the device names itself
 > one, so a real T4 Kaleid is never touched.
@@ -293,7 +305,7 @@ instead, point the flake's `upstream-src` input at its tag (thanks to
 ```nix
 inputs = {
   gamesir-upstream = {
-    url = "github:broroeror/gamesir-linux-tools/v0.7.0";   # the release you want
+    url = "github:broroeror/deadband/v0.7.0";   # the release you want
     flake = false;
   };
   gamesir-linux-tools = {
@@ -331,8 +343,8 @@ inputs = {
 2. Clone and install:
 
    ```sh
-   git clone https://github.com/broroeror/gamesir-linux-tools.git
-   cd gamesir-linux-tools
+   git clone https://github.com/broroeror/deadband.git
+   cd deadband
    ./install.sh
    ```
 
@@ -350,8 +362,8 @@ With [uv](https://docs.astral.sh/uv/) installed (plus your distro's
 `libusb-1.0` runtime), run it straight from a checkout:
 
 ```sh
-git clone https://github.com/broroeror/gamesir-linux-tools.git
-cd gamesir-linux-tools
+git clone https://github.com/broroeror/deadband.git
+cd deadband
 uv run deadband.py            # first run creates .venv from uv.lock
 ```
 
@@ -408,7 +420,8 @@ report says which mode a controller is in.
    ```
 
 To configure the **G502 X mouse**, install its rule the same way (the app's
-mouse page also shows these commands):
+mouse page also shows these commands; for the **Glorious Model D Wireless** the
+file is `70-deadband-glorious.rules`):
 
 ```sh
 sudo cp packaging/udev/70-deadband-g502x.rules /etc/udev/rules.d/
@@ -439,7 +452,7 @@ to prefer the udev rule.
 
 ## Something not working?
 
-Open **Settings → Help & Diagnostics** in the app, or run `deadband --doctor`
+Open **Settings → Help** in the app, or run `deadband --doctor`
 in a terminal (works over SSH). The doctor checks whether the app can actually
 *open* your devices — the classic failure is a controller that's detected but
 never connects — and names the exact problem: a missing or un-applied udev
@@ -491,8 +504,8 @@ everything it does is **reversible** and stays **on your machine**. The specific
 - **Permissions.** Prefer the udev rule (per-user `uaccess`) over running as root —
   see [Running](#running). Under `sudo`, `~` is `/root`, so backups land there.
 - **Tested hardware.** Cyclone 2, G7 Pro (Amazon edition, wired `3537:10ba` and
-  dongle `3537:10bb`), G7 Pro 8K PC (Nioh edition), Tarantula Pro 8K (`3537:103d`) and the G502 X
-  are verified here. Other G7 Pro editions were verified by their owners: Shadow
+  dongle `3537:10bb`), G7 Pro 8K PC (Nioh edition), Tarantula Pro 8K (`3537:103d`), the G502 X
+  and the Glorious Model D Wireless (`258a:2012` cable, `258a:2023` receiver) are verified here. Other G7 Pro editions were verified by their owners: Shadow
   Ember (`109b`/`109c`, [@brcly](https://github.com/brcly)), Wuchang (`10a7`/`10a8`,
   [@sinchrotron](https://github.com/sinchrotron)), White Trimode (`1003`/`1004`) and
   Zenless Zone Zero (`105d`/`105e`, [@henryford](https://github.com/henryford)) and a

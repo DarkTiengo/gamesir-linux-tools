@@ -101,6 +101,9 @@ class ControllerProfile:
     # switching (see models/kaleid/protocol.py), so this gates it at
     # control.set_profile() -- the one place in the app that sends it.
     software_profile_switch: bool = True
+    # The pad leaves USB and comes back when its poll rate changes, including on a
+    # switch to a profile with another rate (see control.PadWalk).
+    leaves_usb_on_rate_change: bool = False
 
     # Sub-features of 'cyclone_keyframe' lighting. The Kaleid shares the record
     # format exactly -- its four records ARE the Cyclone's captured factory
@@ -565,6 +568,7 @@ G7_8K = ControllerProfile(
     # was READS of default values, not proof the engine uses them). Decoded from
     # captures 34-49 (2026-07-09). So: dz_wide + 8K addresses + 5-point stick curve.
     VIB_L=_cy.VIB_L, VIB_R=_cy.VIB_R,
+    leaves_usb_on_rate_change=True,
     POLL_RATE=_cy.POLL_RATE,                # same reg (0x002e) as the Cyclone, but
     SHARED_STICK_RESOLUTION=0x0030,         # Royal2 Connect capture: either stick writes 12 - bits
     POLL_RATES=('250 Hz', '500 Hz', '1000 Hz',   # the 8K exposes a much taller
@@ -603,6 +607,14 @@ G7_8K = ControllerProfile(
         # Directional-Macros output: 4 target-code slots (top/bottom/left/right),
         # each a gamepad/keyboard/mouse code (cap 14c: 09/4e/84/c8). Single byte.
         'dir_macros': (0x03ff, 0x0400, 0x0401, 0x0402),
+        # On/off switches, one per group of settings: each covers the bytes after
+        # it up to the next switch (the last one runs to the end of the block,
+        # 41 bytes from act_method). While a switch is 0 the pad ignores its
+        # group: on a unit with the output switch off, Output does nothing and
+        # motion drives the left stick (#78). GameSir's app turns the switch on
+        # whenever it saves that group, so Deadband does too.
+        'switches': (('dz_en', 0x03e1), ('curve_en', 0x03ea), ('map_en', 0x03f7)),
+        'block_end': 0x0405,
     },
 
     # Extra registers documented from USBPcap RE, kept here until the editor
@@ -685,6 +697,8 @@ def _tar_motion(m):
             out[k] = tuple((n, _tar(a)) for n, a in v)
         elif k in ('act_buttons', 'dir_macros'):
             out[k] = tuple(_tar(a) for a in v)
+        elif k == 'switches':
+            out[k] = tuple((n, _tar(a)) for n, a in v)
         elif isinstance(v, bool) or k in ('curve_npts', 'tilt_offset'):
             out[k] = v
         elif isinstance(v, int):
@@ -716,6 +730,7 @@ TARANTULA_PRO_8K = ControllerProfile(
     has_macros=True,                        # 9 programmable buttons, 32 steps each
     has_battery=False,                      # wired-only esports pad; no battery
     macro_max=32,                           # 9-byte header + 32 x 5 = 0xa9 exactly
+    leaves_usb_on_rate_change=True,
     POLL_RATE=_cy.POLL_RATE,                # 0x002e; codes 0..5 (T7: 0=250 2=1000
     POLL_RATES=('250 Hz', '500 Hz', '1000 Hz',   # 4=4000 5=8000 observed; 1/3 by the
                 '2000 Hz', '4000 Hz', '8000 Hz'),  # doubling ladder, as on the 8K).
@@ -942,6 +957,9 @@ ALL = (CYCLONE, G7_PRO, G7_NATIVE, G7_PRO_OTHER, G7_PRO_LOCKED, G7_SE, G7_SE_OTH
 DEFAULT = CYCLONE
 
 
+from vendors.gamesir import known_ids as _known_ids   # noqa: E402
+
+
 def by_product_id(pid):
     """ControllerProfile for a USB product id, or None if unrecognised."""
     for prof in ALL:
@@ -977,6 +995,10 @@ def detect_one(pid, product=None):
     (0x100b, product NOT containing 'cyclone') must stay a Cyclone, not be
     mis-tagged an 8K, which is the "2 Cyclones show as 2 8Ks" bug."""
     prof = by_product_id(pid)
+    # A model Deadband can only name (known_ids) is never tried as anything else,
+    # even if its product string sounds like a G7 Pro (the 8K editions may).
+    if prof is None and pid in _known_ids.KNOWN:
+        return None
     # An unreported G7 Pro edition is tried as a G7 Pro (#72; see is_candidate).
     if prof is None and _g7.is_candidate(pid, product):
         return G7_PRO

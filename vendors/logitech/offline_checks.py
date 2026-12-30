@@ -279,6 +279,62 @@ def main():
     ok, msg = config.apply_edits(dev, INFO, dev.profile_headers(), 1, sensor={'dpi': {0: 1600}})
     check('...and the profile can now be edited', ok, msg)
 
+    print('\n== #109: adding a profile into an empty slot ==')
+    name_of = onboard.OnboardProfile._name_of
+    dev.s[1] = bytearray(make_profile('Desk'))              # a named profile 1 to copy
+    p1_before = bytes(dev.s[1])
+    ok, msg, new = config.add_profile(dev, INFO, 1)
+    check('a copy goes into slot 3 and is listed',
+          ok and new == 3 and dev.profile_headers() == [(1, 1), (2, 1), (3, 1)], msg)
+    p3 = onboard.OnboardProfile.decode(bytes(dev.s[3]))
+    check('the copy verifies and is unnamed', p3.crc_ok and name_of(dev.s[3]) == '')
+    check('the copy keeps every setting of profile 1',
+          dev.s[3][:160] == p1_before[:160] and dev.s[3][208:-2] == p1_before[208:-2])
+    check('profile 1 itself is untouched', bytes(dev.s[1]) == p1_before)
+    d = bytes(dev.s[0])
+    check('the profile list still has a valid CRC',
+          onboard.crc16_ccitt(d[:-2]) == int.from_bytes(d[-2:], 'big'))
+    ok4, _m, n4 = config.add_profile(dev, INFO, 2)
+    ok5, _m, n5 = config.add_profile(dev, INFO, 3)
+    check('slots 4 and 5 fill in order', ok4 and ok5 and (n4, n5) == (4, 5)
+          and [s for s, _e in dev.profile_headers()] == [1, 2, 3, 4, 5])
+    before = {k: bytes(v) for k, v in dev.s.items()}
+    ok, msg, _n = config.add_profile(dev, INFO, 1)
+    check('with every slot in use it refuses and writes nothing',
+          not ok and 'in use' in msg and {k: bytes(v) for k, v in dev.s.items()} == before, msg)
+
+    def two_profiles():
+        m = FactoryMouse()
+        config.setup_editable_profiles(m, INFO)
+        return m
+    dev = two_profiles()
+    before = {k: bytes(v) for k, v in dev.s.items()}
+    ok, msg, _n = config.add_profile(dev, INFO, 7)
+    check('a profile that is not listed is never copied',
+          not ok and {k: bytes(v) for k, v in dev.s.items()} == before, msg)
+    dev = two_profiles()
+    dev.s[3] = bytearray(b'\x12' * SIZE)                    # unknown data in slot 3
+    before = {k: bytes(v) for k, v in dev.s.items()}
+    ok, msg, _n = config.add_profile(dev, INFO, 1)
+    check('a slot holding unknown data is left alone',
+          not ok and 'left alone' in msg and {k: bytes(v) for k, v in dev.s.items()} == before, msg)
+    dev = two_profiles()
+    dev.s[3] = bytearray(make_profile('old'))                # a profile no longer listed
+    ok, msg, new = config.add_profile(dev, INFO, 1)
+    check('an old profile the list no longer names may be reused', ok and new == 3, msg)
+
+    class ListFails(FactoryMouse):
+        def write_sector(self, sec, data):
+            if sec == 0 and self.armed:
+                raise OSError('dropped')
+            super().write_sector(sec, data)
+    dev = ListFails(); dev.armed = False
+    config.setup_editable_profiles(dev, INFO)
+    dev.armed = True
+    ok, msg, _n = config.add_profile(dev, INFO, 1)
+    check('if the profile list write fails, the mouse lists the same two profiles',
+          not ok and dev.profile_headers() == [(1, 1), (2, 1)], msg)
+
     dev = FactoryMouse()
     dev.s[2] = bytearray(make_profile('mine'))             # something already in slot 2
     before = {k: bytes(v) for k, v in dev.s.items()}

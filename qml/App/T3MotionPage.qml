@@ -50,7 +50,7 @@ Item {
         Row {
             width: sr.width
             Text { text: sr.text; color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-            Item { width: sr.width - 160; height: 1 }
+            RowFill {}
             Text { text: sl.value; color: Theme.text; font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
         }
         AccentSlider { id: sl; width: sr.width; from: 0; to: sr.to; value: sr.value; onMoved: function (v) { sr.moved(Math.round(v)) } }
@@ -65,6 +65,7 @@ Item {
 
     QQC.ScrollView {
         id: scroll
+        FastWheel { flick: scroll.contentItem }
         visible: t3.present && m.activation !== undefined
         anchors.fill: parent; anchors.margins: 20
         clip: true; contentWidth: availableWidth

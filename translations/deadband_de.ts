@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+121"/>
+        <location filename="../i18n.py" line="+124"/>
         <source>System language</source>
         <translation>Systemsprache</translation>
     </message>
@@ -13,7 +13,7 @@
     <name>UI</name>
     <message>
         <location filename="../qml/App/AxisConfigPage.qml" line="+13"/>
-        <location filename="../qml/Main.qml" line="+896"/>
+        <location filename="../qml/Main.qml" line="+985"/>
         <source>Left Stick</source>
         <translation>Linker Stick</translation>
     </message>
@@ -43,7 +43,7 @@
     <message>
         <location filename="../qml/App/AxisSide.qml" line="+188"/>
         <location filename="../qml/App/MotionPage.qml" line="+371"/>
-        <location filename="../qml/App/T3MotionPage.qml" line="+148"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+149"/>
         <source>Deadzone</source>
         <translation>Totzone</translation>
     </message>
@@ -151,11 +151,13 @@
     </message>
     <message>
         <location line="+7"/>
+        <location filename="../qml/App/MouseBackupPanel.qml" line="+29"/>
         <source>Back up to file…</source>
         <translation>In Datei sichern…</translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+8"/>
+        <location filename="../qml/App/MouseBackupPanel.qml" line="+7"/>
         <source>Restore from file…</source>
         <translation>Aus Datei wiederherstellen…</translation>
     </message>
@@ -180,15 +182,17 @@
         <translation> Blöcke</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
         <source>Save controller backup</source>
         <translation>Controllersicherung speichern</translation>
     </message>
     <message>
         <location line="+1"/>
         <location line="+9"/>
-        <location filename="../qml/Main.qml" line="-611"/>
-        <location line="+13"/>
+        <location filename="../qml/App/MouseBackupPanel.qml" line="+17"/>
+        <location line="+9"/>
+        <location filename="../qml/Main.qml" line="-642"/>
+        <location line="+14"/>
         <source>JSON files (*.json)</source>
         <translation>JSON-Dateien (*.json)</translation>
     </message>
@@ -200,7 +204,7 @@
     <message>
         <location filename="../qml/App/ButtonsPage.qml" line="+31"/>
         <location line="+231"/>
-        <location filename="../qml/App/MousePage.qml" line="+39"/>
+        <location filename="../qml/App/MousePage.qml" line="+49"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -266,7 +270,7 @@
     </message>
     <message>
         <location line="+7"/>
-        <location filename="../qml/App/MousePage.qml" line="+65"/>
+        <location filename="../qml/App/MousePage.qml" line="+83"/>
         <source>Assign — </source>
         <translation>Zuweisen — </translation>
     </message>
@@ -454,8 +458,9 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     <message>
         <location line="+9"/>
         <location filename="../qml/App/Lights8kPage.qml" line="+121"/>
-        <location line="+185"/>
+        <location line="+193"/>
         <location filename="../qml/App/LightsPage.qml" line="+203"/>
+        <location filename="../qml/App/MouseLightsPage.qml" line="+142"/>
         <location filename="../qml/App/T3LightsPage.qml" line="+146"/>
         <source>Brightness</source>
         <translation>Helligkeit</translation>
@@ -471,14 +476,14 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>%1 Min.</translation>
     </message>
     <message>
-        <location filename="../qml/App/Lights8kPage.qml" line="-207"/>
+        <location filename="../qml/App/Lights8kPage.qml" line="-215"/>
         <source>Controller Light</source>
         <translation>Controllerbeleuchtung</translation>
     </message>
     <message>
         <location line="+3"/>
-        <source>Lighting is shared by all controller profiles (P1–P4): switching profile doesn&apos;t change it.</source>
-        <translation>Alle Controllerprofile P1–P4 teilen die Beleuchtung; ein Profilwechsel ändert sie nicht.</translation>
+        <source>Each controller profile (P1–P4) has its own lighting: this page edits the selected profile&apos;s.</source>
+        <translation>Jedes Controllerprofil (P1–P4) hat eine eigene Beleuchtung; diese Seite bearbeitet die des gewählten Profils.</translation>
     </message>
     <message>
         <location line="+32"/>
@@ -486,7 +491,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Home-Anzeige</translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+97"/>
         <source>Quadrant </source>
         <translation>Quadrant </translation>
     </message>
@@ -502,7 +507,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+17"/>
-        <location filename="../qml/App/LightsPage.qml" line="+220"/>
+        <location filename="../qml/App/LightsPage.qml" line="+230"/>
         <source>Restore default lighting</source>
         <translation>Standardbeleuchtung wiederherstellen</translation>
     </message>
@@ -514,7 +519,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../qml/App/LightsPage.qml" line="-194"/>
+        <location filename="../qml/App/LightsPage.qml" line="-204"/>
         <source>Power</source>
         <translation>Energie</translation>
     </message>
@@ -552,14 +557,15 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+20"/>
-        <location filename="../qml/Main.qml" line="+931"/>
+        <location filename="../qml/Main.qml" line="+1063"/>
         <source>Presets</source>
         <translation>Voreinstellungen</translation>
     </message>
     <message>
         <location line="+12"/>
+        <location filename="../qml/App/MouseLightsPage.qml" line="-127"/>
         <location filename="../qml/App/T3MotionPage.qml" line="-32"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="+118"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+129"/>
         <source>Off</source>
         <translation>Aus</translation>
     </message>
@@ -575,6 +581,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+16"/>
+        <location filename="../qml/App/MouseLightsPage.qml" line="+107"/>
         <location filename="../qml/App/T3LightsPage.qml" line="+10"/>
         <source>Speed</source>
         <translation>Tempo</translation>
@@ -595,7 +602,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Beim Anheben aufwecken</translation>
     </message>
     <message>
-        <location line="+93"/>
+        <location line="+103"/>
         <source>Home and Profile lights the wrong way round on your controller?</source>
         <translation>Home- und Profilbeleuchtung am Controller vertauscht?</translation>
     </message>
@@ -630,8 +637,13 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Abspielen</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>Pause</source>
+        <translation>Pause</translation>
+    </message>
+    <message>
         <location filename="../qml/App/MacroPage.qml" line="+148"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="-78"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-79"/>
         <source>Macro</source>
         <translation>Makro</translation>
     </message>
@@ -642,7 +654,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../qml/App/MouseMacrosPage.qml" line="+244"/>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="+253"/>
         <source>Sequence</source>
         <translation>Sequenz</translation>
     </message>
@@ -664,7 +676,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+15"/>
-        <location filename="../qml/App/MouseMacrosPage.qml" line="+219"/>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="+230"/>
         <source>Step </source>
         <translation>Schritt </translation>
     </message>
@@ -676,7 +688,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+3"/>
-        <location filename="../qml/App/MouseMacrosPage.qml" line="-146"/>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="-157"/>
         <location filename="../qml/App/Theme.qml" line="+95"/>
         <source>Button</source>
         <translation>Taste</translation>
@@ -698,7 +710,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../qml/App/MouseMacrosPage.qml" line="+265"/>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="+277"/>
         <source>Duplicate</source>
         <translation>Duplizieren</translation>
     </message>
@@ -737,15 +749,13 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Los</translation>
     </message>
     <message>
-        <location filename="../qml/App/MotionPage.qml" line="-191"/>
-        <location line="+123"/>
+        <location filename="../qml/App/MotionPage.qml" line="-68"/>
         <location line="+0"/>
         <source>Aim</source>
         <translation>Zielen</translation>
     </message>
     <message>
-        <location line="-123"/>
-        <location line="+123"/>
+        <location line="+0"/>
         <source>Tilt</source>
         <translation>Neigen</translation>
     </message>
@@ -960,8 +970,8 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+12"/>
-        <source>Your G502 X is connected, but Deadband can&apos;t access it yet.</source>
-        <translation>Ihre G502 X ist verbunden, aber Deadband hat noch keinen Zugriff.</translation>
+        <source>Your %1 is connected, but Deadband can&apos;t access it yet.</source>
+        <translation>Deine %1 ist verbunden, aber Deadband hat noch keinen Zugriff darauf.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -979,18 +989,18 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Zugriff erlauben (einmalig)</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+13"/>
         <source>…then replug the mouse. If ratbagd holds the device, stop it first.</source>
         <translation>…dann Maus neu einstecken. Falls ratbagd das Gerät belegt, zuerst beenden.</translation>
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../qml/Main.qml" line="-214"/>
+        <location filename="../qml/Main.qml" line="-316"/>
         <source>Retry</source>
         <translation>Erneut versuchen</translation>
     </message>
     <message>
-        <location filename="../qml/App/MouseDpiPage.qml" line="+61"/>
+        <location filename="../qml/App/MouseDpiPage.qml" line="+71"/>
         <source>DPI stages</source>
         <translation>DPI-Stufen</translation>
     </message>
@@ -1000,12 +1010,17 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation> DPI  ·  Schritt </translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+10"/>
+        <source>Stages</source>
+        <translation>Stufen</translation>
+    </message>
+    <message>
+        <location line="+87"/>
         <source>Active</source>
         <translation>Aktiv</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+5"/>
         <location filename="../qml/App/MousePage.qml" line="+11"/>
         <source>Sniper</source>
         <translation>Präzision</translation>
@@ -1016,54 +1031,99 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Berichtsrate</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+21"/>
+        <source>Performance</source>
+        <translation>Leistung</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Lift-off distance</source>
+        <translation>Lift-off-Distanz</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Low</source>
+        <translation>Niedrig</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>High</source>
+        <translation>Hoch</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Debounce</source>
+        <translation>Entprellung</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Sleep after</source>
+        <translation>Ruhezustand nach</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Never</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source> min</source>
+        <translation> Min.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
         <source>How the DPI buttons work</source>
         <translation>Funktionsweise der DPI-Tasten</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>Active is the DPI the mouse boots into. A button set to DPI Up / DPI Down / DPI Cycle (on the Buttons tab) steps through the stages above — so give them distinct values to feel the change. A Sniper button drops to the Sniper stage only while it&apos;s held.</source>
         <translation>„Aktiv“ ist die DPI beim Start. DPI-Auf/Ab/Durchschalten-Tasten wechseln die Stufen oben; unterschiedliche Werte machen den Wechsel spürbar. Die Präzisionstaste nutzt ihre Stufe nur beim Halten.</translation>
     </message>
     <message>
-        <location filename="../qml/App/MouseKeyPicker.qml" line="+76"/>
+        <location line="+1"/>
+        <source>Active is the DPI the mouse starts in. A button set to DPI Up / DPI Down / DPI Cycle (on the Buttons tab) steps through the stages above — so give them distinct values to feel the change.</source>
+        <translation>Aktiv ist die DPI, mit der die Maus startet. Eine Taste mit DPI hoch / DPI runter / DPI-Zyklus (im Tab Tasten) wechselt durch die Stufen oben – gib ihnen also unterschiedliche Werte, um den Unterschied zu spüren.</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/MouseKeyPicker.qml" line="+47"/>
         <source>Assign a key</source>
         <translation>Taste zuweisen</translation>
     </message>
     <message>
-        <location filename="../qml/App/MouseMacrosPage.qml" line="-555"/>
-        <location line="+469"/>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="-574"/>
+        <location line="+488"/>
         <source>Left Click</source>
         <translation>Linksklick</translation>
     </message>
     <message>
-        <location line="-469"/>
-        <location line="+469"/>
+        <location line="-488"/>
+        <location line="+488"/>
         <source>Right Click</source>
         <translation>Rechtsklick</translation>
     </message>
     <message>
-        <location line="-469"/>
-        <location line="+469"/>
+        <location line="-488"/>
+        <location line="+488"/>
         <source>Middle Click</source>
         <translation>Mittelklick</translation>
     </message>
     <message>
-        <location line="-469"/>
-        <location line="+469"/>
-        <location filename="../qml/App/T3OutputPicker.qml" line="+25"/>
+        <location line="-488"/>
+        <location line="+488"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+26"/>
         <source>Back</source>
         <translation>Zurück</translation>
     </message>
     <message>
-        <location line="-469"/>
-        <location line="+469"/>
+        <location line="-488"/>
+        <location line="+488"/>
         <location filename="../qml/App/T3OutputPicker.qml" line="+1"/>
         <source>Forward</source>
         <translation>Vorwärts</translation>
     </message>
     <message>
-        <location line="-372"/>
+        <location line="-384"/>
         <source>Mouse </source>
         <translation>Maus </translation>
     </message>
@@ -1074,14 +1134,14 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
-        <location line="+346"/>
-        <location filename="../qml/App/T3OutputPicker.qml" line="-9"/>
+        <location line="+357"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-10"/>
         <location filename="../qml/App/T3RemapPage.qml" line="+4"/>
         <source>Media</source>
         <translation>Medien</translation>
     </message>
     <message>
-        <location line="-231"/>
+        <location line="-242"/>
         <source>⏺ Record</source>
         <translation>⏺ Aufnehmen</translation>
     </message>
@@ -1126,13 +1186,13 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Wiedergabe</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+8"/>
         <source>Once</source>
         <translation>Einmal</translation>
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/App/T3MacrosPage.qml" line="+206"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="+218"/>
         <source>While held</source>
         <translation>Solange gedrückt</translation>
     </message>
@@ -1143,13 +1203,14 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
+        <location line="+1"/>
         <source>Toggle</source>
         <translation>Umschalten</translation>
     </message>
     <message>
-        <location line="+12"/>
-        <source>One press starts it, the next press stops it. Deadband plays this one, so it only works while Deadband is running (it can stay in the tray, see Settings → Startup and tray); otherwise the button does nothing. Some games&apos; anti-cheat dislikes input generated by software.</source>
-        <translation>Ein Druck startet es, der nächste stoppt es. Deadband spielt dieses Makro selbst ab, daher funktioniert es nur, solange Deadband läuft (es kann im Infobereich bleiben, siehe Einstellungen → Start und Infobereich); sonst tut die Taste nichts. Manche Anti-Cheat-Systeme in Spielen mögen softwareerzeugte Eingaben nicht.</translation>
+        <location line="+13"/>
+        <source>One press starts it, the next press stops it. Deadband plays this one, so it only works while Deadband is running (it can stay in the tray, see Settings → General → Startup and tray); otherwise the button does nothing. Some games&apos; anti-cheat dislikes input generated by software.</source>
+        <translation>Ein Druck startet es, der nächste stoppt es. Deadband spielt dieses Makro selbst ab, daher funktioniert es nur, solange Deadband läuft (es kann im Infobereich bleiben, siehe Einstellungen → Allgemein → Start und Infobereich); sonst tut die Taste nichts. Manche Anti-Cheat-Systeme in Spielen mögen softwareerzeugte Eingaben nicht.</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -1178,6 +1239,11 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+7"/>
+        <source>One press starts it repeating, the next press stops it once the current run finishes. Turning the mouse off also stops it.</source>
+        <translation>Ein Druck startet die Wiederholung, der nächste stoppt sie, sobald der aktuelle Durchlauf fertig ist. Auch das Ausschalten der Maus stoppt sie.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Repeats after one press until you press a button set to Stop macros. Pick that button here. Turning the mouse off also stops it.</source>
         <translation>Wiederholt nach einem Druck, bis du eine Taste mit „Makros stoppen“ drückst. Wähle diese Taste hier. Ausschalten der Maus stoppt es ebenfalls.</translation>
     </message>
@@ -1203,12 +1269,12 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+5"/>
-        <location line="+13"/>
+        <location line="+14"/>
         <source>Key</source>
         <translation>Taste</translation>
     </message>
     <message>
-        <location line="-13"/>
+        <location line="-14"/>
         <source>Mouse click</source>
         <translation>Mausklick</translation>
     </message>
@@ -1224,7 +1290,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Text</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+18"/>
         <source>    ⌨ Change</source>
         <translation>    ⌨ Zuweisen</translation>
     </message>
@@ -1254,12 +1320,95 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Abstand (Pause)</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location filename="../qml/App/GameProfilesSection.qml" line="+18"/>
+        <location line="+5"/>
+        <source>Don&apos;t change</source>
+        <translation>Nicht ändern</translation>
+    </message>
+    <message>
+        <location line="+32"/>
+        <source>Switch the controller and mouse to a game&apos;s profile while it runs, and back when it closes.</source>
+        <translation>Controller und Maus auf das Profil eines Spiels umschalten, solange es läuft, und danach wieder zurück.</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Deadband has to be running for this. Turn on “Keep running in the tray” so closing the window doesn&apos;t stop it.</source>
+        <translation>Dafür muss Deadband laufen. Schalte „Im Infobereich weiterlaufen“ ein, damit das Schließen des Fensters es nicht beendet.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>This controller can&apos;t switch profiles from the computer, so game profiles leave it alone.</source>
+        <translation>Dieser Controller kann Profile nicht vom Computer aus wechseln, daher lassen Spielprofile ihn unverändert.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Playing now: %1</source>
+        <translation>Läuft gerade: %1</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>No games yet. Add one, then choose a profile for each device.</source>
+        <translation>Noch keine Spiele. Füge eins hinzu und wähle dann für jedes Gerät ein Profil.</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>When no game is running</source>
+        <translation>Wenn kein Spiel läuft</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <location line="+7"/>
+        <source>Back to previous</source>
+        <translation>Zurück zum vorherigen</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="+23"/>
         <source>Remove</source>
         <translation>Entfernen</translation>
     </message>
     <message>
-        <location line="+18"/>
+        <location line="-45"/>
+        <location line="+55"/>
+        <location filename="../qml/App/T3DevicePage.qml" line="+24"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="-62"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-1"/>
+        <source>Controller</source>
+        <translation>Controller</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <location line="+28"/>
+        <source>Add a game</source>
+        <translation>Spiel hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Search</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <location line="+39"/>
+        <source>Add program “%1”</source>
+        <translation>Programm „%1“ hinzufügen</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Steam games</source>
+        <translation>Steam-Spiele</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Running programs</source>
+        <translation>Laufende Programme</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/MouseMacrosPage.qml" line="+18"/>
         <source>Choose a key</source>
         <translation>Taste auswählen</translation>
     </message>
@@ -1284,14 +1433,14 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>■ Stopp (Esc)</translation>
     </message>
     <message>
-        <location filename="../qml/App/MousePage.qml" line="-60"/>
+        <location filename="../qml/App/MousePage.qml" line="-77"/>
         <location filename="../qml/App/TargetPicker.qml" line="+85"/>
-        <location filename="../qml/Main.qml" line="-932"/>
+        <location filename="../qml/Main.qml" line="-1016"/>
         <source>Buttons</source>
         <translation>Tasten</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+66"/>
         <source>Assign</source>
         <translation>Zuweisen</translation>
     </message>
@@ -1306,7 +1455,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Deaktiviert</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>DPI +</source>
         <translation>DPI +</translation>
     </message>
@@ -1321,7 +1470,22 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>DPI durchschalten</translation>
     </message>
     <message>
+        <location line="+1"/>
+        <source>Scroll up</source>
+        <translation>Nach oben scrollen</translation>
+    </message>
+    <message>
         <location line="+2"/>
+        <source>Scroll down</source>
+        <translation>Nach unten scrollen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Profile cycle</source>
+        <translation>Profilwechsel</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>Stop macros</source>
         <translation>Makros stoppen</translation>
     </message>
@@ -1332,7 +1496,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+15"/>
-        <location filename="../qml/App/T3OutputPicker.qml" line="-1"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+0"/>
         <location filename="../qml/App/T3RemapPage.qml" line="-2"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Keyboard</source>
@@ -1344,7 +1508,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>⌨  Taste auswählen…</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
         <source>For a multi-step macro, use the Macros tab.</source>
         <translation>Für mehrstufige Makros den Tab „Makros“ verwenden.</translation>
     </message>
@@ -1376,11 +1540,13 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="+87"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="+88"/>
         <source>Save</source>
         <translation>Speichern</translation>
     </message>
     <message>
+        <location filename="../qml/App/GameProfilesSection.qml" line="-288"/>
+        <location line="+10"/>
         <location filename="../qml/App/ProfileBar.qml" line="+48"/>
         <source>Profile %1</source>
         <translation>Profil %1</translation>
@@ -1417,8 +1583,8 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../qml/Main.qml" line="+386"/>
-        <location line="+546"/>
+        <location filename="../qml/Main.qml" line="+442"/>
+        <location line="+574"/>
         <source>Configure controller</source>
         <translation>Controller konfigurieren</translation>
     </message>
@@ -1429,7 +1595,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+5"/>
-        <location filename="../qml/App/T3OutputPicker.qml" line="+14"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+15"/>
         <source>Stop</source>
         <translation>Stopp</translation>
     </message>
@@ -1480,7 +1646,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location filename="../qml/App/StatusPill.qml" line="+20"/>
-        <location filename="../qml/Main.qml" line="-416"/>
+        <location filename="../qml/Main.qml" line="-441"/>
         <location line="+32"/>
         <source>Connected</source>
         <translation>Verbunden</translation>
@@ -1620,117 +1786,14 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Ziffernblock</translation>
     </message>
     <message>
-        <location filename="../qml/App/T3MotionPage.qml" line="-37"/>
-        <source>While holding a button</source>
-        <translation>While holding a button</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>On/off with a button</source>
-        <translation>On/off with a button</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>The gyro works only while the activation button is held.</source>
-        <translation>The gyro works only while the activation button is held.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Each press of the activation button turns the gyro on or off.</source>
-        <translation>Each press of the activation button turns the gyro on or off.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The gyro is always active.</source>
-        <translation>The gyro is always active.</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>The controller does not use the gyro by itself.</source>
-        <translation>The controller does not use the gyro by itself.</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Activation button: &lt;b&gt;%1&lt;/b&gt; — click a button on the drawing</source>
-        <translation>Activation button: &lt;b&gt;%1&lt;/b&gt; — click a button on the drawing</translation>
-    </message>
-    <message>
-        <location line="+23"/>
-        <source>None</source>
-        <translation>None</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <location filename="../qml/App/T3OutputPicker.qml" line="-13"/>
-        <location filename="../qml/App/T3RemapPage.qml" line="-86"/>
+        <location filename="../qml/App/GameProfilesSection.qml" line="+89"/>
+        <location line="+55"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="+0"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="-14"/>
+        <location filename="../qml/App/T3RemapPage.qml" line="-87"/>
         <location filename="../qml/App/TargetPicker.qml" line="+0"/>
         <source>Mouse</source>
         <translation>Maus</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Mode</source>
-        <translation>Mode</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Aim (turn the controller)</source>
-        <translation>Aim (turn the controller)</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Tilt (steering)</source>
-        <translation>Tilt (steering)</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Axes</source>
-        <translation>Axes</translation>
-    </message>
-    <message>
-        <location line="+4"/>
-        <source>Combined</source>
-        <translation>Combined</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Response</source>
-        <translation>Response</translation>
-    </message>
-    <message>
-        <location line="+1"/>
-        <source>Horizontal sensitivity</source>
-        <translation>Horizontal sensitivity</translation>
-    </message>
-    <message>
-        <location line="+2"/>
-        <source>Vertical sensitivity</source>
-        <translation>Vertical sensitivity</translation>
-    </message>
-    <message>
-        <location line="+7"/>
-        <source>Tilt range</source>
-        <translation>Tilt range</translation>
-    </message>
-    <message>
-        <location line="+5"/>
-        <source>Invert horizontal</source>
-        <translation>Invert horizontal</translation>
-    </message>
-    <message>
-        <location line="+3"/>
-        <source>Invert vertical</source>
-        <translation>Invert vertical</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Save gyro settings</source>
-        <translation>Save gyro settings</translation>
-    </message>
-    <message>
-        <location line="+6"/>
-        <source>Discard changes</source>
-        <translation>Discard changes</translation>
     </message>
     <message>
         <location filename="../qml/App/TargetPicker.qml" line="+25"/>
@@ -1744,7 +1807,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
-        <location filename="../qml/Main.qml" line="+648"/>
+        <location filename="../qml/Main.qml" line="+772"/>
         <source>Background</source>
         <translation>Hintergrund</translation>
     </message>
@@ -1897,12 +1960,12 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Test läuft…</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="-1229"/>
+        <location filename="../qml/Main.qml" line="-1414"/>
         <source>this profile</source>
         <translation>dieses Profil</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+27"/>
         <source>Rebinds</source>
         <translation>Belegung</translation>
     </message>
@@ -1923,12 +1986,12 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
-        <location line="+893"/>
+        <location line="+977"/>
         <source>Motion</source>
         <translation>Bewegung</translation>
     </message>
     <message>
-        <location line="-892"/>
+        <location line="-976"/>
         <source>Device</source>
         <translation>Gerät</translation>
     </message>
@@ -1939,17 +2002,17 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
     </message>
     <message>
         <location line="+1"/>
-        <location line="+866"/>
+        <location line="+950"/>
         <source>Macros</source>
         <translation>Makros</translation>
     </message>
     <message>
-        <location line="-864"/>
+        <location line="-948"/>
         <source>DPI</source>
         <translation>DPI</translation>
     </message>
     <message>
-        <location line="+148"/>
+        <location line="+202"/>
         <source>Theme imported</source>
         <translation>Design importiert</translation>
     </message>
@@ -1960,7 +2023,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Design konnte nicht importiert werden: </translation>
     </message>
     <message>
-        <location line="-53"/>
+        <location line="-52"/>
         <source>Choose a background image or video</source>
         <translation>Hintergrundbild oder -video auswählen</translation>
     </message>
@@ -1996,7 +2059,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Bilder (*.png *.jpg *.jpeg *.webp *.svg)</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Save the %1 template</source>
         <translation>Vorlage für %1 speichern</translation>
     </message>
@@ -2016,12 +2079,12 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Vorlage konnte dort nicht gespeichert werden</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+6"/>
         <source>Export theme</source>
         <translation>Design exportieren</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+7"/>
         <source>Could not export theme: </source>
         <translation>Design konnte nicht exportiert werden: </translation>
     </message>
@@ -2036,7 +2099,7 @@ Oben „Controller konfigurieren“ zum Bearbeiten oder Aktualisieren wählen.</
         <translation>Design importieren</translation>
     </message>
     <message>
-        <location line="+172"/>
+        <location line="+174"/>
         <source>Release to games</source>
         <translation>Für Spiele freigeben</translation>
     </message>
@@ -2083,12 +2146,17 @@ Vorher werden die aktuellen Einstellungen gesichert.</translation>
     <message>
         <location line="+7"/>
         <source>Resets only the current profile (P%1) to defaults.
-Reset all %2 in Settings → Backup &amp; Restore.</source>
+Reset all %2 in Settings → Devices → Backup &amp; Restore.</source>
         <translation>Setzt nur das aktuelle Profil (P%1) zurück.
-Alle %2 unter Einstellungen → Sichern und Wiederherstellen zurücksetzen.</translation>
+Alle %2 unter Einstellungen → Geräte → Sichern und Wiederherstellen zurücksetzen.</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+2"/>
+        <source>On this controller the lighting, which every profile shares, is reset too.</source>
+        <translation>Bei diesem Controller wird auch die Beleuchtung zurückgesetzt, die alle Profile gemeinsam nutzen.</translation>
+    </message>
+    <message>
+        <location line="+16"/>
         <source>Sticks → cursor</source>
         <translation>Sticks → Mauszeiger</translation>
     </message>
@@ -2128,10 +2196,10 @@ Wie Systemeinstellungen → Spielecontroller; sofort angewendet und gespeichert.
     <message>
         <location line="+17"/>
         <source>Saving…</source>
-        <translation>Saving…</translation>
+        <translation>Speichern…</translation>
     </message>
     <message>
-        <location line="+76"/>
+        <location line="+101"/>
         <source>Poll rate</source>
         <translation>Abfragerate</translation>
     </message>
@@ -2280,12 +2348,32 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Die Konfiguration benötigt vorübergehend exklusiven Zugriff auf Controller oder Empfänger. Bei der Freigabe stellt Deadband xpad wieder her.</translation>
     </message>
     <message>
-        <location line="+67"/>
+        <location line="+125"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+24"/>
+        <source>General</source>
+        <translation>Allgemein</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Look</source>
+        <translation>Aussehen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Devices</source>
+        <translation>Geräte</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Help</source>
+        <translation>Hilfe</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <source>Language</source>
         <translation>Sprache</translation>
     </message>
@@ -2310,7 +2398,17 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Deine Arbeitsumgebung zeigt keine Symbole im Infobereich an, daher ist das hier aus. Unter GNOME fügt die Erweiterung „AppIndicator“ sie hinzu.</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+348"/>
+        <source>Mouse backup (%1)</source>
+        <translation>Maus-Backup (%1)</translation>
+    </message>
+    <message>
+        <location line="-544"/>
+        <source>Game profiles</source>
+        <translation>Spielprofile</translation>
+    </message>
+    <message>
+        <location line="+228"/>
         <source>Appearance</source>
         <translation>Darstellung</translation>
     </message>
@@ -2335,7 +2433,7 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Großzügig</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="-36"/>
         <source>Demo mode</source>
         <translation>Demomodus</translation>
     </message>
@@ -2345,7 +2443,7 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Unterstützte Controller ohne Hardware ansehen; Modell oben auswählen. Echte Controller werden dabei ignoriert. Nach Neustart deaktiviert.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+41"/>
         <source>Theme</source>
         <translation>Design</translation>
     </message>
@@ -2365,12 +2463,12 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Exportieren…</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+12"/>
         <source>Custom colors</source>
         <translation>Eigene Farben</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+28"/>
         <source>Use a PNG, JPEG, animated GIF — or a WEBM/MP4 video (played muted on loop) — behind the app. The dim slider keeps cards and text readable over busy media.</source>
         <translation>PNG, JPEG, animiertes GIF oder stummes WEBM/MP4 als Schleife im Hintergrund. Abdunkeln hält Karten und Text lesbar.</translation>
     </message>
@@ -2408,12 +2506,54 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Kacheln</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location filename="../qml/App/PatternPicker.qml" line="+55"/>
+        <source>Patterns</source>
+        <translation>Muster</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Patterns need graphics acceleration, which isn&apos;t available here.</source>
+        <translation>Muster brauchen Grafikbeschleunigung, die hier nicht verfügbar ist.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-1"/>
+        <source>None</source>
+        <translation>Keins</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>Color %1</source>
+        <translation>Farbe %1</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Shuffle</source>
+        <translation>Mischen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Match theme</source>
+        <translation>An Design anpassen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Reset pattern</source>
+        <translation>Muster zurücksetzen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Size</source>
+        <translation>Größe</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location filename="../qml/Main.qml" line="+13"/>
         <source>Dim</source>
         <translation>Abdunkeln</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location filename="../qml/Main.qml" line="+22"/>
         <source>Controller picture</source>
         <translation>Controllerbild</translation>
     </message>
@@ -2438,7 +2578,7 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>  (nicht zu öffnen, Zeichnung wird angezeigt)</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+21"/>
         <source>Controllers</source>
         <translation>Controller</translation>
     </message>
@@ -2453,22 +2593,47 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Kein Gerät verbunden.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+31"/>
         <source>port </source>
         <translation>Port </translation>
     </message>
     <message>
-        <location line="+10"/>
+        <location line="+12"/>
         <source>name…</source>
         <translation>Name…</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+13"/>
+        <source>Firmware 2.55…</source>
+        <translation>Firmware 2.55…</translation>
+    </message>
+    <message>
+        <location line="+20"/>
+        <source>The xpad hand-off for this G7 Pro is installed: xpad is kept off it, a helper sends it to its game mode when it connects, and Deadband does the same when it lets go. To undo it, run this, then replug the controller:</source>
+        <translation>Die xpad-Übergabe für diesen G7 Pro ist installiert: xpad bleibt von ihm fern, ein Hilfsprogramm schaltet ihn beim Verbinden in den Spielmodus, und Deadband tut dasselbe, wenn es ihn freigibt. Zum Rückgängigmachen dies ausführen und den Controller neu einstecken:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>On firmware 2.55, the kernel&apos;s xpad driver takes this G7 Pro out of its configuration mode as soon as it connects, so Deadband can&apos;t open it. This keeps xpad off this controller only (3537:109b and 109c) and installs a small helper that sends it to its game mode instead, unless Deadband is configuring it. Other controllers keep xpad. Deadband won&apos;t run anything itself; to install it, run this:</source>
+        <translation>Mit Firmware 2.55 holt der xpad-Treiber des Kernels diesen G7 Pro sofort nach dem Verbinden aus dem Konfigurationsmodus, sodass Deadband ihn nicht öffnen kann. Dies hält xpad nur von diesem Controller fern (3537:109b und 109c) und installiert ein kleines Hilfsprogramm, das ihn stattdessen in den Spielmodus schaltet, außer Deadband konfiguriert ihn gerade. Andere Controller behalten xpad. Deadband führt selbst nichts aus; zum Installieren dies ausführen:</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>On NixOS /etc/udev/rules.d is generated: add the two rules through services.udev.packages instead (with the helper&apos;s path changed to a store path).</source>
+        <translation>Unter NixOS wird /etc/udev/rules.d generiert: Die beiden Regeln stattdessen über services.udev.packages hinzufügen (mit einem Store-Pfad für das Hilfsprogramm).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Copy commands</source>
+        <translation>Befehle kopieren</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Backup &amp; Restore</source>
         <translation>Sichern und Wiederherstellen</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+14"/>
         <source>Controller tests</source>
         <translation>Controllertests</translation>
     </message>
@@ -2508,7 +2673,7 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>🩺 Diagnose…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-102"/>
+        <location filename="../i18n.py" line="-105"/>
         <source>Linear</source>
         <translation>Linear</translation>
     </message>
@@ -2530,7 +2695,7 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     <message>
         <location filename="../qml/App/T3VibrationPage.qml" line="+34"/>
         <source>Motor level (stored in the pad)</source>
-        <translation>Motor level (stored in the pad)</translation>
+        <translation>Motorstärke (im Controller gespeichert)</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2547,12 +2712,12 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     <message>
         <location line="+9"/>
         <source>The motors have 5 levels (0, 25, 50, 75, 100 %).</source>
-        <translation>The motors have 5 levels (0, 25, 50, 75, 100 %).</translation>
+        <translation>Die Motoren haben 5 Stufen (0, 25, 50, 75, 100 %).</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Test rumble</source>
-        <translation>Test rumble</translation>
+        <translation>Vibration testen</translation>
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
@@ -2637,15 +2802,10 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     <message>
         <location line="+19"/>
         <source>Solid</source>
-        <translation>Solid</translation>
+        <translation>Statisch</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Breathing</source>
-        <translation>Breathing</translation>
-    </message>
-    <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Phantom</source>
         <translation>Phantom</translation>
     </message>
@@ -2667,78 +2827,193 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     <message>
         <location line="+1"/>
         <source>Bar</source>
-        <translation>Bar</translation>
+        <translation>Leiste</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Switch layout (BAYX)</source>
-        <translation>Switch layout (BAYX)</translation>
+        <translation>Switch-Layout (BAYX)</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Lights saved</source>
-        <translation>Lights saved</translation>
+        <translation>Beleuchtung gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Colour saved</source>
-        <translation>Colour saved</translation>
+        <translation>Farbe gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Button layout saved</source>
-        <translation>Button layout saved</translation>
+        <translation>Tastenlayout gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Button saved</source>
-        <translation>Button saved</translation>
+        <translation>Taste gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Macro saved</source>
-        <translation>Macro saved</translation>
+        <translation>Makro gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Macro cleared</source>
-        <translation>Macro cleared</translation>
+        <translation>Makro gelöscht</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Gyro settings saved</source>
-        <translation>Gyro settings saved</translation>
+        <translation>Gyro-Einstellungen gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Vibration level saved</source>
-        <translation>Vibration level saved</translation>
+        <translation>Vibrationsstärke gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>The pad kept different light settings</source>
-        <translation>The pad kept different light settings</translation>
+        <translation>Der Controller hat andere Lichteinstellungen behalten</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>The pad stored a different colour</source>
-        <translation>The pad stored a different colour</translation>
+        <translation>Der Controller hat eine andere Farbe gespeichert</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>The pad kept a different vibration level</source>
-        <translation>The pad kept a different vibration level</translation>
+        <translation>Der Controller hat eine andere Vibrationsstärke behalten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different button layout</source>
+        <translation>Der Controller hat ein anderes Tastenlayout behalten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept a different mapping</source>
+        <translation>Der Controller hat eine andere Belegung behalten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The pad kept different gyro settings</source>
+        <translation>Der Controller hat andere Gyro-Einstellungen behalten</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Macro read back with a different number of steps</source>
-        <translation>Macro read back with a different number of steps</translation>
+        <translation>Makro mit einer anderen Anzahl von Schritten zurückgelesen</translation>
     </message>
     <message>
-        <location filename="../qml/App/T3MotionPage.qml" line="-86"/>
-        <location filename="../i18n.py" line="-37"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-36"/>
+        <source>While holding a button</source>
+        <translation>Solange eine Taste gedrückt wird</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location filename="../i18n.py" line="-40"/>
         <source>Always on</source>
         <translation>Immer an</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>On/off with a button</source>
+        <translation>Ein/Aus per Taste</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>The gyro works only while the activation button is held.</source>
+        <translation>Das Gyro arbeitet nur, solange die Aktivierungstaste gedrückt ist.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Each press of the activation button turns the gyro on or off.</source>
+        <translation>Jeder Druck auf die Aktivierungstaste schaltet das Gyro ein oder aus.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The gyro is always active.</source>
+        <translation>Das Gyro ist immer aktiv.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The controller does not use the gyro by itself.</source>
+        <translation>Der Controller nutzt das Gyro nicht von selbst.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Activation button: &lt;b&gt;%1&lt;/b&gt; — click a button on the drawing</source>
+        <translation>Aktivierungstaste: &lt;b&gt;%1&lt;/b&gt; — eine Taste in der Zeichnung anklicken</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>Mode</source>
+        <translation>Modus</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Aim (turn the controller)</source>
+        <translation>Zielen (Controller drehen)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Tilt (steering)</source>
+        <translation>Neigen (Lenken)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Axes</source>
+        <translation>Achsen</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Combined</source>
+        <translation>Kombiniert</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Response</source>
+        <translation>Ansprechverhalten</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Horizontal sensitivity</source>
+        <translation>Horizontale Empfindlichkeit</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Vertical sensitivity</source>
+        <translation>Vertikale Empfindlichkeit</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Tilt range</source>
+        <translation>Neigungsbereich</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Invert horizontal</source>
+        <translation>Horizontal umkehren</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Invert vertical</source>
+        <translation>Vertikal umkehren</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Save gyro settings</source>
+        <translation>Gyro-Einstellungen speichern</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Discard changes</source>
+        <translation>Änderungen verwerfen</translation>
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
@@ -2821,30 +3096,198 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Beenden</translation>
     </message>
     <message>
-        <location filename="../qml/App/T3ControllerView.qml" line="+155"/>
-        <source>L4 / R4, C1–C4 and T1–T3 are on the back of the controller</source>
-        <translation>L4 / R4, C1–C4 and T1–T3 are on the back of the controller</translation>
+        <location filename="../qml/App/KeyGrid.qml" line="+68"/>
+        <source>chord onto the next key</source>
+        <translation>wird mit der nächsten Taste kombiniert</translation>
     </message>
     <message>
-        <location filename="../qml/App/T3DevicePage.qml" line="+12"/>
-        <location filename="../qml/App/T3MacrosPage.qml" line="-119"/>
-        <location filename="../qml/App/T3MotionPage.qml" line="-25"/>
+        <location line="+11"/>
+        <source>On its own:</source>
+        <translation>Allein:</translation>
+    </message>
+    <message>
+        <location line="+60"/>
+        <source>More keys (F13–F24, numpad)</source>
+        <translation>Weitere Tasten (F13–F24, Ziffernblock)</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/MouseBackupPanel.qml" line="-40"/>
+        <source>Save all three mouse profiles to one file, or put a saved file back. Restoring replaces everything on the mouse. Lighting is saved as Deadband last set it, because the mouse can&apos;t report it.</source>
+        <translation>Speichere alle drei Mausprofile in einer Datei oder spiele eine gespeicherte Datei zurück. Beim Wiederherstellen wird alles auf der Maus ersetzt. Die Beleuchtung wird so gespeichert, wie Deadband sie zuletzt eingestellt hat, da die Maus sie nicht melden kann.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Save all five mouse profiles and every macro to one file, or put a saved file back. Restoring replaces everything on the mouse; its current setup is saved first.</source>
+        <translation>Sichert alle fünf Mausprofile und sämtliche Makros in einer Datei oder spielt eine gespeicherte Datei zurück. Beim Wiederherstellen wird alles auf der Maus ersetzt; der aktuelle Stand wird vorher gesichert.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
+        <source>Save mouse backup</source>
+        <translation>Maussicherung speichern</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Restore mouse backup</source>
+        <translation>Maussicherung wiederherstellen</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/Patterns.qml" line="+15"/>
+        <source>Tie-dye</source>
+        <translation>Batik</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Shattered camo</source>
+        <translation>Splittertarn</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Woodland camo</source>
+        <translation>Waldtarn</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Digital camo</source>
+        <translation>Digitaltarn</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Topographic</source>
+        <translation>Topografisch</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Liquid marble</source>
+        <translation>Flüssiger Marmor</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Aurora</source>
+        <translation>Polarlicht</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Low poly</source>
+        <translation>Low Poly</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Honeycomb</source>
+        <translation>Waben</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Paint splatter</source>
+        <translation>Farbspritzer</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Damascus steel</source>
+        <translation>Damaszenerstahl</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Retro waves</source>
+        <translation>Retro-Wellen</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/ControllerPicker.qml" line="+163"/>
+        <location filename="../qml/Main.qml" line="-117"/>
+        <source>not supported yet</source>
+        <translation>noch nicht unterstützt</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/MouseLightsPage.qml" line="-107"/>
+        <source>Glorious mode</source>
+        <translation>Glorious-Modus</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Seamless breathing</source>
+        <translation>Nahtloses Atmen</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location filename="../i18n.py" line="+3"/>
+        <source>Breathing</source>
+        <translation>Atmen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Single colour</source>
+        <translation>Einfarbig</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Breathing single colour</source>
+        <translation>Einfarbiges Atmen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Tail</source>
+        <translation>Schweif</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Rave</source>
+        <translation>Rave</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Wave</source>
+        <translation>Welle</translation>
+    </message>
+    <message>
+        <location line="+58"/>
+        <source>Last set by Deadband. The mouse can&apos;t report its lighting, so if another app changed it since, this may be out of date.</source>
+        <translation>Zuletzt von Deadband eingestellt. Die Maus kann ihre Beleuchtung nicht melden – falls eine andere App sie seitdem geändert hat, ist das hier vielleicht nicht mehr aktuell.</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Deadband hasn&apos;t set this profile&apos;s lighting yet, and the mouse can&apos;t report it. Pick an effect to set it.</source>
+        <translation>Deadband hat die Beleuchtung dieses Profils noch nicht eingestellt, und die Maus kann sie nicht melden. Wähle einen Effekt, um sie einzustellen.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+31"/>
+        <source>Effect</source>
+        <translation>Effekt</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <location line="+4"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="+89"/>
+        <source>Colour</source>
+        <translation>Farbe</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Second colour</source>
+        <translation>Zweite Farbe</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3ControllerView.qml" line="+155"/>
+        <source>L4 / R4, C1–C4 and T1–T3 are on the back of the controller</source>
+        <translation>L4 / R4, C1–C4 und T1–T3 sind auf der Rückseite des Controllers</translation>
+    </message>
+    <message>
+        <location filename="../qml/App/T3DevicePage.qml" line="-12"/>
+        <location filename="../qml/App/T3MacrosPage.qml" line="-120"/>
+        <location filename="../qml/App/T3MotionPage.qml" line="-112"/>
         <location filename="../qml/App/T3RemapPage.qml" line="+10"/>
         <location filename="../qml/App/T3VibrationPage.qml" line="-36"/>
         <source>Tarantula Pro not found. Plug its dongle in (XInput mode).</source>
-        <translation>Tarantula Pro not found. Plug its dongle in (XInput mode).</translation>
+        <translation>Tarantula Pro nicht gefunden. Den Dongle einstecken (XInput-Modus).</translation>
     </message>
     <message>
-        <location line="+12"/>
-        <location filename="../qml/App/T3LightsPage.qml" line="-62"/>
-        <location filename="../qml/App/T3OutputPicker.qml" line="-1"/>
-        <source>Controller</source>
-        <translation>Controller</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+14"/>
         <source>Model</source>
-        <translation>Model</translation>
+        <translation>Modell</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2854,62 +3297,52 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     <message>
         <location line="+1"/>
         <source>Battery</source>
-        <translation>Battery</translation>
+        <translation>Akku</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Address</source>
-        <translation>Address</translation>
+        <translation>Adresse</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Read again from the controller</source>
-        <translation>Read again from the controller</translation>
+        <translation>Erneut vom Controller lesen</translation>
     </message>
     <message>
-        <location filename="../qml/App/T3LightsPage.qml" line="-24"/>
+        <location filename="../qml/App/T3LightsPage.qml" line="-144"/>
         <source>Tarantula Pro not found. Plug its 2.4 GHz dongle in and switch the pad to XInput mode.</source>
-        <translation>Tarantula Pro not found. Plug its 2.4 GHz dongle in and switch the pad to XInput mode.</translation>
+        <translation>Tarantula Pro nicht gefunden. Den 2,4-GHz-Dongle einstecken und den Controller in den XInput-Modus schalten.</translation>
     </message>
     <message>
         <location line="+34"/>
         <source>Click A, B, X, Y, HOME or the light bar to change its colour.</source>
-        <translation>Click A, B, X, Y, HOME or the light bar to change its colour.</translation>
+        <translation>A, B, X, Y, HOME oder die Lichtleiste anklicken, um die Farbe zu ändern.</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Button layout</source>
-        <translation>Button layout</translation>
+        <translation>Tastenlayout</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Each layout keeps its own A/B/X/Y colours: Xbox uses the ABXY zone, Switch uses the BAYX zone. The same layout switch is on the controller (hold the gear button).</source>
-        <translation>Each layout keeps its own A/B/X/Y colours: Xbox uses the ABXY zone, Switch uses the BAYX zone. The same layout switch is on the controller (hold the gear button).</translation>
+        <translation>Jedes Layout hat eigene A/B/X/Y-Farben: Xbox nutzt die ABXY-Zone, Switch die BAYX-Zone. Derselbe Layoutwechsel geht auch am Controller (Zahnradtaste gedrückt halten).</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <source>Effect</source>
-        <translation>Effect</translation>
-    </message>
-    <message>
-        <location line="+16"/>
+        <location line="+22"/>
         <source>The bar shows its own colour only in Solid mode; animated effects draw their own colours there.</source>
-        <translation>The bar shows its own colour only in Solid mode; animated effects draw their own colours there.</translation>
+        <translation>Die Leiste zeigt ihre eigene Farbe nur im Modus „Statisch“; animierte Effekte zeichnen dort ihre eigenen Farben.</translation>
     </message>
     <message>
         <location line="+26"/>
         <source>Zones</source>
-        <translation>Zones</translation>
+        <translation>Zonen</translation>
     </message>
     <message>
-        <location line="+47"/>
-        <source>Colour</source>
-        <translation>Colour</translation>
-    </message>
-    <message>
-        <location line="+2"/>
+        <location line="+49"/>
         <source>all LEDs</source>
-        <translation>all LEDs</translation>
+        <translation>alle LEDs</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -2919,212 +3352,227 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
     <message>
         <location line="+12"/>
         <source>Click a zone to colour all its LEDs, or a single dot to colour just that one.</source>
-        <translation>Click a zone to colour all its LEDs, or a single dot to colour just that one.</translation>
+        <translation>Eine Zone anklicken, um alle ihre LEDs zu färben, oder einen einzelnen Punkt, um nur diesen zu färben.</translation>
     </message>
     <message>
         <location filename="../qml/App/T3MacrosPage.qml" line="-44"/>
         <source>(choose)</source>
-        <translation>(choose)</translation>
+        <translation>(auswählen)</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+64"/>
         <source>Macro button</source>
-        <translation>Macro button</translation>
+        <translation>Makrotaste</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Only the back buttons (L4, R4, C1–C4, T1–T3) can hold a macro. Green dot = macro saved.</source>
-        <translation>Only the back buttons (L4, R4, C1–C4, T1–T3) can hold a macro. Green dot = macro saved.</translation>
+        <translation>Nur die Rücktasten (L4, R4, C1–C4, T1–T3) können ein Makro speichern. Grüner Punkt = Makro gespeichert.</translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Macro on %1 (stored in the controller)</source>
-        <translation>Macro on %1 (stored in the controller)</translation>
+        <translation>Makro auf %1 (im Controller gespeichert)</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Stop recording</source>
-        <translation>Stop recording</translation>
+        <translation>Aufnahme beenden</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>● Record on the controller</source>
-        <translation>● Record on the controller</translation>
+        <translation>● Am Controller aufnehmen</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Recording… press the sequence on the controller (real timings are kept). Press HOME or Stop to finish. Nothing is saved until you press Save.</source>
-        <translation>Recording… press the sequence on the controller (real timings are kept). Press HOME or Stop to finish. Nothing is saved until you press Save.</translation>
+        <translation>Aufnahme… die Abfolge am Controller drücken (die echten Zeiten bleiben erhalten). HOME oder Stopp beendet sie. Gespeichert wird erst mit Speichern.</translation>
     </message>
     <message>
         <location line="+25"/>
         <source>hold</source>
-        <translation>hold</translation>
+        <translation>halten</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>wait</source>
-        <translation>wait</translation>
+        <translation>warten</translation>
     </message>
     <message>
         <location line="+9"/>
         <source>+ Step</source>
-        <translation>+ Step</translation>
+        <translation>+ Schritt</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Step %1 sends:</source>
-        <translation>Step %1 sends:</translation>
+        <translation>Schritt %1 sendet:</translation>
     </message>
     <message>
         <location line="+15"/>
         <source>How it plays</source>
-        <translation>How it plays</translation>
+        <translation>Wiedergabe</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Once per press</source>
-        <translation>Once per press</translation>
+        <translation>Einmal pro Druck</translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Repeat, cycle every</source>
-        <translation>Repeat, cycle every</translation>
+        <translation>Wiederholen, Zyklus alle</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Save to %1</source>
-        <translation>Save to %1</translation>
+        <translation>Auf %1 speichern</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Clear %1</source>
-        <translation>Clear %1</translation>
+        <translation>%1 löschen</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Saving a macro replaces the button&apos;s own mapping. Clearing it maps the button back to itself.</source>
-        <translation>Saving a macro replaces the button&apos;s own mapping. Clearing it maps the button back to itself.</translation>
+        <translation>Ein Makro ersetzt die eigene Belegung der Taste. Beim Löschen wird die Taste wieder mit sich selbst belegt.</translation>
     </message>
     <message>
-        <location filename="../qml/App/T3OutputPicker.qml" line="+8"/>
+        <location filename="../qml/App/T3OutputPicker.qml" line="+6"/>
+        <source>Right Ctrl</source>
+        <translation>Ctrl rechts</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Right Shift</source>
+        <translation>Shift rechts</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right Win</source>
+        <translation>Win rechts</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Left click</source>
-        <translation>Left click</translation>
+        <translation>Linksklick</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Right click</source>
-        <translation>Right click</translation>
+        <translation>Rechtsklick</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Middle click</source>
-        <translation>Middle click</translation>
+        <translation>Mittelklick</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Wheel up</source>
-        <translation>Wheel up</translation>
+        <translation>Rad hoch</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Wheel down</source>
-        <translation>Wheel down</translation>
+        <translation>Rad runter</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Mute</source>
-        <translation>Mute</translation>
+        <translation>Stumm</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Volume −</source>
-        <translation>Volume −</translation>
+        <translation>Lautstärke −</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Volume +</source>
-        <translation>Volume +</translation>
+        <translation>Lautstärke +</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Mic mute</source>
-        <translation>Mic mute</translation>
+        <translation>Mikrofon stumm</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Play/Pause</source>
-        <translation>Play/Pause</translation>
+        <translation>Wiedergabe/Pause</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Previous</source>
-        <translation>Previous</translation>
+        <translation>Zurück</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Next</source>
-        <translation>Next</translation>
+        <translation>Weiter</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Capture</source>
-        <translation>Capture</translation>
+        <translation>Aufnahme</translation>
     </message>
     <message>
         <location line="+38"/>
         <source>Pick up to %1 buttons pressed together.</source>
-        <translation>Pick up to %1 buttons pressed together.</translation>
+        <translation>Bis zu %1 gleichzeitig gedrückte Tasten auswählen.</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Pick modifiers (Ctrl, Shift, Alt, Win) plus up to 3 keys.</source>
-        <translation>Pick modifiers (Ctrl, Shift, Alt, Win) plus up to 3 keys.</translation>
+        <translation>Modifikatoren (Ctrl, Shift, Alt, Win) plus bis zu 3 Tasten auswählen.</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Mouse buttons and/or the wheel.</source>
-        <translation>Mouse buttons and/or the wheel.</translation>
+        <translation>Maustasten und/oder das Mausrad.</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Media keys.</source>
-        <translation>Media keys.</translation>
+        <translation>Medientasten.</translation>
     </message>
     <message>
         <location filename="../qml/App/T3RemapPage.qml" line="-13"/>
         <source>Nothing</source>
-        <translation>Nothing</translation>
+        <translation>Nichts</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>toggle</source>
-        <translation>toggle</translation>
+        <translation>Umschalten</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+25"/>
         <source>Pick a button</source>
-        <translation>Pick a button</translation>
+        <translation>Taste auswählen</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Green dot = button with a custom setting. HOME and M are reserved by the controller.</source>
-        <translation>Green dot = button with a custom setting. HOME and M are reserved by the controller.</translation>
+        <translation>Grüner Punkt = Taste mit eigener Einstellung. HOME und M sind vom Controller reserviert.</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Button %1</source>
-        <translation>Button %1</translation>
+        <translation>Taste %1</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>Sends</source>
-        <translation>Sends</translation>
+        <translation>Sendet</translation>
     </message>
     <message>
         <location line="+15"/>
         <source>Toggle: one press holds it down, the next releases it</source>
-        <translation>Toggle: one press holds it down, the next releases it</translation>
+        <translation>Umschalten: ein Druck hält sie gedrückt, der nächste lässt sie los</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -3132,38 +3580,19 @@ Deadband versucht es bei „Controller konfigurieren“ erneut.</translation>
         <translation>Turbo</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+20"/>
         <source>Remove remap</source>
-        <translation>Remove remap</translation>
+        <translation>Belegung entfernen</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Saving a remap on this button removes its macro.</source>
-        <translation>Saving a remap on this button removes its macro.</translation>
+        <translation>Eine Belegung auf dieser Taste entfernt ihr Makro.</translation>
     </message>
     <message>
-        <source>The pad kept a different button layout</source>
-        <translation>The pad kept a different button layout</translation>
-    </message>
-    <message>
-        <source>The pad kept a different mapping</source>
-        <translation>The pad kept a different mapping</translation>
-    </message>
-    <message>
-        <source>The pad kept different gyro settings</source>
-        <translation>The pad kept different gyro settings</translation>
-    </message>
-    <message>
-        <source>Right Ctrl</source>
-        <translation>Right Ctrl</translation>
-    </message>
-    <message>
-        <source>Right Shift</source>
-        <translation>Right Shift</translation>
-    </message>
-    <message>
-        <source>Right Win</source>
-        <translation>Right Win</translation>
+        <location filename="../qml/App/MouseProfileBar.qml" line="+126"/>
+        <source>Add a profile: copies the selected profile into the next empty slot</source>
+        <translation>Profil hinzufügen: kopiert das ausgewählte Profil in den nächsten freien Platz</translation>
     </message>
     <message>
         <source>Receiver firmware</source>

@@ -145,7 +145,7 @@ Item {
                             width: parent.width
                             Text { text: qsTranslate("UI", "Brightness"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 110; height: 1 }
+                            RowFill {}
                             Text { text: briSlider.value + "%"; color: Theme.text
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }
@@ -155,7 +155,7 @@ Item {
                             width: parent.width
                             Text { text: qsTranslate("UI", "Speed"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 110; height: 1 }
+                            RowFill {}
                             Text { text: spdSlider.value + "%"; color: Theme.text
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }

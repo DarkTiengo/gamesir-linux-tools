@@ -36,7 +36,7 @@ Item {
                 width: parent.width
                 Text { text: qsTranslate("UI", "Left grip"); color: Theme.textDim
                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                Item { width: parent.width - 140; height: 1 }
+                RowFill {}
                 Text { text: lSlider.value + "%"; color: Theme.text
                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
             }
@@ -45,7 +45,7 @@ Item {
                 width: parent.width
                 Text { text: qsTranslate("UI", "Right grip"); color: Theme.textDim
                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                Item { width: parent.width - 140; height: 1 }
+                RowFill {}
                 Text { text: rSlider.value + "%"; color: Theme.text
                        font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
             }

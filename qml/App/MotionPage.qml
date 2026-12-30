@@ -13,7 +13,7 @@ Item {
     id: page
 
     property int sec: 0                                   // 0 = Aim, 1 = Tilt
-    readonly property string section: sec === 0 ? qsTranslate("UI", "Aim") : qsTranslate("UI", "Tilt")
+    readonly property string section: sec === 0 ? "Aim" : "Tilt"   // the back end's key: never translate
     property var aim: ({})
     property var tilt: ({})
     readonly property var cur: sec === 0 ? aim : tilt
@@ -222,7 +222,7 @@ Item {
                             width: parent.width; topPadding: 6; visible: bridge.motionHasSens
                             Text { text: qsTranslate("UI", "Sensitivity"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 130; height: 1 }
+                            RowFill {}
                             Text { text: sensSlider.value + "%"; color: Theme.text
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }
@@ -261,7 +261,7 @@ Item {
                             width: parent.width; topPadding: 4
                             Text { text: qsTranslate("UI", "Horizontal"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 150; height: 1 }
+                            RowFill {}
                             Text { text: qsTranslate("UI", "Vertical"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }
@@ -353,7 +353,7 @@ Item {
                                     Text { text: qsTranslate("UI", modelData); color: Theme.text
                                            font.family: Theme.fontFamily; font.pixelSize: Theme.fontM
                                            anchors.verticalCenter: parent.verticalCenter }
-                                    Item { width: parent.width - 190; height: 1 }
+                                    RowFill {}
                                     ToggleSwitch {
                                         enabled: page.invLive(modelData)
                                         checked: page.cur["invert_" + index] === true
@@ -370,7 +370,7 @@ Item {
                             width: parent.width
                             Text { text: qsTranslate("UI", "Deadzone"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 160; height: 1 }
+                            RowFill {}
                             Text { text: dzRange.lo + "–" + dzRange.hi + "%"; color: Theme.text
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }
@@ -388,7 +388,7 @@ Item {
                             width: parent.width; topPadding: 4
                             Text { text: qsTranslate("UI", "Anti-deadzone"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 160; height: 1 }
+                            RowFill {}
                             Text { text: adzRange.lo + "–" + adzRange.hi + "%"; color: Theme.text
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }
@@ -427,7 +427,7 @@ Item {
                             visible: bridge.motionHasCurveStrength && (page.cur.curve_type === 1 || page.cur.curve_type === 2)
                             Text { text: qsTranslate("UI", "Curve strength"); color: Theme.textDim
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
-                            Item { width: parent.width - 130; height: 1 }
+                            RowFill {}
                             Text { text: curveIntSlider.value + "%"; color: Theme.text
                                    font.family: Theme.fontFamily; font.pixelSize: Theme.fontS }
                         }

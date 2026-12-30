@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC
 
 // The mouse's onboard profile selector. Two different things have to read at a
 // glance here, so they use two different channels:
@@ -101,6 +102,28 @@ Row {
                     mouse.makeActive(pill.modelData.sector)   // switch the mouse to it
                 }
             }
+        }
+    }
+
+    // A free profile slot: fill it with a copy of the selected profile (#109).
+    Rectangle {
+        id: addPill
+        visible: mouse.canAddProfile
+        width: 32; height: 32; radius: 8
+        color: addHov.hovered ? Theme.cardHover : Theme.card
+        border.color: Theme.cardBorder; border.width: 1
+        opacity: mouse.busy ? 0.45 : 1
+        Text {
+            anchors.centerIn: parent; text: "+"
+            color: Theme.textDim; font.family: Theme.fontFamily; font.pixelSize: Theme.fontL
+        }
+        HoverHandler { id: addHov }
+        TapHandler { enabled: !mouse.busy; onTapped: mouse.addProfile() }
+        QQC.ToolTip {
+            parent: addPill
+            visible: addHov.hovered
+            delay: 400
+            text: qsTranslate("UI", "Add a profile: copies the selected profile into the next empty slot")
         }
     }
 }

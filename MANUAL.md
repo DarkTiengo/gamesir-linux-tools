@@ -11,6 +11,7 @@ the app's architecture, and reverse-engineering findings, see
 
 - [Using the app](#using-the-app) — every feature, what it does and how to use it
 - [The mouse (G502 X)](#the-mouse-g502-x) — profiles, buttons, DPI, and macros
+- [The Glorious Model D Wireless](#the-glorious-model-d-wireless) — buttons, macros, DPI, performance, and lighting
 - [The 8BitDo Ultimate 2](#the-8bitdo-ultimate-2) — profiles, rebinds, gyro, lights
 - [Troubleshooting & recovery](#troubleshooting--recovery) — when something isn't working
 - [FAQ](#faq) — the questions that come up
@@ -127,9 +128,18 @@ demand; the cleaner permanent fix is a KDE setting. Both are in
 
 ### Appearance
 
-**Settings → Appearance** holds the look of the app: a theme preset or your own
-colours (which you can export and import as a file), a background image or video,
-and a **controller picture**.
+**Settings → Look** holds the look of the app: a theme preset or your own
+colours (which you can export and import as a file), a background pattern, image or
+video, and a **controller picture**.
+
+**Patterns** are drawn by Deadband itself, so you can recolour them. Pick one, then
+change its four colours with the same colour pickers the theme uses, or press
+**Match theme** to take them from your theme. **Shuffle** gives you another
+variation of the same pattern, **Size** zooms it and **Dim** darkens it so the
+pages stay easy to read. Every pattern remembers its own changes until you press
+**Reset pattern**. An exported theme includes the pattern you're using. Choosing
+an image or video replaces the pattern; **None** brings the image back. Patterns
+need graphics acceleration, and Deadband tells you if it isn't available.
 
 The controller picture swaps the drawn controller for an image of your own, say
 your controller's actual design. Deadband stretches it over the controller's
@@ -141,8 +151,8 @@ the file is moved or deleted, Deadband goes back to its own drawing.
 
 ### Startup and tray
 
-Two switches under **Settings → Startup and tray**, both off unless you turn them
-on:
+Two switches under **Settings → General → Startup and tray**, both off unless
+you turn them on:
 
 - **Start Deadband when I log in** adds a standard autostart entry
   (`~/.config/autostart/deadband.desktop`) that starts Deadband in the system
@@ -155,6 +165,37 @@ While the window is hidden, a controller you were configuring (G7 Pro, G7 SE,
 Kaleid) is handed back to games. Both need a desktop that shows tray icons; on
 GNOME that takes the AppIndicator extension. You can also start Deadband in the
 tray yourself with `deadband --tray`.
+
+Deadband opens on the device you last picked in the device menu: pick the mouse
+once, and it opens on the mouse from then on, as soon as the mouse shows up after
+starting. A device that only turns up later, such as a wireless mouse waking up a
+few minutes in, doesn't take over the page you're on. Automatic switches, like
+falling back to the controller when the mouse is unplugged, don't change what's
+remembered.
+
+### Game profiles
+
+The gamepad button in the top bar, next to ⚙, opens **Game profiles** (Linux).
+Turn it on, press **Add a game** and pick one from your Steam library (Proton
+games included) or from the programs running right now; you can also type a
+program name, like `eldenring.exe`. Then choose the **Controller** and **Mouse**
+profile that game should use, or **Don't change**.
+
+While that game runs, Deadband switches each device to its profile, and switches
+it back to the one it was on when the game closes. **When no game is running**,
+at the top of the panel, can pick a fixed profile to go to instead (**Back to
+previous** keeps the old one). If you change profiles by hand during the game,
+Deadband leaves your choice alone. A device you turn on after the
+game started is switched as it connects. Deadband recognises a game by its
+running processes, checked every 3 seconds, so switching to another window
+doesn't change anything.
+
+- Deadband has to be running, in the window or the tray. Turn on **Keep running
+  in the tray** under [Startup and tray](#startup-and-tray).
+- Only the profile switch is sent; the profiles themselves aren't changed.
+- The controller has to be one that can switch profiles from the computer
+  (Cyclone 2, G7 Pro 8K PC, Tarantula 8K). The G7 Pro and G7 SE switch profiles
+  only with their own button, so game profiles leave them alone.
 
 ## The mouse (G502 X)
 
@@ -181,9 +222,12 @@ factory profiles as before.
 If a slot already holds data Deadband doesn't recognise, setup leaves it alone and
 changes nothing.
 
+The G502 X ships with two factory profiles, so setup gives you profiles **1** and
+**2**. Add the other three with the **+** after the profile pills (see below).
+
 ### Mouse profiles
 
-The mouse stores **five profiles**, shown as pills in the header. Two different
+The mouse has room for **five profiles**, shown as pills in the header. Two different
 things are marked, because they're often not the same profile:
 
 - **Filled pill** — the profile you're editing.
@@ -201,12 +245,38 @@ in the mouse's own ROM. That's a real factory restore rather than defaults inven
 by the app. It's around a hundred reads and writes, so it takes a few seconds with
 the controls disabled while it runs.
 
+**+** after the pills appears while a profile slot is empty (a mouse set up by
+Deadband starts with two; one set up by G HUB usually has all five). It copies the
+profile you're editing into the next empty slot as an unnamed **Profile N**, and
+shows the new one. A backup is saved first, the copy is read back, and the profile
+list is updated last, so a failure partway leaves the mouse as it was. A slot
+holding data Deadband doesn't recognise is never written over.
+
+### Back up the whole mouse
+
+**⚙ Settings → Devices → Mouse backup (G502 X)** saves everything to one JSON file you
+choose: every profile with its name, buttons on both layers, DPI stages and
+polling rate, every macro, the Toggle macros Deadband plays, and which profile is
+active. Edits you haven't applied yet aren't part of it.
+
+**Restore from file…** makes the mouse match that file, replacing what's on it.
+The file is checked first, and one that's damaged, edited or from a mouse with a
+different memory layout is refused before anything is written. The mouse's current
+setup is saved to the `mouse-backups` folder, every write is read back, and if one
+fails the previous settings are put back.
+
 ### Buttons
 
 Pick a button on the left, assign it on the right. Targets are the mouse buttons
 (M1–M5), a keyboard key or combination, the DPI controls (up, down, cycle, and
-**Sniper**, the hold-to-drop-DPI button), **Stop macros** (ends a macro set to
-play until stopped), or **Disabled**.
+**Sniper**, the hold-to-drop-DPI button), **Profile cycle** (steps through the
+mouse's profiles, the way the button under the wheel does out of the box),
+**Stop macros** (ends a macro set to play until stopped), or **Disabled**.
+
+In **Choose a key…**, the Ctrl, Shift, Alt and Meta toggles combine with the next
+key you click (Ctrl+C). To make a button *be* a modifier, for example a thumb
+button that works as Shift while held, use the **On its own** row: left and right
+Ctrl, Shift, Alt and Meta.
 
 **G-Shift** is a second layer: hold a button assigned as the G-Shift trigger and
 every other button uses its G-Shift binding instead. Switch between **Default** and
@@ -248,7 +318,7 @@ button that started it (Logitech's software also runs its toggle on the PC). So
 for Toggle the button sends a key nothing uses (F24, then F23, down to F13), and
 Deadband watches for it and plays the macro through a virtual keyboard. That means:
 
-- it only works while Deadband is running. Settings → Startup and tray can keep
+- it only works while Deadband is running. Settings → General → Startup and tray can keep
   it in the tray and start it at login. With Deadband closed, the button does
   nothing.
 - it doesn't use one of the mouse's 10 macro slots, and up to 12 buttons across
@@ -264,6 +334,64 @@ rewritten in place, so changing a button's macro writes a new slot and strands t
 old one — an Apply sweeps those automatically, so editing costs no net slots.
 **♻ Free unused slots** does the same sweep by hand, and only ever blanks slots that
 nothing points at, so it can't remove a macro a button still uses.
+
+## The Glorious Model D Wireless
+
+Pick the **Model D Wireless** from the device selector in the header. It works over
+its USB cable or its wireless receiver. If you have a G502 X connected too, both
+appear in the selector, and the mouse pages show whichever one you picked.
+
+Its pages are **Buttons**, **DPI**, **Macros** and **Lights**. Like the G502 X, everything is
+saved on the mouse itself, edits wait in the pending bar until you press
+**Apply**, and every write is read back to confirm it. Unlike the G502 X, Apply
+doesn't save an automatic backup first, so it's worth taking one with **Back up to
+file…** before big changes.
+
+### Profiles
+
+The mouse has three onboard profiles. The profile bar picks which one you're
+editing and which one the mouse runs, and Game profiles can switch them too. They
+can't be renamed: the mouse has nowhere to store a name.
+
+### Buttons
+
+Left, right and wheel click, wheel up and down, the two side buttons and the DPI
+button behind the wheel can each be set to any mouse button, a key or key combo,
+scrolling, DPI up / down / cycle, profile cycle, a macro, or disabled.
+
+### Macros
+
+The **Macros** tab works like the G502 X's, with what this mouse can play: key
+presses and combos, mouse clicks, and typed text, with a hold time and a pause
+after each step. It can't scroll or send media keys from a macro. A macro can
+play **Once** per press, repeat **While held**, or **Toggle**: one press starts it
+repeating and the next press stops it once the current run finishes. The front and
+back side buttons, the wheel click, the right button and the DPI button can each
+have one; the left button can't, so there's always a way to click.
+
+Macros are stored on the mouse, so they work with Deadband closed and on other
+computers. Each profile's buttons get their own, and backups include them. Typed
+text comes back as one key step per character when you open the macro again,
+because that's how the mouse stores it. A macro made by another app shows as one
+Deadband can't display, and Deadband leaves it alone unless you replace it.
+
+### DPI and performance
+
+One to six DPI stages (100–19,000 in steps of 50), which stage is active, and the
+report rate. The dot next to each stage is that stage's colour on the mouse's DPI
+light. **Performance** has the lift-off distance (low or high), the debounce time,
+and how long the mouse waits before going to sleep.
+
+### Lights
+
+Effect, colour, speed and brightness for the profile you're editing.
+
+The Model D can take new lighting settings but can't report its current ones, so
+Deadband remembers what it last sent, for each profile, and shows that. The page
+says **Last set by Deadband** when it knows, and asks you to pick an effect when it
+doesn't. If you change the lighting with another app (Glorious CORE on Windows, say),
+Deadband won't know until you set it here again. Backups include the remembered
+lighting and put it back on restore.
 
 ## The 8BitDo Ultimate 2
 
@@ -345,6 +473,7 @@ the controller reappears under a different ID. Known so far:
 | G7 Pro 8K PC, newer plain black units (receiver) | `3537:1035` | `3537:10b8` |
 | G7 SE, firmware 6.64 | `3537:10a0` | `3537:1082` |
 | G7 Pro Shadow Ember, pad firmware 2.55 (wired) | `3537:109b` | `3537:1022` |
+| Tarantula Pro for Xbox, firmware 2.04 (wired) | `3537:1044` | `3537:1045` (no rumble) |
 
 A kernel setting fixes it by making that first request the way Windows does. To
 try it until the next reboot:
@@ -370,6 +499,15 @@ in `/etc/default/grub` (then `sudo grub-mkconfig -o /boot/grub/grub.cfg`), for
 systemd-boot the `options` line in your entry under `/boot/loader/entries/`. Your
 distribution's documentation on kernel parameters covers the rest.
 
+**Tarantula Pro for Xbox (wired).** Its message is
+`unable to read config index 0 descriptor/all`, and the fallback (`3537:1045`)
+has buttons but no rumble. With `3537:1044:r` set, it comes up as `3537:1042` with
+the `xpad` driver, and the grip motors rumble in games. `xpad` doesn't drive the
+trigger motors, and the gyro doesn't work there. If it was plugged in while the
+computer started, it can still come up as `1045`; unplugging and replugging fixes
+that. Reported on one controller, firmware 2.04, in
+[#43](https://github.com/broroeror/deadband/issues/43).
+
 ### Volume and media keys do nothing (Cyclone 2, G7 Pro)
 
 The Cyclone 2 and the G7 Pro send media keys, but they describe them to Linux in a
@@ -386,13 +524,31 @@ sudo udev-hid-bpf install /usr/share/deadband/hid-bpf/0010-GameSir__Cyclone-2.bp
 
 From a git clone, the file is in `packaging/hid-bpf/` instead. With the AppImage,
 download `0010-GameSir__Cyclone-2.bpf.o` from the
-[release page](https://github.com/broroeror/gamesir-linux-tools/releases/latest)
+[release page](https://github.com/broroeror/deadband/releases/latest)
 and point the install command at it. Unplug the
 controller and plug it back in, and the keys work from then on, including after a
 reboot. Bind them from the **Numpad** tab of the key picker. Only the description
 changes: nothing is written to the controller.
 
 The install prints the two files it added, and removing those undoes it.
+
+### No vibration in games: G7 Pro on its dongle as `3537:6701`
+
+On some G7 Pros, the dongle shows up as `3537:6701` (its HID game mode). Games
+see the buttons and sticks, but nothing vibrates: the dongle accepts a vibration
+report (output report 2), and no Linux driver sends it. Binding the pad to the
+kernel's Xbox driver doesn't help either, because that driver sends a different
+report the dongle ignores.
+
+A community member wrote a small program that does send it: it hands games a
+virtual Xbox pad with vibration and passes their vibration on to the real one.
+It needs write access to `/dev/uinput` and to the pad, and games have to be told
+to ignore the real pad, for example with
+`SDL_GAMECONTROLLER_IGNORE_DEVICES=0x3537/0x6701`. It's described, with its source,
+in [#115](https://github.com/broroeror/deadband/issues/115). It isn't part of
+Deadband and hasn't been tested by us; at the time of writing it had been tried
+on one pad in one game. Read it before building and running it, as with any code
+from the internet.
 
 ### Settings don't stick, or a restore reports unconfirmed blocks
 
@@ -447,8 +603,8 @@ it's worst with zero deadzone or a stick that never settles.
   rate** menu, then Save. Higher rates are fine for native games.
 - There's no Proton setting that avoids it today: turning off Wine's SDL input
   makes the game lose the controller instead.
-- It's reported to Proton as
-  [ValveSoftware/Proton#10482](https://github.com/ValveSoftware/Proton/issues/10482);
+- Proton tracks it in
+  [ValveSoftware/Proton#4571](https://github.com/ValveSoftware/Proton/issues/4571);
   follow it there for a fix.
 
 ### Backups ended up in /root

@@ -49,7 +49,7 @@ def _parse_cli():
 
 OPTIONS = _parse_cli()
 
-from PySide6.QtCore import QUrl, QSettings
+from PySide6.QtCore import QUrl
 from PySide6.QtGui import QIcon
 # QApplication rather than QGuiApplication: the tray icon is a Qt Widgets object
 from PySide6.QtWidgets import QApplication
@@ -62,6 +62,7 @@ from t3pro_gui import T3ProBridge
 from u2_gui import Ultimate2Bridge
 from i18n import LanguageManager
 from background import Background
+from settings_migration import migrate_settings
 import kwin
 import mousegrab
 
@@ -71,29 +72,6 @@ ASSETS_DIR = os.path.join(HERE, 'assets')
 
 APP_NAME = 'Deadband'
 ORG_NAME = 'deadband'
-# Identity before the rename. QSettings keys its store off (org, app), so renaming
-# silently moves it — losing the user's theme, background and controller names.
-_OLD_ORG, _OLD_APP = 'gamesir-linux', 'GameSir Cyclone 2'
-
-
-def _migrate_settings():
-    """Carry pre-rename settings over to the new QSettings store, once.
-
-    Copies every key (QML's Settings groups included, e.g. "appearance/themeJson")
-    from the old (org, app) to the new one. Only runs when the new store is still
-    empty, so it can never clobber newer values, and the old store is left intact
-    as a fallback rather than deleted."""
-    new = QSettings()                       # resolves via the names set above
-    if new.allKeys():
-        return                              # already migrated, or a fresh install
-    old = QSettings(_OLD_ORG, _OLD_APP)
-    keys = old.allKeys()
-    if not keys:
-        return                              # nothing to carry over
-    for k in keys:
-        new.setValue(k, old.value(k))
-    new.sync()
-    print(f'[deadband] migrated {len(keys)} setting(s) from "{_OLD_APP}"')
 
 
 def main():
@@ -111,7 +89,7 @@ def main():
     app.setApplicationName(APP_NAME)
     app.setOrganizationName(ORG_NAME)
     app.setDesktopFileName(ORG_NAME)
-    _migrate_settings()                 # must follow the names above
+    migrate_settings()                  # must follow the names above
     # the 1024px art where it exists: macOS shows the window icon in the Dock,
     # at Retina size
     icon_path = os.path.join(ASSETS_DIR, 'icon-1024.png')
@@ -127,7 +105,14 @@ def main():
     bridge = GamesirBridge()
     engine.rootContext().setContextProperty('bridge', bridge)
     mouse = MouseBridge()
-    engine.rootContext().setContextProperty('mouse', mouse)
+    from glorious_bridge import GloriousBridge
+    from mouse_hub import MouseHub
+    mice = MouseHub([mouse, GloriousBridge()], app)
+    # The mouse pages talk to `mouse`: whichever mouse is shown. Swapping the
+    # context property re-evaluates every binding that uses it.
+    engine.rootContext().setContextProperty('mouse', mice.current)
+    engine.rootContext().setContextProperty('mouseHub', mice)
+    mice.currentChanged.connect(lambda: engine.rootContext().setContextProperty('mouse', mice.current))
     t3 = T3ProBridge()          # original Tarantula Pro (its own protocol and device tab)
     engine.rootContext().setContextProperty('t3', t3)
     u2 = Ultimate2Bridge()      # 8BitDo Ultimate 2 Wireless (its own protocol and device tab)
@@ -144,6 +129,9 @@ def main():
         mouse.pcTogglesChanged.connect(lambda: toggles.set_toggles(pctoggles.by_keycode()))
         app.aboutToQuit.connect(toggles.stop)
     engine.rootContext().setContextProperty('background', background)
+    from game_profiles import GameProfiles
+    games = GameProfiles(bridge, mice, app)
+    engine.rootContext().setContextProperty('gameProfiles', games)
     engine.rootContext().setContextProperty('appVersion', __version__)
     engine.rootContext().setContextProperty(
         'assetsDir', QUrl.fromLocalFile(ASSETS_DIR + os.sep).toString())

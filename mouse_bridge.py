@@ -26,7 +26,7 @@ import os
 import sys
 import threading
 
-from PySide6.QtCore import QObject, Signal, Property, Slot, QTimer
+from PySide6.QtCore import QObject, Signal, Property, Slot, QTimer, QUrl
 
 _LOGI = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vendors', 'logitech')
 if _LOGI not in sys.path:
@@ -34,6 +34,7 @@ if _LOGI not in sys.path:
 import hidpp                     # noqa: E402
 import config as logi_config     # noqa: E402  (vendors/logitech/config.py)
 import onboard                   # noqa: E402
+import snapshot                  # noqa: E402
 from vendors.logitech import hostmacro, pctoggles   # noqa: E402  (Toggle macros)
 
 TOGGLE_LABEL = 'Toggle macro'    # a button whose trigger key runs a PC-side toggle
@@ -94,7 +95,10 @@ class MouseBridge(QObject):
     _applyDone = Signal(bool, str, 'QVariantMap')               # ok, status, binds
     _macroSlotsDone = Signal(int)                              # free macro sector count
     _reclaimDone = Signal(bool, str, int)                      # ok, message, free-after
+    _snapshotDone = Signal(bool, str, 'QVariant')              # ok, message, toggles to store | None
+    backupStatus = Signal(bool, str)   # a whole-mouse backup/restore finished
     pcTogglesChanged = Signal()  # Toggle macros (played by Deadband) were saved or removed
+    lightsChanged = Signal()     # never emitted; the Model D's bridge has lighting
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -104,6 +108,7 @@ class MouseBridge(QObject):
         self._profiles = []             # [{index, sector, name, enabled}] from the directory
         self._selected = 0              # sector being EDITED (0 = follow the active one)
         self._button_count = 0
+        self._profile_slots = 0         # profile slots the mouse has (5 on a G502 X)
         self._battery = -1              # state-of-charge %, -1 = unknown
         self._wireless = False
         self._status = ''
@@ -136,6 +141,7 @@ class MouseBridge(QObject):
         self._macroSlotsDone.connect(self._on_macro_slots)
         self._reclaimDone.connect(self._on_reclaim)
         self._profileDone.connect(self._on_profile_switch)
+        self._snapshotDone.connect(self._on_snapshot)
 
         # light hotplug poll: enumerate (no open) every few seconds; a full read
         # happens only on a connect transition or an explicit refresh().
@@ -253,7 +259,7 @@ class MouseBridge(QObject):
         for usage, entry in pctoggles.load().items():
             btn = str(entry.get('button'))
             if (entry.get('profile') == (self._selected or self._active)
-                    and self._bindings.get(btn) == hostmacro.TRIGGER_NAMES[usage]):
+                    and str(self._bindings.get(btn, '')).lower() == hostmacro.TRIGGER_NAMES[usage]):
                 self._bindings[btn] = TOGGLE_LABEL
                 self._saved_macros[btn] = pctoggles.macrodef(entry)
         self.bindingsChanged.emit()
@@ -345,6 +351,114 @@ class MouseBridge(QObject):
             except Exception as e:
                 self._profileDone.emit(False, f'could not switch profile: {e}', 0)
 
+    # ---- capabilities: what the shared mouse pages show for this mouse
+    # (GloriousBridge answers the same questions for the Model D Wireless.)
+    @Property(str, constant=True)
+    def kind(self):
+        return 'logitech'
+
+    @Property(str, constant=True)
+    def modelName(self):
+        return 'G502 X'
+
+    @Property(bool, constant=True)
+    def hasShiftLayer(self):
+        return True
+
+    @Property(bool, constant=True)
+    def hasSniper(self):
+        return True
+
+    @Property(bool, constant=True)
+    def hasMacros(self):
+        return True
+
+    @Property('QVariantList', constant=True)
+    def macroModes(self):
+        return ['once', 'hold', 'toggle', 'pctoggle']
+
+    @Property('QVariantList', constant=True)
+    def macroStepTypes(self):
+        return ['key', 'click', 'scroll', 'media', 'text']
+
+    @Property(bool, constant=True)
+    def macroToggleNeedsStop(self):
+        # the G502 X can't stop a repeating macro from the button that started it
+        return True
+
+    @Property('QVariantList', constant=True)
+    def macroButtonGroups(self):
+        return self.buttonGroups
+
+    @Property(bool, constant=True)
+    def canRename(self):
+        return True
+
+    @Property(bool, constant=True)
+    def hasLights(self):
+        return False
+
+    @Property(bool, constant=True)
+    def hasExtraPerformance(self):
+        return False
+
+    @Property(int, constant=True)
+    def dpiStageMax(self):
+        return 5
+
+    @Property(bool, constant=True)
+    def canChangeStageCount(self):
+        return False
+
+    # Model D-only settings, empty here so the shared pages never read undefined.
+    @Property('QVariantList', constant=True)
+    def dpiColors(self):
+        return []
+
+    @Property(int, constant=True)
+    def liftOff(self):
+        return 0
+
+    @Property(int, constant=True)
+    def debounceMs(self):
+        return 0
+
+    @Property(int, constant=True)
+    def sleepMinutes(self):
+        return 0
+
+    @Property('QVariantList', constant=True)
+    def sleepChoices(self):
+        return []
+
+    @Property('QVariantList', constant=True)
+    def lightEffects(self):
+        return []
+
+    @Property('QVariantMap', constant=True)
+    def lights(self):
+        return {}
+
+    @Slot(int, int, str, str, int)
+    def stageLights(self, effect, speed, color, color2, brightness):
+        pass
+
+    @Slot(int)
+    def stageDpiCount(self, count):
+        pass
+
+    @Slot(int)
+    def stageLiftOff(self, value):
+        pass
+
+    @Slot(int)
+    def stageDebounce(self, ms):
+        pass
+
+    @Slot(int)
+    def stageSleep(self, minutes):
+        pass
+
     @Property(bool, notify=profilesChanged)
     def resetSupported(self):
         """True when the mouse exposes a factory profile to restore from. The
@@ -434,6 +548,45 @@ class MouseBridge(QObject):
             except Exception as e:
                 self._profileDone.emit(False, f'setup failed: {e}', 0)
 
+    @Property(bool, notify=profilesChanged)
+    def canAddProfile(self):
+        """A profile slot is free (a mouse set up by Deadband lists only its two
+        factory profiles; #109) and nothing is staged or running."""
+        return (self._present and not self._needs_setup
+                and 0 < len(self._profiles) < self._profile_slots)
+
+    @Slot()
+    def addProfile(self):
+        """Copy the SELECTED profile into the next free slot and list it
+        (config.add_profile). Off-thread; then the new profile is shown."""
+        if self._busy or self._refuse_if_factory() or not self.canAddProfile:
+            return
+        if self._pending or self._pending_sensor or self._pending_macros:
+            self._set_apply('⚠ apply or discard your staged changes first')
+            return
+        self._busy = True
+        self.busyChanged.emit()
+        self._set_apply('Adding a profile…')
+        threading.Thread(target=self._add_profile_worker, args=(self._selected,),
+                         daemon=True).start()
+
+    def _add_profile_worker(self, source):
+        with self._io:
+            dev = hidpp.find_device()
+            if dev is None:
+                self._profileDone.emit(False, 'mouse not accessible — connected and permitted?', 0)
+                return
+            try:
+                with dev:
+                    info = dev.onboard_info()
+                    ok, msg, new = logi_config.add_profile(dev, info, source)
+                    now = dev.current_profile()
+                if ok:
+                    self._selected = new            # show the new copy (refresh keeps it)
+                self._profileDone.emit(ok, msg, now)
+            except Exception as e:
+                self._profileDone.emit(False, f'adding a profile failed: {e}', 0)
+
     @Slot(int, str)
     def renameProfile(self, sector, name):
         """Rename a profile (a flash write, so it's gated + backed up like any
@@ -462,6 +615,68 @@ class MouseBridge(QObject):
                 self._profileDone.emit(ok, msg, self._active)
             except Exception as e:
                 self._profileDone.emit(False, f'rename failed: {e}', 0)
+
+    # ------------------------------------------------ whole-mouse backup (#98)
+    @Slot(str)
+    def exportBackup(self, url):
+        """Save every profile, macro and Toggle macro to one file (off-thread)."""
+        self._start_snapshot(url, False, 'Backing up the mouse…')
+
+    @Slot(str)
+    def importBackup(self, url):
+        """Make the mouse match a backup file (off-thread). Works on a mouse still
+        on its factory profiles too: that's what a reset one looks like."""
+        self._start_snapshot(url, True, 'Restoring the mouse…')
+
+    def _start_snapshot(self, url, restoring, message):
+        if self._busy:
+            return
+        u = QUrl(url)
+        path = u.toLocalFile() if u.isLocalFile() else url
+        self._busy = True
+        self.busyChanged.emit()
+        self._set_apply(message)
+        threading.Thread(target=self._snapshot_worker,
+                         args=(path, restoring, pctoggles.dump(pctoggles.load())),
+                         daemon=True).start()
+
+    def _snapshot_worker(self, path, restoring, toggles):
+        with self._io:
+            try:
+                data = snapshot.load(path) if restoring else None
+                dev = hidpp.find_device()
+                if dev is None:
+                    raise snapshot.SnapshotError('mouse not accessible — connected and permitted?')
+                with dev:
+                    info = dev.onboard_info()
+                    if restoring:
+                        ok, msg = snapshot.restore(dev, info, data, toggles)
+                    else:
+                        snapshot.export(dev, info, toggles, path)
+                        ok, msg = True, f'mouse backed up to {path}'
+                        if self._pending or self._pending_sensor or self._pending_macros:
+                            msg += " (without the edits you haven't applied yet)"
+                self._snapshotDone.emit(ok, msg, data['toggles'] if ok and restoring else None)
+            except snapshot.SnapshotError as e:
+                self._snapshotDone.emit(False, f'{e}', None)
+            except Exception as e:
+                what = 'restore' if restoring else 'backup'
+                self._snapshotDone.emit(False, f'{what} failed: {e}', None)
+
+    def _on_snapshot(self, ok, message, toggles):
+        self._busy = False
+        self.busyChanged.emit()
+        if toggles is not None:                    # restored: all of it was replaced
+            pctoggles.save(pctoggles.parse(toggles))
+            self.pcTogglesChanged.emit()
+            self._pending = {}
+            self._pending_sensor = {}
+            self._pending_macros = {}
+            self.pendingChanged.emit()
+            self._selected = 0                     # follow the restored active profile
+        self._set_apply(('✓ ' if ok else '⚠ ') + message)
+        self.backupStatus.emit(ok, message)
+        self.refresh()
 
     def _label_for(self, sector):
         for p in self._profiles:
@@ -691,6 +906,7 @@ class MouseBridge(QObject):
             try:
                 with dev:
                     info = dev.onboard_info()
+                    self._profile_slots = info.get('profile_count', 0)
                     self._needs_setup = logi_config.factory_only(dev)
                     active = dev.current_profile()
                     profiles = self._read_profiles(dev)

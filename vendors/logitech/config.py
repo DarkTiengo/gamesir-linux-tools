@@ -20,7 +20,7 @@ import macros       # noqa: E402  (richer key mapping for key: specs)
 
 
 # --- friendly binding labels for the UI ("Ctrl+C", "F5", "Mouse 5", "Sniper") ---
-def _usage_names():
+def _label_names():
     n = {}
     for nm, u in macros._NAMED.items():
         n.setdefault(u, nm[:1].upper() + nm[1:])        # space->Space, f5->F5, up->Up
@@ -31,16 +31,25 @@ def _usage_names():
             n[macros.char_to_key(ch)[0]] = ch
         except ValueError:
             pass
+    for i, nm in enumerate(('Left Ctrl', 'Left Shift', 'Left Alt', 'Left Meta',
+                            'Right Ctrl', 'Right Shift', 'Right Alt', 'Right Meta')):
+        n[0xE0 + i] = nm                                # modifier keys on their own
     return n
 
 
-_USAGE_NAMES = _usage_names()
+# button labels ('Ctrl+C', 'F5'); the macro code further down keeps its own
+# lowercase _USAGE_NAMES, which must parse back
+_LABEL_NAMES = _label_names()
 _MODS = [(0x01, 'Ctrl'), (0x02, 'Shift'), (0x04, 'Alt'), (0x08, 'Meta'),
          (0x10, 'RCtrl'), (0x20, 'RShift'), (0x40, 'RAlt'), (0x80, 'RMeta')]
 
 
 def _key_label(usage, mods):
-    name = _USAGE_NAMES.get(usage, 'key 0x%02x' % usage)
+    if 0xE0 <= usage <= 0xE7:
+        mods &= ~(1 << (usage - 0xE0))      # Shift held while sending Shift: just "Left Shift"
+    if usage == 0 and mods:
+        return '+'.join(m for bit, m in _MODS if mods & bit)   # modifiers alone, no key
+    name = _LABEL_NAMES.get(usage, 'key 0x%02x' % usage)
     return ''.join(m + '+' for bit, m in _MODS if mods & bit) + name
 
 
@@ -53,6 +62,8 @@ def friendly_binding(b):
         return 'Mouse %d' % (b.mouse_mask.bit_length() if b.mouse_mask else 0)
     if b.kind == 'function' and b.function == 0x0B:
         return 'G-Shift'
+    if b.kind == 'function' and b.function == 0x0A:
+        return 'Profile cycle'
     if b.kind == 'macro':
         return 'Macro'
     if b.behavior == onboard.BEHAVIOR_MACRO_STOP_ALL:
@@ -753,6 +764,68 @@ def _directory_bytes(entries, size):
     body += b'\xff\xff\x00\x00'
     body += b'\xff' * (size - 2 - len(body))
     return bytes(body) + onboard.crc16_ccitt(bytes(body)).to_bytes(2, 'big')
+
+
+def add_profile(dev, info, source):
+    """Fill the next empty profile slot with a copy of profile `source` and list
+    it in the directory (#109). Deadband's first-time setup copies only the
+    factory profiles -- two on a G502 X -- so slots 3-5 stay unlisted; G HUB
+    lists all five. Returns (ok, message, new_sector).
+
+    The copy is the source sector byte for byte with its name cleared (so it
+    shows as "Profile N", not a second "Default"), CRC recomputed. Macro sectors
+    it points to are shared, which is safe: a macro edit always writes a NEW
+    sector and repoints only the edited profile, and a sector stays "in use"
+    while any listed profile references it. Same order as the setup: the slot
+    first, the directory LAST, so a failure before the directory write leaves
+    everything the mouse uses as it was. The slot must be erased flash or a
+    valid profile the directory no longer lists; anything else is left alone."""
+    size = info['sector_size']
+    if factory_only(dev):
+        return False, 'set up editable profiles first', 0
+    headers = list(dev.profile_headers())
+    listed = {s for s, _en in headers}
+    if source not in listed:
+        return False, 'that profile is not on the mouse - nothing was changed', 0
+    free = [s for s in range(1, info['profile_count'] + 1) if s not in listed]
+    if not free:
+        return False, f"all {info['profile_count']} profile slots are in use", 0
+    target = free[0]
+    src = dev.read_sector(source, size)
+    prof = onboard.OnboardProfile.decode(src, sector=source)
+    if not prof.crc_ok:
+        return False, 'the profile to copy does not read back cleanly - nothing was changed', 0
+    ok, why = _plausible_profile(prof)
+    if not ok:
+        return False, f'the profile to copy does not look valid ({why}) - nothing was changed', 0
+    body = bytearray(src)
+    body[160:208] = b'\x00' * 48                    # unnamed: this device pads names with 0x00
+    body[-2:] = onboard.crc16_ccitt(bytes(body[:-2])).to_bytes(2, 'big')
+    payload = bytes(body)
+    current = dev.read_sector(target, size)
+    if set(current) not in ({0xFF}, {0x00}) and not onboard.OnboardProfile.decode(
+            current, sector=target).crc_ok:
+        return False, (f'profile slot {target} holds data Deadband does not recognise, '
+                       'so it was left alone - nothing was changed'), 0
+    directory = _directory_bytes(headers + [(target, 1)], size)
+    try:
+        remap.backup_all(dev, info, [(hidpp.RAM_DIRECTORY, 1), (target, 1)] + headers)
+    except OSError as e:
+        return False, f'could not save the safety backup ({e}) - nothing was changed', 0
+    try:
+        dev.write_sector(target, payload)
+        if dev.read_sector(target, size) != payload:
+            return False, (f'profile slot {target} did not read back correctly; the mouse '
+                           'lists the same profiles as before'), 0
+    except Exception as e:
+        return False, f'writing profile slot {target} failed ({e}); the mouse lists the same profiles as before', 0
+    try:
+        dev.write_sector(hidpp.RAM_DIRECTORY, directory)
+        if dev.read_sector(hidpp.RAM_DIRECTORY, size) != directory:
+            return False, 'the profile list did not read back correctly (a backup was saved)', 0
+    except Exception as e:
+        return False, f'writing the profile list failed ({e}); a backup was saved', 0
+    return True, f'added profile {len(headers) + 1}', target
 
 
 def setup_editable_profiles(dev, info):
