@@ -25,7 +25,16 @@ From the quick access menu:
 Only the Tarantula Pro for now; the same panel could carry other pads Deadband
 supports.
 
-## Build and install
+## Install
+
+Each Deadband release has the plugin ready-made as
+`deadband-decky-tarantula-pro.zip` on its
+[release page](https://github.com/broroeror/deadband/releases), built by
+GitHub from this folder. In Game Mode, open Decky's settings, turn on
+**Developer mode**, then under **Developer** choose **Install plugin from URL**
+and give it that zip's link.
+
+## Build it yourself
 
 Needs Node.js and npm:
 

@@ -154,6 +154,13 @@ can't positively identify. Fork it and customize it however you like.
 > device type before sending it anything else. Over the cable it's input-only
 > (`3537:1050`). See [Tarantula Pro (original)](docs/T3PRO.md).
 >
+> On a Steam Deck or another SteamOS-style setup, the original Tarantula Pro also
+> has a **Game Mode panel**: a [Decky Loader](https://decky.xyz) plugin, by
+> [@DarkTiengo](https://github.com/DarkTiengo), that shows the battery (with a
+> badge next to Steam's clock and low-battery warnings), sets the lights and gyro
+> mouse, and lets the back buttons open Steam's menus, without leaving Game Mode.
+> See [decky/tarantula-pro](decky/tarantula-pro/README.md).
+>
 > **G7 Pro** support was contributed by [@brcly](https://github.com/brcly) and
 > verified on their hardware rather than mine. It covers the **Shadow Ember**
 > edition (`3537:109b` wired, `3537:109c` dongle), the **Amazon** edition

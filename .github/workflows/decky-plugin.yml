@@ -1,0 +1,68 @@
+# Builds the Decky (Steam Game Mode) plugin in decky/tarantula-pro.
+#
+# The build needs ~200 npm packages, so it runs here on GitHub's machines rather
+# than on anyone's own computer. Safety:
+#   * packages come only from the pinned package-lock.json, and their install
+#     scripts never run (npm ci --ignore-scripts);
+#   * the job that runs the build can only read the repo; the job that attaches
+#     the zip to a release never runs any npm code;
+#   * every action is pinned to an exact commit.
+name: Decky plugin
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'decky/**'
+      - 'vendors/gamesir/models/t3pro/protocol.py'
+      - '.github/workflows/decky-plugin.yml'
+  pull_request:
+    paths:
+      - 'decky/**'
+      - 'vendors/gamesir/models/t3pro/protocol.py'
+      - '.github/workflows/decky-plugin.yml'
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Build
+        working-directory: decky/tarantula-pro
+        run: ./package.sh
+      - name: Zip
+        working-directory: decky/tarantula-pro/out
+        run: zip -r ../deadband-decky-tarantula-pro.zip tarantula-pro
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: decky-plugin
+          path: decky/tarantula-pro/deadband-decky-tarantula-pro.zip
+          if-no-files-found: error
+
+  attach:
+    # Only for a published release: add the zip to it. No npm code runs here.
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: decky-plugin
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" deadband-decky-tarantula-pro.zip --clobber --repo "$GITHUB_REPOSITORY"

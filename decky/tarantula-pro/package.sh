@@ -2,7 +2,7 @@
 # Build the installable plugin folder in out/tarantula-pro (needs Node + npm).
 set -e
 cd "$(dirname "$0")"
-[ -d node_modules ] || npm ci
+[ -d node_modules ] || npm ci --ignore-scripts   # pinned lock file; no package install scripts
 npm run build
 rm -rf out && mkdir -p out/tarantula-pro/dist out/tarantula-pro/py_modules
 cp plugin.json package.json main.py out/tarantula-pro/

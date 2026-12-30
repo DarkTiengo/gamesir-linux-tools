@@ -8,6 +8,14 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
 ## [Unreleased]
 
 ### Added
+- **A Game Mode panel for the original Tarantula Pro**: a Decky Loader plugin for
+  Steam Deck and other SteamOS-style setups. From Steam's quick access menu it
+  shows the pad's battery (with a badge next to the clock and warnings at 20 % and
+  10 %), sets the lights and gyro mouse, and lets the back buttons open the quick
+  access menu, the Steam menu or the on-screen keyboard. It uses Deadband's own
+  protocol module and needs nothing else running. Each release carries it
+  ready-made as a zip, built by GitHub, so installing it needs no Node.js.
+  English only for now. Thanks to @DarkTiengo (#116).
 - **GameSir T4 Kaleid** (`3537:1004`, the older Kaleid). While you edit, Deadband
   switches it into its configuration mode and hands it back to games when you
   release it: lighting on four zones, rebinds for every button including L4/R4,
