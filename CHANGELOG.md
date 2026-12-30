@@ -33,6 +33,11 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   [@DarkTiengo](https://github.com/DarkTiengo), who built and tested this on
   their own pad (#75).
 
+- **Deadband reopens on the device you used last** (#110). Pick the mouse (or
+  the Tarantula Pro) in the device menu once, and the next start opens on it as
+  soon as it shows up. A device that only turns up later, such as a wireless
+  mouse waking up minutes in, doesn't take over the page you're on.
+
 ### Fixed
 - **G502 X: Shift, Ctrl, Alt and Meta on their own, and Profile cycle** (#112).
   "Choose a key…" has a new "On its own" row, so a button can be just Left Shift

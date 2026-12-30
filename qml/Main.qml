@@ -124,6 +124,39 @@ Window {
         category: "controllers"
         property string namesJson: "{}"     // {usb port id: friendly name}
     }
+    // The device type last picked in the device menu, reopened on start (#110).
+    // Only explicit picks are saved, never automatic fallbacks (a mouse
+    // unplugged, say), so a fallback doesn't overwrite the preference. Which
+    // MOUSE is shown is remembered by mouseHub itself.
+    Settings {
+        id: startup
+        category: "startup"
+        property string device: "controller"     // "controller" | "mouse" | "t3pro"
+    }
+    // What to reopen, until it shows up or the window below closes. A device
+    // appearing later (a wireless mouse waking minutes in) doesn't take over the
+    // page someone is already using.
+    property string restoreDevice: ""
+    Timer { id: restoreWindow; interval: 10000; onTriggered: win.restoreDevice = "" }
+    function tryRestoreDevice() {
+        if (win.restoreDevice === "mouse" && mouseHub.mice.length > 0)
+            win.activeDevice = "mouse"
+        else if (win.restoreDevice === "t3pro" && t3.present)
+            win.activeDevice = "t3pro"
+        else
+            return
+        win.currentTab = 0
+        win.restoreDevice = ""
+    }
+    function pickDevice(kind) {              // an explicit pick from the device menu
+        win.restoreDevice = ""
+        startup.device = kind
+        win.activeDevice = kind
+    }
+    Connections {
+        target: mouseHub
+        function onMiceChanged() { win.tryRestoreDevice() }
+    }
     // One-off notes the user has dismissed ("Got it"), so they don't nag.
     Settings {
         id: hints
@@ -142,6 +175,11 @@ Window {
         applyThemeJson()
         _loadPictures()
         _loadNames()
+        if (startup.device === "mouse" || startup.device === "t3pro") {
+            win.restoreDevice = startup.device
+            restoreWindow.start()
+            win.tryRestoreDevice()
+        }
     }
     // If the mouse is unplugged while it's the active device, fall back to controller.
     Connections {
@@ -166,6 +204,7 @@ Window {
     Connections {
         target: t3
         function onPresenceChanged() {
+            win.tryRestoreDevice()
             if (!t3.present && win.activeDevice === "t3pro")
                 win.activeDevice = "controller"
             else if (t3.present && bridge.controllers.every(function (c) { return c.name === "Super Nova" })
@@ -460,10 +499,10 @@ Window {
                     t3Present: t3.present
                     t3Active: win.activeDevice === "t3pro"
                     onPickController: function (id) {
-                        bridge.selectController(id); win.activeDevice = "controller"
+                        bridge.selectController(id); win.pickDevice("controller")
                     }
-                    onPickMouse: function (kind) { mouseHub.pick(kind); win.activeDevice = "mouse" }
-                    onPickT3: { win.activeDevice = "t3pro"; win.currentTab = 0 }
+                    onPickMouse: function (kind) { mouseHub.pick(kind); win.pickDevice("mouse") }
+                    onPickT3: { win.pickDevice("t3pro"); win.currentTab = 0 }
                 }
 
                 // Expand only once the full-width bar actually fits. MEASURED: expanded
