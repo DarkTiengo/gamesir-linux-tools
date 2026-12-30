@@ -32,13 +32,16 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
   different. `tools/t3pro.py` is the command-line companion. Thanks to
   [@DarkTiengo](https://github.com/DarkTiengo), who built and tested this on
   their own pad (#75).
-
 - **Deadband reopens on the device you used last** (#110). Pick the mouse (or
   the Tarantula Pro) in the device menu once, and the next start opens on it as
   soon as it shows up. A device that only turns up later, such as a wireless
   mouse waking up minutes in, doesn't take over the page you're on.
 
 ### Fixed
+- **Game profiles: a G7 Pro 8K PC in its dock, or a sleeping controller, is now
+  switched when it comes back** (#106). Deadband used up its tries while the pad
+  couldn't answer, so it stayed on the wrong profile after a game started or
+  closed. Thanks to @Veyrqo.
 - **G7 Pro 8K PC: ring lighting on profiles 2 to 4** (#104). Each controller
   profile has its own ring lighting, but Deadband only read and wrote profile 1's,
   so on P2 to P4 the Lights page said "Applied" while the ring never changed (and
