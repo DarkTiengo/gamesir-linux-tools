@@ -21,6 +21,7 @@ from vendors.gamesir.models.g7pro import protocol as g7pro
 from vendors.gamesir.models.kaleid import protocol as kaleid
 from vendors.gamesir.models.g7se import protocol as g7se
 from vendors.gamesir.models.nova2lite import protocol as nova2lite
+from vendors.gamesir.models.t4k import protocol as t4k
 
 _write_lock = threading.Lock()   # one COMMAND at a time (send_cmd)
 _wseq_lock = threading.Lock()    # one write SEQUENCE at a time (write_reg) — the
@@ -36,19 +37,23 @@ def set_device(dev):
     session generation so an in-flight multi-write (config Apply, backup restore,
     loader entry) can tell the controller was switched/reconnected under it, and
     drops any reads queued for the OLD handle so the new session starts clean."""
-    global _device, _generation
+    global _device, _generation, _switch_target, _switch_sent_seq
     with _write_lock:
         _device = dev
         _generation += 1
+    _switch_target = None
+    _switch_sent_seq = None
     _reset_reads()
 
 
 def clear_device():
     """Drop the handle (on disconnect); commands become no-ops until reopened.
     Also drops pending reads so none are attributed to a later session."""
-    global _device
+    global _device, _switch_target, _switch_sent_seq
     with _write_lock:
         _device = None
+    _switch_target = None
+    _switch_sent_seq = None
     _reset_reads()
 
 
@@ -143,14 +148,14 @@ def send_cmd(*payload, gen=None, probe=False, padded=True):
             return False
         if gen is not None and gen != _generation:
             return False
-        if profiles.active() is profiles.G7_SE:
+        if profiles.is_se_family(profiles.active()):
             from gs_state import state
             if (not g7se.CONFIGURATION_VERIFIED or gen is None or state.get('selected') != state.get('driving')
                     or not g7se.allowed_app_request(payload) or padded):
                 return False
         try:
             written = _device.write(pad(*payload) if padded else bytes(payload))
-            return written == len(payload) if profiles.active() is profiles.G7_SE else True
+            return written == len(payload) if profiles.is_se_family(profiles.active()) else True
         except Exception:
             return False
 
@@ -338,11 +343,37 @@ class PadWalk:
 
 _gip_seq = 0
 _gip_seq_lock = threading.Lock()
+_t4k_ack_cond = threading.Condition()
+_t4k_ack_seq = 0
+_t4k_writing = False
+
+
+def note_t4k_write_ack():
+    """Record a T4K 0x10 0x3c 0x06 flash-commit ACK from the reader."""
+    global _t4k_ack_seq
+    with _t4k_ack_cond:
+        _t4k_ack_seq += 1
+        _t4k_ack_cond.notify_all()
+
+
+def _wait_t4k_ack(before_seq, gen, timeout=0.2):
+    """Wait for T4K's ~36-76ms flash-commit ACK so back-to-back chunks or reads
+    do not preempt flash programming and leave edits in RAM only."""
+    deadline = time.monotonic() + timeout
+    with _t4k_ack_cond:
+        while _t4k_ack_seq == before_seq:
+            if _device is None or (gen is not None and gen != _generation):
+                return False
+            rem = deadline - time.monotonic()
+            if rem <= 0:
+                return True
+            _t4k_ack_cond.wait(rem)
+        return not (_device is None or (gen is not None and gen != _generation))
 
 
 def rumble(left, right, gen=None, write_style=None, trigger_left=0, trigger_right=0):
     style = write_style or profiles.active().write_style
-    if style not in ('g7', 'g7se', 'cyclone', 't4n2'):
+    if style not in ('g7', 'g7se', 'cyclone', 't4n2', 't4k'):
         return False
     if style in ('g7', 'g7se'):
         global _gip_seq
@@ -355,6 +386,8 @@ def rumble(left, right, gen=None, write_style=None, trigger_left=0, trigger_righ
         return False
     if style == 't4n2':
         return send_cmd(*nova2lite.rumble_packet(left, right), gen=gen, padded=False)
+    if style == 't4k':
+        return send_cmd(*t4k.rumble_packet(left, right), gen=gen, padded=False)
     return send_cmd(0x0F, 0x20, 0x66, 0x55, left, right, gen=gen)
 
 
@@ -488,7 +521,7 @@ def write_reg(bank, addr, data, write_style=None, gen=None):
     the loop also spaces the LAST chunk from the next caller's first."""
     style = write_style or profiles.active().write_style
     if style == 'g7se':
-        if profiles.active() is not profiles.G7_SE or gen is None:
+        if not profiles.is_se_family(profiles.active()) or gen is None:
             return False
         with _wseq_lock, _se_seq_lock:
             sequence = _next_se_sequence()
@@ -509,6 +542,25 @@ def write_reg(bank, addr, data, write_style=None, gen=None):
                     return False
                 time.sleep(0.02)
             return True
+    if style == 't4k':
+        global _t4k_writing
+        with _wseq_lock:
+            pkts = t4k.write_packets(bank, addr, data)
+            if not pkts:
+                return False
+            _t4k_writing = True
+            try:
+                for pkt in pkts:
+                    with _t4k_ack_cond:
+                        ack_seq = _t4k_ack_seq
+                    if not send_cmd(*pkt, gen=gen, padded=False):
+                        return False
+                    if not _wait_t4k_ack(ack_seq, gen):
+                        return False
+                    time.sleep(0.01)
+                return True
+            finally:
+                _t4k_writing = False
     if style not in ('cyclone', 'g7', 'gip'):
         # 'supernova' writes whole blocks through supernova_request (its editor),
         # 'none' writes nothing; neither may fall through to Cyclone framing.
@@ -659,7 +711,7 @@ def _next_se_sequence():
 
 
 def se_send(command, payload, gen=None):
-    if profiles.active() is not profiles.G7_SE:
+    if not profiles.is_se_family(profiles.active()):
         return None
     with _se_seq_lock:
         sequence = _next_se_sequence()
@@ -712,6 +764,8 @@ def _reset_reads():
         _read_results.clear()
         _inflight = None
         nova2lite.reset_session_state()
+    with _t4k_ack_cond:
+        _t4k_ack_cond.notify_all()
 
 
 def drop_pending_reads():
@@ -729,7 +783,7 @@ def request_regs(reqs):
     so a caller can tell fresh values from stale ones."""
     with _read_lock:
         for bank, addr, length in reqs:
-            if profiles.active() is profiles.G7_SE and not g7se.allowed_setting_read(bank, addr, length):
+            if profiles.is_se_family(profiles.active()) and not g7se.allowed_setting_read(bank, addr, length):
                 continue
             _read_results.pop((bank, addr), None)
             _read_q.append((bank, addr, length))
@@ -742,7 +796,7 @@ def cancel_se_rate_reads():
     An abandoned reply cannot match a subsequent request's sequence.
     """
     global _inflight
-    if profiles.active() is not profiles.G7_SE:
+    if not profiles.is_se_family(profiles.active()):
         return
     with _read_lock:
         def rate(cmd):
@@ -796,6 +850,8 @@ def pump_reads():
     global _inflight
     if profiles.active().write_style == 'supernova':
         return          # no register reads exist on this pad; nothing to frame
+    if profiles.active().write_style == 't4k' and _t4k_writing:
+        return          # let the active 0x03 write finish its flash-commit ACK
     now = time.time()
     cmd = None
     with _read_lock:
@@ -810,7 +866,7 @@ def pump_reads():
     if cmd:
         bank, addr, length = cmd
         style = profiles.active().write_style
-        if profiles.active() is profiles.G7_SE:
+        if profiles.is_se_family(profiles.active()):
             sequence = se_send(5, bytes((4, bank)) + addr.to_bytes(2, 'big') + bytes((length,)))
             with _read_lock:
                 if _inflight is not None and _inflight['cmd'] == cmd:
@@ -823,6 +879,8 @@ def pump_reads():
                 with _read_lock:
                     if _inflight is not None and _inflight['cmd'] == cmd:
                         _inflight = None
+        elif style == 't4k':
+            send_cmd(*t4k.read_packet(bank, addr, length), probe=True, padded=False)
         elif style == 'gip':
             # Same envelope as the G7, but on the 0x3c vendor channel: that is the
             # one verified to answer reads on the Kaleid, where the G7's 0x05 was

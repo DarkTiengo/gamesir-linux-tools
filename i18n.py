@@ -22,6 +22,10 @@ _BRIDGE_LABELS = (
     QT_TRANSLATE_NOOP('UI', 'Yaw'),
     QT_TRANSLATE_NOOP('UI', 'Left grip'),
     QT_TRANSLATE_NOOP('UI', 'Right grip'),
+    QT_TRANSLATE_NOOP('UI', 'Left upper'),    # T4 Kaleid's split grip lights
+    QT_TRANSLATE_NOOP('UI', 'Left lower'),
+    QT_TRANSLATE_NOOP('UI', 'Right upper'),
+    QT_TRANSLATE_NOOP('UI', 'Right lower'),
     QT_TRANSLATE_NOOP('UI', 'Profile'),
     QT_TRANSLATE_NOOP('UI', 'Home'),
     QT_TRANSLATE_NOOP('UI', 'Flow'),

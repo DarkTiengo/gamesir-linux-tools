@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+124"/>
+        <location filename="../i18n.py" line="+128"/>
         <source>System language</source>
         <translation>Мова системи</translation>
     </message>
@@ -2673,7 +2673,7 @@ Deadband спробує знову, коли ви виберете «Налаш�
         <translation>🩺 Відкрити діагностику…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-105"/>
+        <location filename="../i18n.py" line="-109"/>
         <source>Linear</source>
         <translation>Лінійна</translation>
     </message>
@@ -2721,6 +2721,26 @@ Deadband спробує знову, коли ви виберете «Налаш�
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
+        <source>Left upper</source>
+        <translation>Ліворуч угорі</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left lower</source>
+        <translation>Ліворуч унизу</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right upper</source>
+        <translation>Праворуч угорі</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right lower</source>
+        <translation>Праворуч унизу</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Profile</source>
         <translation>Профіль</translation>
     </message>

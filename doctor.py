@@ -112,6 +112,16 @@ except Exception:                      # partial install -- report what we can
     SUPER_NOVA_IDENTITIES = {}
     _SN_WIRED_DS4 = (0x054C, 0x09CC)
 
+try:
+    from vendors.gamesir.models.t4k import protocol as _t4k
+    T4K_IDENTITIES = {
+        _t4k.PID_CONFIG: 'T4 Kaleid configuration (hidraw)',
+        _t4k.PID_HID: 'T4 Kaleid Android/HID mode (not configurable)',
+    }
+except Exception:                      # partial install -- report what we can
+    _t4k = None
+    T4K_IDENTITIES = {}
+
 # Identities Deadband opens over raw USB, so a permission denial on one is a real
 # fault; anything else is never opened and a denial there is the intended state.
 USB_IDENTITIES = dict(G7_IDENTITIES)
@@ -127,7 +137,17 @@ try:
     })
 except Exception:                      # partial install -- report what we can
     _se = None
+
+# The G7 HE (3537:1065): a real product with its own identity, wired only. On
+# firmware 6.64 it configures over the G7 SE family channel (HE_LAYOUT in
+# vendors/gamesir/models/g7se/protocol.py), so like the SE it is opened over raw
+# USB when configuring. It still stays OUT of NEEDS_USB: that set feeds the
+# G7 Pro/Kaleid verdict text, while the access-status loop below learns about
+# the HE from _se.HE_PIDS instead.
+G7_HE_IDENTITIES = {0x1065: 'G7 HE (configurable on firmware 6.64)'}
+USB_IDENTITIES.update(G7_HE_IDENTITIES)
 USB_IDENTITIES.update(SUPER_NOVA_IDENTITIES)
+USB_IDENTITIES.update(T4K_IDENTITIES)
 NEEDS_USB = frozenset(G7_NEEDS_USB) | frozenset(KALEID_WRITABLE)
 
 # A rule can legitimately live in EITHER directory: /etc is for rules an admin
@@ -853,22 +873,28 @@ def collect():
                         'interfaces': _interfaces(meta.get('sysfs')),
                     })
                 continue
-            # 3537:1004 is shared with the T4 Kaleid (mainline xpad); only report
-            # it as a G7 Pro identity when the device names itself one.
+            # 3537:1004 is shared between the G7 Pro White Trimode dock and the
+            # T4 Kaleid (mainline xpad); disambiguate by product string.
             try:
-                if not _g7.is_g7_device(dev.get('pid'), dev.get('product')):
-                    continue
+                is_g7 = _g7.is_g7_device(dev.get('pid'), dev.get('product'))
             except NameError:
-                pass
+                is_g7 = False
+            is_t4k = bool(_t4k and dev.get('pid') == _t4k.PID_XINPUT
+                          and _t4k.is_t4k_xinput_product(dev.get('product')))
+            if not is_g7 and not is_t4k:
+                continue
             meta = dev.get('usb') or {}
             node = '/dev/bus/usb/%03d/%03d' % (meta.get('bus', 0), meta.get('address', 0))
-            identity = USB_IDENTITIES[dev['pid']]
+            identity = ('T4 Kaleid XInput (transition)' if is_t4k
+                        else USB_IDENTITIES[dev['pid']])
             se_fallback = bool(_se and dev['pid'] == _se.PID_HID_664
                                and _se.is_g7se_product(dev.get('product')))
             if se_fallback:
                 identity = 'G7 SE 6.64 DirectInput fallback (not configurable)'
             rep['usb_devices'].append({
                 'pid': dev['pid'], 'identity': identity, 'g7se': se_fallback,
+                't4k_xinput': is_t4k,
+                't4k_hid': bool(_t4k and dev['pid'] == _t4k.PID_HID),
                 'product': dev.get('product', ''), 'port': dev['port'],
                 'node': node, 'access': os.access(node, os.R_OK | os.W_OK),
                 'interfaces': _interfaces(meta.get('sysfs') or dev.get('sysfs')),
@@ -888,7 +914,14 @@ def collect():
             'manual: hold Home + X for 2 seconds (the light turns green); holding Home '
             'for 10 seconds restores automatic mode detection.')
     for n in rep['usb_devices']:
-        if _se and n['pid'] == _se.PID_GIP_ALT_664:
+        if n['pid'] in G7_HE_IDENTITIES:
+            rep['verdict'].append(
+                'G7 HE (3537:1065) found. Input works through the kernel\'s xpad '
+                'driver, and on firmware 6.64 Deadband can configure it over the '
+                'G7 SE family channel: rear-button remaps, poll rate, and the '
+                'full trigger/stick/vibration pages. Choose Configure to claim '
+                'the pad for editing; input returns on Save and Release.')
+        elif _se and n['pid'] == _se.PID_GIP_ALT_664:
             rep['verdict'].append(
                 'G7 SE (3537:108f) found in an Xbox mode Deadband hasn\'t been tested with '
                 'yet. Input works through the kernel\'s xpad driver; configuration is '
@@ -1018,10 +1051,27 @@ def collect():
         # Sourced from protocol.CONFIG_PIDS, never hand-listed: this line used to
         # read (0x109B, 0x109C) and so told Amazon-edition owners their working
         # configuration identity was unrecognised.
-        ready = [n for n in rep['usb_devices'] if n['pid'] in G7_WRITABLE]
+        ready = [n for n in rep['usb_devices']
+                 if n['pid'] in G7_WRITABLE and not n.get('t4k_xinput')]
         transition = [n for n in rep['usb_devices'] if n['pid'] == 0x100A]
         native = [n for n in rep['usb_devices'] if n['pid'] == 0x1022]
         nova = [n for n in rep['usb_devices'] if n['pid'] in SUPER_NOVA_IDENTITIES]
+        t4k_xinput = [n for n in rep['usb_devices'] if n.get('t4k_xinput')]
+        t4k_hid = [n for n in rep['usb_devices'] if n.get('t4k_hid')]
+        if t4k_xinput:
+            if any(n['access'] for n in t4k_xinput):
+                rep['verdict'].append(
+                    'GameSir T4 Kaleid (3537:1004) found in XInput mode; Deadband '
+                    'can switch it to 3537:9129 for configuration.')
+            else:
+                rep['verdict'].append(
+                    'GameSir T4 Kaleid (3537:1004) found in XInput mode, but raw '
+                    'USB access is denied; install the current 70-gamesir.rules '
+                    'and replug it.')
+        if t4k_hid:
+            rep['verdict'].append(
+                'GameSir T4 Kaleid (3537:1005) found in Android/HID mode (not '
+                'configurable). Switch to PC/XInput mode to configure.')
         if any(n['pid'] in _sn.CONFIG_PIDS for n in nova):
             rep['verdict'].append(
                 'GameSir Super Nova dongle found (3537:103e). Remaps, vibration '
@@ -1167,7 +1217,7 @@ def format_report(rep):
     for n in rep.get('usb_devices', []) + rep.get('g7se_devices', []):
         L.append(f'- {n["node"]}  GameSir {n["pid"]:04x} '
                  f'({n.get("identity", "unknown")})  "{n["product"]}" port {n["port"]}')
-        if _se and n['pid'] in _se.LAYOUT_PIDS:
+        if _se and (n['pid'] in _se.LAYOUT_PIDS or n['pid'] in _se.HE_PIDS):
             L.append('    diagnostic USB access: ' + ('OK' if n['access'] else 'PERMISSION DENIED'))
         elif n['pid'] not in NEEDS_USB and not n.get('candidate'):
             # Deadband only opens the identities it can configure, plus the one

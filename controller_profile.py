@@ -33,6 +33,7 @@ from vendors.gamesir.models.kaleid import protocol as _kal
 from vendors.gamesir.models.g7se import protocol as _se
 from vendors.gamesir.models.nova2lite import protocol as _n2l
 from vendors.gamesir.models.supernova import protocol as _sn
+from vendors.gamesir.models.t4k import protocol as _t4k
 
 
 # --- shared enums / block formats (identical across the vendor family) -------
@@ -120,6 +121,11 @@ class ControllerProfile:
     lighting_slot_select: bool = True   # writing bank 0x20 0x0000 selects a record
     lighting_power: bool = True         # the audio-reactive / wake / sleep block
     lighting_playback: bool = True      # vendor command 0x0d pause/resume
+    lighting_bank: int = 0x20
+    lighting_selector_addrs: tuple = (0x0000,)
+    lighting_records_start: int = 0x0001
+    lighting_slots: int = 5
+    lighting_power_addrs: tuple = (0x026D, 0x0272, 0x0273)
 
 
     # Override the Cyclone light map in models/cyclone2/led.py: one entry per
@@ -146,6 +152,7 @@ class ControllerProfile:
     LT_ADZ_MIN: Optional[int] = None
     LT_ADZ_MAX: Optional[int] = None
     LT_HAIR: Optional[int] = None
+    RT_HAIR_ADDR: Optional[int] = None
     LT_CURVE: Optional[int] = None
     RT_OFFSET: int = 0x1c
 
@@ -197,7 +204,8 @@ class ControllerProfile:
         self.RT_DZ_MAX = mirror(self.LT_DZ_MAX, self.RT_OFFSET)
         self.RT_ADZ_MIN = mirror(self.LT_ADZ_MIN, self.RT_OFFSET)
         self.RT_ADZ_MAX = mirror(self.LT_ADZ_MAX, self.RT_OFFSET)
-        self.RT_HAIR = mirror(self.LT_HAIR, self.RT_OFFSET)
+        self.RT_HAIR = (self.RT_HAIR_ADDR if self.RT_HAIR_ADDR is not None
+                        else mirror(self.LT_HAIR, self.RT_OFFSET))
         self.RT_CURVE = mirror(self.LT_CURVE, self.RT_OFFSET)
         self.RS_TRAJ = mirror(self.ST_TRAJ, self.RS_OFFSET)
         self.RS_DZ_MIN = mirror(self.ST_DZ_MIN, self.RS_OFFSET)
@@ -225,6 +233,19 @@ class ControllerProfile:
         """(addr, length) pairs for every supported field. Deadzone/anti-deadzone
         read 2 bytes on a 16-bit model (dz_wide) else 1; curve blocks read their
         format length; other scalars read 1. Skips unsupported (None) fields."""
+        if self.write_style == 't4k':
+            bytes1 = [
+                self.VIB_L, self.VIB_R, self.POLL_RATE,
+                self.LT_HAIR, self.RT_HAIR,
+                self.extras.get('DPAD_LOCK'),
+                self.extras.get('LT_MODE'), self.extras.get('RT_MODE'),
+                self.LT_DZ_MIN, self.LT_DZ_MAX, self.RT_DZ_MIN, self.RT_DZ_MAX,
+                self.ST_DZ_MIN, self.ST_DZ_MAX, self.RS_DZ_MIN, self.RS_DZ_MAX,
+            ]
+            fields = [(a, 1) for a in bytes1 if a is not None]
+            if self.extras.get('DPAD_SWAP') is not None:
+                fields.append((self.extras['DPAD_SWAP'], 2))
+            return fields
         dzlen = 2 if self.dz_wide else 1
         bytes1 = [self.VIB_L, self.VIB_R, self.POLL_RATE, self.SHARED_STICK_RESOLUTION,
                   self.ST_TRAJ, self.RS_TRAJ]
@@ -251,6 +272,8 @@ class ControllerProfile:
         [type, target] plus the two combo keys on Cyclone-protocol pads (#47),
         stopping before byte 4 (the Cyclone's Continuous Trigger flag), except
         slots whose following bytes aren't mapped (REMAP_SHORT)."""
+        if self.write_style == 't4k':
+            return 1 if addr in _t4k.TRIGGER_MODE_FOR_TARGET else 4
         if self.write_style == 'cyclone' and addr not in self.REMAP_SHORT:
             return 4
         return 2
@@ -274,14 +297,18 @@ class ControllerProfile:
             (self.RT_DZ_MIN, 'RT deadzone min'), (self.RT_DZ_MAX, 'RT deadzone max'),
             (self.RT_ADZ_MIN, 'RT anti-deadzone min'), (self.RT_ADZ_MAX, 'RT anti-deadzone max'),
             (self.RT_HAIR, 'RT hair-trigger'), (self.RT_CURVE, 'RT response curve'),
-            (self.ST_DZ_MIN, 'Left stick deadzone min'), (self.ST_DZ_MAX, 'Left stick deadzone max'),
+            (self.ST_DZ_MIN, 'Left stick deadzone min'),
+            (self.ST_DZ_MAX, 'Left stick outer DZ / trajectory' if self.write_style == 't4k' else 'Left stick deadzone max'),
             (self.ST_ADZ_MIN, 'Left stick anti-deadzone min'),
             (self.ST_ADZ_MAX, 'Left stick anti-deadzone max'), (self.ST_CURVE, 'Left stick curve'),
-            (self.RS_DZ_MIN, 'Right stick deadzone min'), (self.RS_DZ_MAX, 'Right stick deadzone max'),
+            (self.RS_DZ_MIN, 'Right stick deadzone min'),
+            (self.RS_DZ_MAX, 'Right stick outer DZ / trajectory' if self.write_style == 't4k' else 'Right stick deadzone max'),
             (self.RS_ADZ_MIN, 'Right stick anti-deadzone min'),
             (self.RS_ADZ_MAX, 'Right stick anti-deadzone max'), (self.RS_CURVE, 'Right stick curve'),
-            (self.extras.get('DPAD_SWAP') if self.write_style == 't4n2' else None, 'Swap left stick / D-pad'),
-            (self.extras.get('DPAD_LOCK') if self.write_style == 't4n2' else None, 'Diagonal lock'),
+            (self.extras.get('DPAD_SWAP') if self.write_style in ('t4n2', 't4k') else None, 'Swap left stick / D-pad'),
+            (self.extras.get('DPAD_LOCK') if self.write_style in ('t4n2', 't4k') else None, 'Diagonal lock'),
+            (self.extras.get('LT_MODE') if self.write_style == 't4k' else None, 'LT remap mode'),
+            (self.extras.get('RT_MODE') if self.write_style == 't4k' else None, 'RT remap mode'),
         ]
         labels = {a: n for a, n in pairs if a is not None}
         for name, addr in self.REMAP_SLOTS:
@@ -477,21 +504,34 @@ _G7SE_664_EXTRAS = {
 }
 
 
-def apply_g7se_layout():
-    """Refresh G7_SE's register fields after protocol.select() switched firmware."""
-    G7_SE.POLL_RATE = _se.POLL_RATE
-    G7_SE.POLL_RATES = _se.POLL_RATES
-    G7_SE.profile_banks = _se.PROFILE_BANKS
-    G7_SE.REMAP_TARGETS = _se.GAMEPAD_TARGETS
-    G7_SE.REMAP_SLOTS = _se.REMAP_SLOTS
+def _apply_se_family_layout(prof):
+    """Refresh one SE-family profile's register fields after protocol.select()/
+    select_he() switched firmware. The 6.64 field addresses are shared by both
+    members (verified byte-for-byte on the G7 HE), so `editable` -- and with it
+    every non-offset address -- follows the selected layout's SETTINGS map."""
+    prof.POLL_RATE = _se.POLL_RATE
+    prof.POLL_RATES = _se.POLL_RATES
+    prof.profile_banks = _se.PROFILE_BANKS
+    prof.REMAP_TARGETS = _se.GAMEPAD_TARGETS
+    prof.REMAP_SLOTS = _se.REMAP_SLOTS
     editable = bool(_se.SETTINGS)
     for name, addr in _G7SE_664_FIELDS.items():
         if name.endswith('_OFFSET'):
-            setattr(G7_SE, name, addr)
+            setattr(prof, name, addr)
         else:
-            setattr(G7_SE, name, addr if editable else None)
-    G7_SE.extras = dict(_G7SE_664_EXTRAS) if editable else {}
-    G7_SE.__post_init__()                   # re-derive the RT_*/RS_* mirrors
+            setattr(prof, name, addr if editable else None)
+    prof.extras = dict(_G7SE_664_EXTRAS) if editable else {}
+    prof.__post_init__()                    # re-derive the RT_*/RS_* mirrors
+
+
+def apply_g7se_layout():
+    """Refresh G7_SE's register fields after protocol.select() switched firmware."""
+    _apply_se_family_layout(G7_SE)
+
+
+def apply_g7he_layout():
+    """Same, for the G7 HE after protocol.select_he() loaded its own layout."""
+    _apply_se_family_layout(G7_HE)
 
 
 # G7 SE firmware 6.64 fallback identities (XInput 10a0, and the DirectInput
@@ -783,6 +823,26 @@ TARANTULA_PRO_8K = ControllerProfile(
 )
 
 
+# --- GameSir G7 HE : 3537:1065, SE-family configuration on fw 6.64 -----------
+# Wired only (no dongle, no battery). Hardware-verified on fw 0x0664:
+# authenticated reads across all 480-byte banks (two passes, byte-identical)
+# and a snapshot-checked single-byte write + restore on bank 4 offset 0x00b3.
+# Bank 5 stays probe-only (nexus_request/match_read allow banks 1..4 only).
+# software_profile_switch=False matches G7 SE: _apply_transactional writes
+# straight into the edited bank without sending 0x07.
+G7_HE = ControllerProfile(
+    name='GameSir G7 HE', short='G7 HE', usb_products=(0x1065,),
+    wired_products=(0x1065,),             # wired only; there is no dongle
+    write_style='g7se',                   # same SE-family framing as the G7 SE
+    input_style='evdev',                 # standard gamepad over xpad/evdev
+    transport='usb_vendor',              # bridge.hasConfigSession requires it
+    profile_banks=(1, 2, 3, 4),          # 480-byte banks; bank 5 probe-only
+    software_profile_switch=False,       # edits go straight into the selected bank
+    has_battery=False,                   # wired-only pad
+    supports_hair_thresholds=False,      # matches G7 SE
+)
+
+
 # --- GameSir Kaleid : Xbox-licensed pad, configured over GIP ------------------
 # NOT the "T4 Kaleid" (3537:1004) that mainline xpad names and the G7 Pro White
 # Trimode's dock collides with -- a different, older product. This is the Xbox
@@ -951,9 +1011,75 @@ SUPER_NOVA_OTHER = ControllerProfile(
 )
 
 
+# --- GameSir T4 Kaleid : XInput (1004) <-> hidraw config mode (9129) --------
+# 3537:1004 is shared with the G7 Pro White Trimode's charging dock, so only
+# 0x9129 is listed in `usb_products`; `detect_one()` resolves 0x1004 by product
+# string (failing closed when empty/unknown).
+T4K = ControllerProfile(
+    name='GameSir T4 Kaleid',
+    short='T4 Kaleid',
+    usb_products=_t4k.CONFIG_PIDS,
+    wired_products=_t4k.WIRED_PIDS,
+    write_style='t4k',
+    input_style='t4k_0x01',
+    transport='t4k_claim',
+    profile_banks=(_t4k.BANK,),
+    factory_reset=False,
+    software_profile_switch=False,
+    has_battery=False,
+    supports_hair_thresholds=False,
+    read_chunk=_t4k.READ_CHUNK,
+    lighting_style='cyclone_keyframe',
+    lighting_bank=_t4k.LIGHT_BANK,
+    lighting_selector_addrs=_t4k.LIGHT_SELECTORS,
+    lighting_records_start=_t4k.LIGHT_RECORDS_START,
+    lighting_slots=_t4k.LIGHT_SLOTS,
+    lighting_power_addrs=(_t4k.AUDIO_REACTIVE, _t4k.PICKUP_WAKE, _t4k.SLEEP_TIMEOUT),
+    lighting_lights=(
+        ('Left upper',  (0, 128, 255), (2,)),
+        ('Left lower',  (0, 128, 255), (0,)),
+        ('Right upper', (0, 128, 255), (4,)),
+        ('Right lower', (0, 128, 255), (1,)),
+    ),
+    VIB_L=_t4k.VIB_L,
+    VIB_R=_t4k.VIB_R,
+    POLL_RATE=_t4k.POLL_RATE,
+    POLL_RATES=_t4k.POLL_RATES,
+    LT_DZ_MIN=_t4k.LT_DZ_MIN,
+    LT_DZ_MAX=_t4k.LT_DZ_MAX,
+    LT_HAIR=_t4k.LT_HAIR,
+    RT_HAIR_ADDR=_t4k.RT_HAIR,
+    RT_OFFSET=_t4k.RT_OFFSET,
+    ST_TRAJ=_t4k.ST_TRAJ_DZ_MAX,
+    ST_DZ_MIN=_t4k.ST_DZ_MIN,
+    ST_DZ_MAX=_t4k.ST_TRAJ_DZ_MAX,
+    RS_OFFSET=_t4k.RS_OFFSET,
+    HAIR_MODES=_t4k.HAIR_MODES,
+    REMAP_SLOTS=_t4k.REMAP_SLOTS,
+    REMAP_TARGETS=_t4k.GAMEPAD_TARGETS,
+    extras={
+        'DPAD_SWAP': _t4k.DPAD_SWAP,
+        'DPAD_LOCK': _t4k.DPAD_LOCK,
+        'LT_MODE': _t4k.LT_MODE,
+        'RT_MODE': _t4k.RT_MODE,
+    },
+)
+
+T4K_OTHER = ControllerProfile(
+    name='GameSir T4 Kaleid',
+    short='T4 Kaleid',
+    usb_products=_t4k.OTHER_MODE_PIDS,
+    wired_products=_t4k.OTHER_MODE_PIDS,
+    write_style='none',
+    input_style='evdev',
+    profile_banks=(),
+    has_battery=False,
+)
+
+
 ALL = (CYCLONE, G7_PRO, G7_NATIVE, G7_PRO_OTHER, G7_PRO_LOCKED, G7_SE, G7_SE_OTHER, G7_8K,
-       G7_8K_HID, TARANTULA_PRO_8K, KALEID, KALEID_OTHER, NOVA_2_LITE,
-       SUPER_NOVA, SUPER_NOVA_OTHER)
+       G7_8K_HID, TARANTULA_PRO_8K, G7_HE, KALEID, KALEID_OTHER, NOVA_2_LITE,
+       SUPER_NOVA, SUPER_NOVA_OTHER, T4K, T4K_OTHER)
 DEFAULT = CYCLONE
 
 
@@ -1006,9 +1132,12 @@ def detect_one(pid, product=None):
             and product and 'cyclone' not in product.lower()):
         return G7_8K
     # 3537:1004 is shared too: the G7 Pro White Trimode's dock identity AND, in
-    # mainline xpad, the T4 Kaleid. Only claim it when the device names itself a
-    # G7 Pro; anything else is left alone (not recognised, never written).
+    # mainline xpad, the T4 Kaleid. Claim as G7_PRO when the device names itself
+    # a G7 Pro, as T4K when it names itself Xbox 360 / T4 Kaleid, and fail closed
+    # (None) for empty/unknown product strings.
     if prof is G7_PRO and not _g7.is_g7_device(pid, product):
+        if pid == _g7.PID_WT_DOCK and _t4k.is_t4k_xinput_product(product):
+            return T4K
         return None
     # 3537:1082 is the Kaleid's DirectInput mode and also where a G7 SE on
     # firmware 6.64 lands when hot-plugged; the product string tells them apart.
@@ -1046,3 +1175,11 @@ def set_active(prof):
     global _active, _recognized
     _recognized = prof is not None
     _active = prof or DEFAULT
+
+
+def is_se_family(prof):
+    """True for the two pads sharing the G7 SE configuration channel: G7_SE and
+    G7_HE. Identity, not equality -- ControllerProfile is a dataclass whose
+    default __eq__ compares every field, and two different profiles must never
+    compare equal."""
+    return prof is G7_SE or prof is G7_HE

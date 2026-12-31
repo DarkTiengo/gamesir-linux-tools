@@ -7,6 +7,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import controller_profile as profiles
+import doctor
 import reader
 from gs_state import state
 from vendors.gamesir.models.g7pro import protocol as g7
@@ -169,13 +170,33 @@ class DetectionTests(unittest.TestCase):
         self.assertIs(reader._pick_selected([nova, wired]), wired)
 
     def test_shared_or_foreign_pids_do_not_gain_configuration_access(self):
-        self.assertIsNone(profiles.detect_one(0x1004, 'GameSir T4 Kaleid'))
+        self.assertIs(profiles.detect_one(0x1004, 'GameSir T4 Kaleid'), profiles.T4K)
+        self.assertIs(profiles.detect_one(0x1004, 'Xbox360 Controller for Windows'), profiles.T4K)
         self.assertIsNone(profiles.detect_one(0x1004, None))
+        self.assertIsNone(profiles.detect_one(0x1004, 'Unknown Device'))
         self.assertIs(profiles.detect_one(0x1004, 'GameSir-G7 Pro'), profiles.G7_PRO)
         for pid in (0x100f, 0x1010):
             self.assertNotIn(pid, g7.CONFIG_PIDS)
         self.assertIs(profiles.detect_one(0x0575, 'GameSir-Cyclone 2'), profiles.CYCLONE)
         self.assertIs(profiles.detect_one(0x0575, 'Gamepad'), profiles.G7_8K)
+
+    def test_g7_he_is_named_and_offers_se_family_configuration(self):
+        """3537:1065 is a real product with its own identity. It configures over
+        the G7 SE family channel on firmware 6.64, but must not join g7pro's
+        CONFIG_PIDS/NEEDS_USB sets or doctor's G7 SE labelling."""
+        product = 'GameSir-G7 HE Controller for Xbox'
+        self.assertIs(profiles.detect_one(0x1065, product), profiles.G7_HE)
+        self.assertIs(profiles.detect_one(0x1065, None), profiles.G7_HE)
+        self.assertEqual(profiles.G7_HE.write_style, 'g7se')
+        self.assertEqual(profiles.G7_HE.profile_banks, (1, 2, 3, 4))
+        self.assertEqual(profiles.G7_HE.wired_products, (0x1065,))
+        self.assertFalse(profiles.G7_HE.has_battery)
+        # Its channel belongs to the SE family, not to g7pro's framing sets,
+        # and NEEDS_USB feeds the G7 Pro/Kaleid verdict text, not doctor's
+        # access-status loop (which learns about the HE via _se.HE_PIDS).
+        self.assertNotIn(0x1065, g7.CONFIG_PIDS)
+        self.assertNotIn(0x1065, doctor.NEEDS_USB)
+        self.assertIn(0x1065, doctor.USB_IDENTITIES)
 
     def test_tarantula_profile_properties(self):
         self.assertIs(profiles.detect_one(0x103d, 'GameSir-Tarantula Pro'), profiles.TARANTULA_PRO_8K)

@@ -4,7 +4,7 @@
 <context>
     <name>LanguageManager</name>
     <message>
-        <location filename="../i18n.py" line="+124"/>
+        <location filename="../i18n.py" line="+128"/>
         <source>System language</source>
         <translation>Idioma do sistema</translation>
     </message>
@@ -2673,7 +2673,7 @@ O Deadband tentará novamente ao selecionar Configurar controle.</translation>
         <translation>🩺 Diagnóstico…</translation>
     </message>
     <message>
-        <location filename="../i18n.py" line="-105"/>
+        <location filename="../i18n.py" line="-109"/>
         <source>Linear</source>
         <translation>Linear</translation>
     </message>
@@ -2721,6 +2721,26 @@ O Deadband tentará novamente ao selecionar Configurar controle.</translation>
     </message>
     <message>
         <location filename="../i18n.py" line="+1"/>
+        <source>Left upper</source>
+        <translation>Esquerda superior</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Left lower</source>
+        <translation>Esquerda inferior</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right upper</source>
+        <translation>Direita superior</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Right lower</source>
+        <translation>Direita inferior</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Profile</source>
         <translation>Perfil</translation>
     </message>

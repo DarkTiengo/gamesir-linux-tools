@@ -48,6 +48,14 @@ Attach the AppImage (built with `packaging/appimage/build-appimage.sh`) and the
 media-key fix file: AppImage users have no other copy of it, and the Manual points
 them at the release page.
 
+The Decky plugin zip (`deadband-decky-tarantula-pro.zip`) is **not** attached by
+hand: publishing the release starts the *Decky plugin* workflow, which builds it
+on GitHub and adds it a few minutes later. Check it appeared:
+
+```sh
+gh release view vX.Y.Z --json assets --jq '.assets[].name'
+```
+
 Write the notes from the changelog section rather than from the commit log. Lead
 with what changed for the person using it, credit contributors by name, and say
 plainly what hasn't been verified on hardware.

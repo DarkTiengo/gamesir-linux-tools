@@ -8,6 +8,28 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
 ## [Unreleased]
 
 ### Added
+- **A Game Mode panel for the original Tarantula Pro**: a Decky Loader plugin for
+  Steam Deck and other SteamOS-style setups. From Steam's quick access menu it
+  shows the pad's battery (with a badge next to the clock and warnings at 20 % and
+  10 %), sets the lights and gyro mouse, and lets the back buttons open the quick
+  access menu, the Steam menu or the on-screen keyboard. It uses Deadband's own
+  protocol module and needs nothing else running. Each release carries it
+  ready-made as a zip, built by GitHub, so installing it needs no Node.js.
+  English only for now. Thanks to @DarkTiengo (#116).
+- **GameSir T4 Kaleid** (`3537:1004`, the older Kaleid). While you edit, Deadband
+  switches it into its configuration mode and hands it back to games when you
+  release it: lighting on four zones, rebinds for every button including L4/R4,
+  sticks, triggers and hair trigger, vibration, report rate, D-pad options and
+  Backup & Restore. `3537:1004` is also the G7 Pro White Trimode's dock id, so the
+  T4 Kaleid is only switched when it names itself one and has the Xbox 360
+  interface; a G7 Pro is never touched. Thanks to
+  [@cullam3n](https://github.com/cullam3n), who worked it out from captures and
+  verified it on their own pad (#108).
+- **GameSir G7 HE** (`3537:1065`, firmware 6.64, wired), configured like a G7 SE
+  on 6.64 with four profiles: L4/R4 remaps, sticks, triggers, grip and trigger
+  vibration, report rate per profile (250/500/1000 Hz) and Backup & Restore.
+  Thanks to [@cullam3n](https://github.com/cullam3n), who worked it out from
+  captures and verified it on their own pad (#100).
 - **Glorious Model D Wireless support**, over its cable or wireless receiver.
   Buttons, onboard macros (once, while held, or on/off from the same button), one
   to six DPI stages, report rate, lift-off distance, debounce, sleep timer and
@@ -68,6 +90,7 @@ curated, user-facing summary; the complete history is in git. Format loosely fol
 - **Motion settings are saved in every language** (#111). In French, Spanish,
   Portuguese, German and the other translations, changes on the Motion page never
   reached the Save list, so they were silently lost. English was unaffected.
+  Thanks to @Yindfeng, who found the same fix first (#113).
 - **"Keep running in the tray" no longer turns itself off.** The setting was
   saved under a group name Qt treats specially in settings files, so every new
   start read it back under a different name and saw it as off. It now has its

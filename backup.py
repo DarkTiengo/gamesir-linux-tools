@@ -144,21 +144,35 @@ def _profile_fields():
     return out
 
 
+def _led_slots():
+    return range(led.num_slots())
+
+
+def _power_addrs():
+    return led.power_addrs()
+
+
+def _power_names():
+    audio, pickup, sleep = _power_addrs()
+    return {audio: 'Audio reactive', pickup: 'Pick-up to wake', sleep: 'Sleep timeout (min)'}
+
+
 def _lighting_requests():
     """(bank, addr, length) lighting reads for the active model: Cyclone keyframe
     records + power, or the 8K's flat bank-0x20 block, or nothing."""
     prof = ctrl.active()
     style = prof.lighting_style
     if style == 'cyclone_keyframe':
-        reqs = [(led.LED_BANK, 0x0000, 1)]                 # active-slot selector
-        for slot in LED_SLOTS:
+        lbank = led.led_bank()
+        reqs = [(lbank, addr, 1) for addr in led.selector_addrs()]
+        for slot in _led_slots():
             # full 124-byte records, in chunks this transport can actually carry
             reqs += led.record_read_fields(slot, prof.read_chunk)
         # Only where the power block is known to exist: backing up registers whose
         # presence is unconfirmed would make a RESTORE write them (the Kaleid reads
         # all zeros there, which says nothing about what writing them does).
         if prof.lighting_power:
-            reqs += [(led.LED_BANK, addr, 1) for addr in POWER_ADDRS]
+            reqs += [(lbank, addr, 1) for addr in _power_addrs()]
         return reqs
     if style == 'simple_8k':
         return led8k.all_read_fields()                     # (bank, addr, len)
@@ -180,7 +194,7 @@ def export_async(path, on_progress=None, on_done=None):
     replies arrive; on_done(ok, message) fires once at the end."""
     if ctrl.active() is ctrl.G7_PRO:
         return _export_g7_async(path, on_progress, on_done)
-    if ctrl.active() is ctrl.G7_SE:
+    if ctrl.is_se_family(ctrl.active()):
         return _export_se_async(path, on_progress, on_done)
     reqs = _all_requests()
     keys = [(bank, addr) for bank, addr, _ln in reqs]
@@ -226,13 +240,14 @@ def export_async(path, on_progress=None, on_done=None):
 
         for n in prof.profile_banks:
             if n in by_bank:
-                if not _switch_profile(n, walk):
+                wn = n if _walks_profiles(prof) else None   # a pad with no software
+                if wn is not None and not _switch_profile(n, walk):   # switch stays put
                     return fail(f'The controller didn\'t switch to profile {n}, so nothing '
                                 'was exported. Try Export again.')
-                answered = read_group(by_bank[n], n)
+                answered = read_group(by_bank[n], wn)
                 # still on n? a switch DURING the read (an on-pad chord) would
                 # have the rest of this bank read from another profile
-                if state.get('profile') != n:
+                if _walks_profiles(prof) and state.get('profile') != n:
                     return fail(f'The controller changed profile while profile {n} was '
                                 'being read, so nothing was exported. Try Export again.')
                 if not answered:
@@ -343,17 +358,20 @@ def _build_lighting(vals):
     prof = ctrl.active()
     style = prof.lighting_style
     if style == 'cyclone_keyframe':
-        led_vals = {a: vals[(led.LED_BANK, a)] for b, a in vals if b == led.LED_BANK}
+        lbank = led.led_bank()
+        sels = led.selector_addrs()
+        led_vals = {a: vals[(lbank, a)] for b, a in vals if b == lbank}
         out = {
-            'active_slot': _entry(0x0000, vals[(led.LED_BANK, 0x0000)]),
+            'active_slot': _entry(sels[0], vals[(lbank, sels[0])]),
             'slots': {str(slot): _entry(led.record_addr(slot),
                                         led.stitch_record(slot, led_vals,
                                                           prof.read_chunk))
-                      for slot in LED_SLOTS},
+                      for slot in _led_slots()},
         }
         if prof.lighting_power:
-            out['power'] = {POWER_NAMES[addr]: _entry(addr, vals[(led.LED_BANK, addr)])
-                            for addr in POWER_ADDRS}
+            pnames = _power_names()
+            out['power'] = {pnames[addr]: _entry(addr, vals[(lbank, addr)])
+                            for addr in _power_addrs()}
         return out
     if style == 'simple_8k':
         return {'fields': {_LED8K_NAMES.get(addr, f'0x{addr:04x}'):
@@ -398,15 +416,18 @@ def _writes_from(data):
         for prof_s, fields in data['profiles'].items():
             for ent in fields.values():
                 writes.append((int(prof_s), int(ent['addr'], 16), list(ent['bytes'])))
+        lbank = led.led_bank()
         for ent in lighting.get('slots', {}).values():
-            writes.append((led.LED_BANK, int(ent['addr'], 16), list(ent['bytes'])))
+            writes.append((lbank, int(ent['addr'], 16), list(ent['bytes'])))
         for ent in lighting.get('power', {}).values():
-            writes.append((led.LED_BANK, int(ent['addr'], 16), list(ent['bytes'])))
+            writes.append((lbank, int(ent['addr'], 16), list(ent['bytes'])))
         for ent in lighting.get('fields', {}).values():
             writes.append((led8k.BANK, int(ent['addr'], 16), list(ent['bytes'])))
         if 'active_slot' in lighting:
             sel = lighting['active_slot']
-            writes.append((led.LED_BANK, int(sel['addr'], 16), list(sel['bytes'])))
+            writes.append((lbank, int(sel['addr'], 16), list(sel['bytes'])))
+            for extra_sel in led.selector_addrs()[1:]:
+                writes.append((lbank, extra_sel, list(sel['bytes'])))
     return writes
 
 
@@ -643,10 +664,12 @@ def apply_backup(data, on_progress=None, on_done=None):
     escapes the controller's known register map -- see _validate_writes."""
     if data.get('format') == SE_FORMAT:
         return _apply_se_backup(data, on_progress, on_done)
-    # The generic path below has no rollback; a G7 SE restores only its own
-    # verified, transactional format.
-    if ctrl.active() is ctrl.G7_SE:
-        raise ValueError('a connected G7 SE restores only G7 SE (g7se-banks) backups')
+    # The generic path below has no rollback; an SE-family pad restores only
+    # its own verified, transactional format.
+    if ctrl.is_se_family(ctrl.active()):
+        short = ctrl.active().short
+        raise ValueError(f'a connected {short} restores only {short} '
+                         '(g7se-banks) backups')
     if _is_g7_semantic(data):
         if ctrl.active() is not ctrl.G7_PRO:
             raise ValueError('schema-4 backup requires a connected G7 Pro')
@@ -704,8 +727,9 @@ def apply_backup(data, on_progress=None, on_done=None):
         # verifying its bank. One that won't switch is skipped, not written blind.
         for n in prof.profile_banks:
             if n in by_bank:
-                if _switch_profile(n, walk):
-                    pending += verify_group(by_bank[n], n)
+                wn = n if _walks_profiles(prof) else None
+                if wn is None or _switch_profile(n, walk):
+                    pending += verify_group(by_bank[n], wn)
                 else:
                     unswitched.append(n)
                     pending += by_bank[n]
@@ -803,7 +827,7 @@ SE_READ_TIMEOUT = 15.0
 
 
 def _se_writable():
-    """(addr, length) of every G7 SE field a restore may write."""
+    """(addr, length) of every SE-family field a restore may write."""
     fields = [(addr, ln) for addr, (ln, _valid) in g7se.SETTINGS.items()]
     fields += [(addr, g7se.remap_len(addr)) for _n, addr in g7se.REMAP_SLOTS]
     fields.append((g7se.POLL_RATE, 1))
@@ -811,12 +835,12 @@ def _se_writable():
 
 
 def _se_supported():
-    return (ctrl.active() is ctrl.G7_SE and g7se.FULL_VIEW
+    return (ctrl.is_se_family(ctrl.active()) and g7se.FULL_VIEW
             and state.get('usb_bcd') == g7se.TESTED_DESCRIPTOR and state.get('config_claimed'))
 
 
 def _se_read_banks(gen, on_progress=None):
-    """{bank: 421-byte image} for every profile bank, or raise OSError."""
+    """{bank: whole-bank image (PROFILE_SIZE bytes)} per profile bank, or raise OSError."""
     reqs = [r for bank in g7se.PROFILE_BANKS for r in g7se.view_requests(bank)]
     control.request_regs(reqs)
     deadline = time.time() + SE_READ_TIMEOUT
@@ -840,8 +864,11 @@ def _se_read_banks(gen, on_progress=None):
 def _export_se_async(path, on_progress=None, on_done=None):
     def run():
         try:
+            prof = ctrl.active()
             if not _se_supported():
-                raise OSError('select the G7 SE (firmware 6.64) and choose Configure first')
+                name = prof.short if prof is not None else 'G7 SE / G7 HE'
+                raise OSError(f'select the {name} (firmware 6.64) '
+                              'and choose Configure first')
             images = _se_read_banks(control.generation(), on_progress)
             profiles = {}
             for bank, img in images.items():
@@ -850,7 +877,7 @@ def _export_se_async(path, on_progress=None, on_done=None):
                 shown['remap'] = {n: g7se.decode_remap(img[a:a + g7se.remap_len(a)], a)
                                   for n, a in g7se.REMAP_SLOTS}
                 profiles[str(bank)] = {'image': img.hex(), 'settings': shown}
-            data = {'schema': RAW_SCHEMA, 'format': SE_FORMAT, 'device': ctrl.G7_SE.name,
+            data = {'schema': RAW_SCHEMA, 'format': SE_FORMAT, 'device': ctrl.active().name,
                     'descriptor': g7se.descriptor_name(),
                     'exported': datetime.now().isoformat(timespec='seconds'),
                     'note': 'image = whole bank as read; settings = decoded, for reading only',
@@ -869,9 +896,14 @@ def _export_se_async(path, on_progress=None, on_done=None):
 
 
 def _se_restore_plan(data):
-    """{bank: [(addr, bytes)]} from a G7 SE backup; raises ValueError if unusable."""
-    if data.get('device') != ctrl.G7_SE.name or ctrl.active() is not ctrl.G7_SE:
-        raise ValueError('this backup is for a GameSir G7 SE; connect that controller')
+    """{bank: [(addr, bytes)]} from an SE-family backup; raises ValueError if
+    unusable. Cross-pad restores are refused by the device-name check below:
+    a G7 SE image must never land on a G7 HE (480-byte banks) or vice versa."""
+    prof = ctrl.active()
+    if prof is None or not ctrl.is_se_family(prof) or data.get('device') != prof.name:
+        raise ValueError(f'this backup is for '
+                         f'{data.get("device") or "an unknown controller"}; '
+                         'connect that controller')
     if not g7se.FULL_VIEW or data.get('descriptor') != g7se.descriptor_name():
         raise ValueError(f'backup is from firmware {data.get("descriptor")}; '
                          f'the controller runs {g7se.descriptor_name()}')
@@ -880,7 +912,8 @@ def _se_restore_plan(data):
         bank = int(bank_s)
         img = bytes.fromhex(entry['image'])
         if bank not in g7se.PROFILE_BANKS or len(img) != g7se.PROFILE_SIZE:
-            raise ValueError(f'profile {bank_s} in the backup is not a full G7 SE bank')
+            raise ValueError(f'profile {bank_s} in the backup is not a full '
+                             f'{prof.short} bank')
         plan[bank] = []
         for addr, ln in _se_writable():
             want = img[addr:addr + ln]
@@ -891,9 +924,10 @@ def _se_restore_plan(data):
 
 def _apply_se_backup(data, on_progress=None, on_done=None):
     plan = _se_restore_plan(data)                  # synchronous: refuse before any write
-    if not _se_supported():
-        raise ValueError('select the G7 SE and choose Configure first')
     prof = ctrl.active()
+    if not _se_supported():
+        name = prof.short if prof is not None else 'G7 SE / G7 HE'
+        raise ValueError(f'select the {name} and choose Configure first')
 
     def run():
         gen = control.generation()
